@@ -32,13 +32,13 @@ export default function ProductsPage() {
             <AnimateOnScroll key={product.id} delay={index * 100}>
               <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center group">
                 {/* Image on the left */}
-                <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg bg-secondary flex items-center justify-center p-4">
                   {product.image ? (
                     <Image 
                       src={product.image} 
                       alt={product.name}
                       fill
-                      className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                      className="object-contain transition-transform duration-500 ease-in-out group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   ) : (
