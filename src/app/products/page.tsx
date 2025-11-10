@@ -15,7 +15,7 @@ export default function ProductsPage() {
   return (
     <div className="container py-16 md:py-24">
       <AnimateOnScroll>
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-16">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">Our Peptides</h1>
           <p className="text-muted-foreground text-lg mt-4">
             Explore our range of high-purity peptides, scientifically formulated for your wellness goals.
@@ -25,44 +25,41 @@ export default function ProductsPage() {
 
       {isLoading && <p className="text-center">Loading products...</p>}
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="space-y-16">
         {products?.map((product, index) => {
            const Icon = FlaskConical;
            return (
             <AnimateOnScroll key={product.id} delay={index * 100}>
-              <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                {product.image ? (
-                  <div className="relative aspect-video overflow-hidden rounded-t-lg">
+              <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center group">
+                {/* Image on the left */}
+                <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                  {product.image ? (
                     <Image 
                       src={product.image} 
                       alt={product.name}
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                  </div>
-                ) : (
-                    <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
-                        <Icon className="h-16 w-16 text-muted-foreground" />
+                  ) : (
+                    <div className="bg-secondary flex items-center justify-center h-full">
+                      <Icon className="h-24 w-24 text-muted-foreground" />
                     </div>
-                )}
-                <CardHeader>
-                    <CardTitle className="text-xl font-headline flex items-center gap-2">
-                      <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
-                      {product.name}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow flex flex-col">
-                    <p className="text-muted-foreground flex-grow break-words">{product.description}</p>
-                  </CardContent>
-              </Card>
+                  )}
+                </div>
+
+                {/* Name and Description on the right */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <Icon className="h-8 w-8 text-primary transition-transform duration-300 ease-in-out group-hover:scale-110" />
+                    <h2 className="text-3xl font-headline font-semibold">{product.name}</h2>
+                  </div>
+                  <p className="text-lg text-muted-foreground leading-relaxed">{product.description}</p>
+                </div>
+              </div>
             </AnimateOnScroll>
         )})}
       </div>
     </div>
   );
 }
-
-    
-
-    
