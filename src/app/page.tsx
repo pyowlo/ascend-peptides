@@ -9,7 +9,7 @@ import { CheckCircle, FlaskConical } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
-import { collection, query, limit } from "firebase/firestore";
+import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 export default function Home() {
@@ -19,25 +19,23 @@ export default function Home() {
   const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
   
   const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
-  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, limit(3)) : null, [blogPostsCollection]);
+  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, orderBy("date", "desc"), limit(3)) : null, [blogPostsCollection]);
   const { data: latestPosts, isLoading: isLoadingPosts } = useCollection(latestPostsQuery);
 
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
 
   const ProductCard = ({ product }: { product: any }) => {
-    const productImage = PlaceHolderImages.find(p => p.id === product.image);
     const Icon = FlaskConical;
     return (
       <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-        {productImage && (
+        {product.image && (
           <div className="relative aspect-video overflow-hidden rounded-t-lg">
               <Image 
-                src={productImage.imageUrl} 
-                alt={productImage.description}
+                src={product.image} 
+                alt={product.name}
                 fill
                 className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                data-ai-hint={productImage.imageHint}
               />
           </div>
         )}
@@ -174,7 +172,7 @@ export default function Home() {
             </Carousel>
           )}
 
-          {!isLoadingProducts && products && products.length < 4 && (
+          {!isLoadingProducts && products && products.length > 0 && products.length < 4 && (
             <div className="grid md:grid-cols-3 gap-8">
               {products.map((product, index) => (
                 <AnimateOnScroll key={product.id} delay={index * 100}>

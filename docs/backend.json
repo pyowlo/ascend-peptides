@@ -57,7 +57,8 @@
         },
         "image": {
           "type": "string",
-          "description": "Identifier for the placeholder image."
+          "description": "URL of the product image.",
+          "format": "uri"
         }
       },
       "required": [

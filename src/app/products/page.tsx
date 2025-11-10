@@ -2,7 +2,6 @@
 'use client';
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
@@ -28,19 +27,17 @@ export default function ProductsPage() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {products?.map((product, index) => {
-           const productImage = PlaceHolderImages.find(p => p.id === product.image);
            const Icon = FlaskConical;
            return (
             <AnimateOnScroll key={product.id} delay={index * 100}>
               <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                {productImage && (
+                {product.image && (
                   <div className="relative aspect-video overflow-hidden rounded-t-lg">
                     <Image 
-                      src={productImage.imageUrl} 
-                      alt={productImage.description}
+                      src={product.image} 
+                      alt={product.name}
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                      data-ai-hint={productImage.imageHint}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
