@@ -1,10 +1,12 @@
 
+
 import { getBlogPost, getBlogPosts } from "@/lib/blog-posts";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format } from "date-fns";
 import { Card, CardContent } from "@/components/ui/card";
+import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -32,16 +34,18 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       </div>
 
       {postImage && (
-        <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg group">
-          <Image
-            src={postImage.imageUrl}
-            alt={postImage.description}
-            fill
-            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-            data-ai-hint={postImage.imageHint}
-            priority
-          />
-        </div>
+        <AnimateOnScroll>
+          <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg group">
+            <Image
+              src={postImage.imageUrl}
+              alt={postImage.description}
+              fill
+              className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+              data-ai-hint={postImage.imageHint}
+              priority
+            />
+          </div>
+        </AnimateOnScroll>
       )}
       
       <div
