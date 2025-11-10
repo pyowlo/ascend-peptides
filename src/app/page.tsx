@@ -132,6 +132,7 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {products.map((product, index) => {
               const productImage = PlaceHolderImages.find(p => p.id === product.image);
+              const Icon = product.icon;
               return (
               <AnimateOnScroll key={product.name} delay={index * 100}>
                 <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
@@ -148,7 +149,7 @@ export default function Home() {
                   )}
                   <CardHeader>
                     <CardTitle className="text-xl font-headline flex items-center gap-2">
-                      <product.icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+                      <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
                       {product.name}
                     </CardTitle>
                   </CardHeader>
