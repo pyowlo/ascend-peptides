@@ -18,12 +18,10 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { addProduct, updateProduct } from '@/firebase/mutations';
 import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
-// Use z.any() for the image field to avoid server-side errors with FileList.
-// Validation will be handled in the component logic.
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().min(1, "Description is required"),
-  image: z.any().optional(),
+  image: z.any(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -50,26 +48,23 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     
     setIsSaving(true);
     try {
-      const imageFile = data.image && data.image.length > 0 ? data.image[0] : undefined;
+      const imageFile = data.image && data.image[0] ? data.image[0] : undefined;
 
       if (product) {
-        // Update existing product
         await updateProduct(firestore, storage, product.id, { name: data.name, description: data.description }, imageFile);
         toast({ title: "Product Updated!" });
       } else {
-        // Create new product
         if (!imageFile) {
-          form.setError("image", { type: "manual", message: "Image is required." });
-          setIsSaving(false);
-          return;
+            form.setError("image", { type: "manual", message: "An image is required." });
+            setIsSaving(false);
+            return;
         }
         await addProduct(firestore, storage, { name: data.name, description: data.description }, imageFile);
         toast({ title: "Product Added!" });
       }
-      onSave();
-      form.reset();
+      onSave(); // This closes the dialog
     } catch (error: any) {
-        console.error("Operation failed:", error);
+        console.error("Failed to save product:", error);
         toast({
             variant: "destructive",
             title: "Operation Failed",
@@ -124,8 +119,6 @@ export function ProductManagement() {
   
   const handleDelete = (id: string) => {
     if(firestore) {
-      // NOTE: Deleting the product does not delete its image from storage.
-      // A more complete implementation would handle this, e.g., with a Firebase Function.
       deleteDocumentNonBlocking(doc(firestore, 'products', id));
       toast({ title: "Product Deleted" });
     }
@@ -201,4 +194,3 @@ export function ProductManagement() {
     </Card>
   );
 }
-    
