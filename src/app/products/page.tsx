@@ -1,7 +1,6 @@
 
 'use client';
 import Image from "next/image";
-import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
@@ -64,3 +63,5 @@ export default function ProductsPage() {
     </div>
   );
 }
+
+    
