@@ -46,7 +46,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
     defaultValues: product ? { ...product, image: product.image || '' } : { name: "", description: "", image: undefined },
   });
 
-  const onSubmit = async (data: ProductFormValues) => {
+  const onSubmit = (data: ProductFormValues) => {
     if (!firestore || !storage) return;
 
     try {
@@ -77,6 +77,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
             newDocRefPromise.then(docRef => {
                 uploadBytes(imageRef, file).then(snapshot => {
                     getDownloadURL(snapshot.ref).then(url => {
+                        // Use the docRef from the addDocumentNonBlocking promise
                         updateDocumentNonBlocking(docRef, { image: url });
                     });
                 });
