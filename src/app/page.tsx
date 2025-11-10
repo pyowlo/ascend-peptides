@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from "next/image";
@@ -45,6 +44,11 @@ export default function Home() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
           </div>
+        )}
+        {!product.image && (
+            <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
+                <Icon className="h-16 w-16 text-muted-foreground" />
+            </div>
         )}
         <CardHeader>
           <CardTitle className="text-xl font-headline flex items-center gap-2">
@@ -247,5 +251,6 @@ export default function Home() {
   );
 
     
+
 
 
