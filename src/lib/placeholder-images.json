@@ -35,6 +35,24 @@
       "description": "An athlete working out in a gym.",
       "imageUrl": "https://images.unsplash.com/photo-1648748571046-11488c70cd35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdGhsZXRlJTIwd29ya291dHxlbnwwfHx8fDE3NjI3MTAyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "athlete workout"
+    },
+    {
+      "id": "product-rejuvenate",
+      "description": "A glowing, abstract representation of cellular vitality.",
+      "imageUrl": "https://images.unsplash.com/photo-1561266436-2a8f1b17fc76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aXRhbGl0eSUyMGFic3RyYWN0fGVufDB8fHx8MTc2Mjc4Mzk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vitality abstract"
+    },
+    {
+      "id": "product-build",
+      "description": "A close-up of a dumbbell on a rack in a modern gym.",
+      "imageUrl": "https://images.unsplash.com/photo-1550345332-09e3ac987658?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxneW0lMjBmaXRuZXNzfGVufDB8fHx8MTc2Mjc0ODUyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gym fitness"
+    },
+    {
+      "id": "product-cogni",
+      "description": "An abstract image of neural networks or brain activity.",
+      "imageUrl": "https://images.unsplash.com/photo-1639322537231-2f206e06af84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2Mjc4MDU5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neural network"
     }
   ]
 }

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, FlaskConical } from "lucide-react";
 import { getBlogPosts } from "@/lib/blog-posts";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
@@ -12,6 +12,27 @@ export default function Home() {
   const latestPosts = getBlogPosts().slice(0, 3);
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+
+  const products = [
+    {
+      name: "Rejuvenate X",
+      description: "A cutting-edge peptide blend designed to support cellular repair and promote youthful vitality. Enhances skin elasticity and reduces oxidative stress.",
+      image: "product-rejuvenate",
+      icon: FlaskConical
+    },
+    {
+      name: "Build Pro",
+      description: "Formulated for athletes and fitness enthusiasts to accelerate lean muscle growth, improve strength, and shorten recovery times post-workout.",
+      image: "product-build",
+      icon: FlaskConical
+    },
+    {
+      name: "Cogni-Boost",
+      description: "A nootropic peptide complex aimed at enhancing cognitive function, improving mental clarity, and supporting long-term brain health.",
+      image: "product-cogni",
+      icon: FlaskConical
+    }
+  ];
 
   return (
     <div className="flex flex-col">
@@ -29,15 +50,21 @@ export default function Home() {
         )}
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-            Elevate Your Wellness Journey
-          </h1>
-          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8">
-            Discover the transformative power of premium peptides for optimal health, recovery, and performance.
-          </p>
-          <Button asChild size="lg">
-            <Link href="/blog">Explore Our Research</Link>
-          </Button>
+          <AnimateOnScroll>
+            <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+              Elevate Your Wellness Journey
+            </h1>
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <p className="text-lg md:text-xl text-primary-foreground/80 mb-8">
+              Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+            </p>
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={200}>
+            <Button asChild size="lg">
+              <Link href="/blog">Explore Our Research</Link>
+            </Button>
+          </AnimateOnScroll>
         </div>
       </section>
 
@@ -91,8 +118,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Blog Posts Section */}
+      {/* Featured Products Section */}
       <section className="py-16 md:py-24 bg-secondary">
+        <div className="container">
+          <AnimateOnScroll>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Featured Peptides</h2>
+              <p className="text-muted-foreground text-lg mt-4">
+                Targeted formulations to help you achieve your specific wellness goals.
+              </p>
+            </div>
+          </AnimateOnScroll>
+          <div className="grid md:grid-cols-3 gap-8">
+            {products.map((product, index) => {
+              const productImage = PlaceHolderImages.find(p => p.id === product.image);
+              return (
+              <AnimateOnScroll key={product.name} delay={index * 100}>
+                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
+                  {productImage && (
+                    <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                        <Image 
+                          src={productImage.imageUrl} 
+                          alt={productImage.description}
+                          fill
+                          className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                          data-ai-hint={productImage.imageHint}
+                        />
+                    </div>
+                  )}
+                  <CardHeader>
+                    <CardTitle className="text-xl font-headline flex items-center gap-2">
+                      <product.icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+                      {product.name}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{product.description}</p>
+                  </CardContent>
+                </Card>
+              </AnimateOnScroll>
+            )})}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Blog Posts Section */}
+      <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
@@ -107,7 +178,7 @@ export default function Home() {
               const postImage = PlaceHolderImages.find(p => p.id === post.image);
               return (
               <AnimateOnScroll key={post.slug} delay={index * 100}>
-                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group">
+                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
                   {postImage && (
                     <div className="relative aspect-video overflow-hidden rounded-t-lg">
                        <Link href={`/blog/${post.slug}`}>
