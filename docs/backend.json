@@ -37,7 +37,8 @@
         "content",
         "excerpt",
         "slug",
-        "date"
+        "date",
+        "image"
       ]
     },
     "Product": {
@@ -71,93 +72,6 @@
       "type": "object",
       "description": "An empty object whose existence in the roles_admin collection indicates admin privileges for the user ID.",
       "properties": {}
-    },
-    "ContactInfo": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ContactInfo",
-      "type": "object",
-      "description": "Represents the organization's contact information.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for contact information record."
-        },
-        "address": {
-          "type": "string",
-          "description": "Physical address of the organization."
-        },
-        "phone": {
-          "type": "string",
-          "description": "Phone number of the organization."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the organization.",
-          "format": "email"
-        }
-      },
-      "required": [
-        "id",
-        "address",
-        "phone",
-        "email"
-      ]
-    },
-    "SocialMediaLink": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "SocialMediaLink",
-      "type": "object",
-      "description": "Represents a social media link for the organization.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the social media link."
-        },
-        "platform": {
-          "type": "string",
-          "description": "The name of the social media platform (e.g., Facebook, TikTok)."
-        },
-        "url": {
-          "type": "string",
-          "description": "The URL to the organization's profile on the social media platform.",
-          "format": "uri"
-        }
-      },
-      "required": [
-        "id",
-        "platform",
-        "url"
-      ]
-    },
-    "PageContent": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PageContent",
-      "type": "object",
-      "description": "Represents the content for a specific page (Home, About Us).",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the page content."
-        },
-        "pageName": {
-          "type": "string",
-          "description": "Name of the page (e.g., Home, About Us)."
-        },
-        "content": {
-          "type": "string",
-          "description": "The content of the page, likely in HTML or markdown format."
-        },
-        "lastUpdated": {
-          "type": "string",
-          "description": "Date and time when the page content was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "pageName",
-        "content"
-      ]
     }
   },
   "auth": {
@@ -201,54 +115,6 @@
         }
       },
       {
-        "path": "/contact_info/{contactInfoId}",
-        "definition": {
-          "entityName": "ContactInfo",
-          "schema": {
-            "$ref": "#/backend/entities/ContactInfo"
-          },
-          "description": "Stores contact information for the organization. Admins can update this information. Users can only read it.",
-          "params": [
-            {
-              "name": "contactInfoId",
-              "description": "Unique identifier for the contact information entry."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/social_media_links/{socialMediaLinkId}",
-        "definition": {
-          "entityName": "SocialMediaLink",
-          "schema": {
-            "$ref": "#/backend/entities/SocialMediaLink"
-          },
-          "description": "Stores links to the organization's social media profiles. Admins can update these links. Users can only read them.",
-          "params": [
-            {
-              "name": "socialMediaLinkId",
-              "description": "Unique identifier for the social media link."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/page_content/{pageContentId}",
-        "definition": {
-          "entityName": "PageContent",
-          "schema": {
-            "$ref": "#/backend/entities/PageContent"
-          },
-          "description": "Stores content for specific pages (e.g., Home, About Us). Admins can update page content. Users can only read it.",
-          "params": [
-            {
-              "name": "pageContentId",
-              "description": "Unique identifier for the page content."
-            }
-          ]
-        }
-      },
-      {
         "path": "/roles_admin/{userId}",
         "definition": {
           "entityName": "adminRole",
@@ -264,7 +130,6 @@
           ]
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to manage content for the Ascend Peptides website, ensuring admins can edit content while users can only view it.  \n\n**Authorization Independence:** To enforce admin-only write access, we leverage the `roles_admin` collection. The presence of a document in this collection for a given user ID grants admin privileges. No data from other collections is required to validate admin status, which maintains authorization independence.\n\n**Structural Segregation:** Data is segregated into collections based on its purpose: `blog_posts`, `products`, `contact_info`, `social_media_links`, and `page_content`. This separation simplifies security rules as each collection has distinct access requirements.\n\n**QAPs (Rules are not Filters):** The structure supports secure list operations by ensuring that only admins can write to the content collections. Users have read-only access. Existence checks in `roles_admin` ensure only authorized admins can perform write operations.\n\nSpecifically, admin status is determined by the presence of a document in the `roles_admin` collection, keyed by the user's UID. This approach means no `get()` calls are necessary in security rules to determine admin privileges, satisfying the Authorization Independence principle. The collection segregation and the use of a dedicated admin roles collection ensure that list operations are inherently secure because the data itself is protected from unauthorized modification."
+    ]
   }
 }

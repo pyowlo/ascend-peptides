@@ -1,5 +1,5 @@
 /**
- * @fileOverview This ruleset enforces a role-based access control model for the Ascend Peptides website content.
+ * @fileOverview This ruleset enforces a role-based access control model.
  *
  * Core Philosophy:
  * Only authenticated admins can create, update, or delete content. Read access is public for all content collections.
@@ -7,22 +7,12 @@
  * Data Structure:
  * - /blog_posts/{blogPostId}: Blog post content.
  * - /products/{productId}: Product information.
- * - /contact_info/{contactInfoId}: Organization contact information.
- * - /social_media_links/{socialMediaLinkId}: Links to social media profiles.
- * - /page_content/{pageContentId}: Content for specific pages (e.g., Home, About Us).
  * - /roles_admin/{userId}: Collection to store admin roles; the existence of a document for a user grants admin privileges.
  *
  * Key Security Decisions:
- * - Public read access to all content collections.
- * - Admin privileges are determined by the presence of a document in the `/roles_admin/{userId}` collection. This avoids costly `get()` calls in other rules.
- * - No data validation is performed in this prototyping phase to allow for flexible data shapes.
- * - `list` operations are allowed for all users for content collections and only for admins for the admin role collection.
- *
- * Denormalization for Authorization:
- * - Admin status is managed via the `/roles_admin/{userId}` collection. The existence of a document for a given user ID grants admin privileges. This avoids slow `get()` calls to verify admin status.
- *
- * Structural Segregation:
- * - Different content types (blog posts, products, etc.) are stored in separate collections to simplify access control.
+ * - Public read access to content collections.
+ * - Admin privileges are determined by the presence of a document in the `/roles_admin/{userId}` collection.
+ * - `list` operations are allowed for all users for content collections.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -30,11 +20,6 @@ service cloud.firestore {
 
     /**
      * @description Allows admins to manage blog posts, while users can read them.
-     * @path /blog_posts/{blogPostId}
-     * @allow (read): Any user can read blog posts.
-     * @allow (create, update, delete): Only admins can create, update, or delete blog posts.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete blog posts.
-     * @principle Role-based access control; public read, admin-only write.
      */
     match /blog_posts/{blogPostId} {
       allow get, list: if true;
@@ -43,11 +28,6 @@ service cloud.firestore {
 
     /**
      * @description Allows admins to manage products, while users can read them.
-     * @path /products/{productId}
-     * @allow (read): Any user can read products.
-     * @allow (create, update, delete): Only admins can create, update, or delete products.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete products.
-     * @principle Role-based access control; public read, admin-only write.
      */
     match /products/{productId} {
       allow get, list: if true;
@@ -55,71 +35,27 @@ service cloud.firestore {
     }
 
     /**
-     * @description Allows admins to manage contact information, while users can read it.
-     * @path /contact_info/{contactInfoId}
-     * @allow (read): Any user can read contact information.
-     * @allow (create, update, delete): Only admins can create, update, or delete contact information.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete contact information.
-     * @principle Role-based access control; public read, admin-only write.
-     */
-    match /contact_info/{contactInfoId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    /**
-     * @description Allows admins to manage social media links, while users can read them.
-     * @path /social_media_links/{socialMediaLinkId}
-     * @allow (read): Any user can read social media links.
-     * @allow (create, update, delete): Only admins can create, update, or delete social media links.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete social media links.
-     * @principle Role-based access control; public read, admin-only write.
-     */
-    match /social_media_links/{socialMediaLinkId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    /**
-     * @description Allows admins to manage page content, while users can read it.
-     * @path /page_content/{pageContentId}
-     * @allow (read): Any user can read page content.
-     * @allow (create, update, delete): Only admins can create, update, or delete page content.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete page content.
-     * @principle Role-based access control; public read, admin-only write.
-     */
-    match /page_content/{pageContentId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    /**
-     * @description Allows admins to manage admin roles. The existence of a document grants admin privileges.
-     * @path /roles_admin/{userId}
+     * @description Allows admins to manage admin roles.
      *   - Users can read their own role document to check their admin status.
      *   - Admins can read the full list of admins.
-     *   - Only admins can create new admin roles.
-     *   - Only admins can delete admin roles.
+     *   - Only admins can create or delete admin roles.
      */
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && request.auth.uid == userId;
       allow list: if isAdmin();
-      allow create: if isAdmin();
-      allow update: if false;
-      allow delete: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if false; // Disallow updates to admin roles
     }
 
     /**
      * @description Checks if a user is signed in.
-     * @returns {boolean} True if the user is signed in, false otherwise.
      */
     function isSignedIn() {
       return request.auth != null;
     }
 
     /**
-     * @description Checks if the requesting user has admin privileges by verifying the existence of a document in the roles_admin collection.
-     * @returns {boolean} True if the user is an admin, false otherwise.
+     * @description Checks if the requesting user has admin privileges.
      */
     function isAdmin() {
       return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
