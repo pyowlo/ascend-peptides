@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { collection, doc, query, orderBy, addDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -13,7 +13,7 @@ import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { addDocumentNonBlocking, updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useToast } from '@/hooks/use-toast';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 
@@ -44,16 +44,27 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
     },
   });
 
-  const onSubmit = (data: BlogPostFormValues) => {
-    if (post && firestore) {
-      updateDocumentNonBlocking(doc(firestore, 'blog_posts', post.id), data);
-      toast({ title: "Blog Post Updated!" });
-    } else if (blogPostsCollection) {
-      addDocumentNonBlocking(blogPostsCollection, data);
-      toast({ title: "Blog Post Added!" });
+  const onSubmit = async (data: BlogPostFormValues) => {
+    try {
+      if (post && firestore) {
+        // Non-blocking is fine for updates/deletes as they are less complex
+        updateDocumentNonBlocking(doc(firestore, 'blog_posts', post.id), data);
+        toast({ title: "Blog Post Updated!" });
+      } else if (blogPostsCollection) {
+        // Use the standard addDoc for creation and await it
+        await addDoc(blogPostsCollection, data);
+        toast({ title: "Blog Post Added!" });
+      }
+      onSave();
+      form.reset();
+    } catch (error: any) {
+        console.error("Failed to save blog post:", error);
+        toast({
+            variant: "destructive",
+            title: "Operation Failed",
+            description: error.message || "Could not save the blog post.",
+        });
     }
-    onSave();
-    form.reset();
   };
 
   return (
@@ -65,7 +76,9 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
         <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image ID</FormLabel><FormControl><Input {...field} placeholder="e.g. blog-intro-peptides" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="excerpt" render={({ field }) => (<FormItem><FormLabel>Excerpt</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="content" render={({ field }) => (<FormItem><FormLabel>Content (HTML)</FormLabel><FormControl><Textarea {...field} className="min-h-[200px]" /></FormControl><FormMessage /></FormItem>)} />
-        <Button type="submit">Save Post</Button>
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? 'Saving...' : 'Save Post'}
+        </Button>
       </form>
     </Form>
   );

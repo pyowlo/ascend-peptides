@@ -1,3 +1,4 @@
+
 'use client';
 import { useCollection, useFirebase, useMemoFirebase, getStorage } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
@@ -12,12 +13,12 @@ import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { v4 as uuidv4 } from 'uuid';
+import { addProduct, updateProduct } from '@/firebase/mutations';
+
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
@@ -26,7 +27,7 @@ const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().min(1, "Description is required"),
   image: z.any()
-    .refine((files) => files?.length === 1 || typeof files === 'string', "Image is required.")
+    .refine((files) => files?.length > 0 || typeof files === 'string', "Image is required.")
     .refine((files) => typeof files === 'string' || (files?.[0] && files[0].size <= MAX_FILE_SIZE), `Max file size is 5MB.`)
     .refine(
       (files) => typeof files === 'string' || (files?.[0] && ACCEPTED_IMAGE_TYPES.includes(files[0].type)),
@@ -46,52 +47,33 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
     defaultValues: product ? { ...product, image: product.image || '' } : { name: "", description: "", image: undefined },
   });
 
-  const onSubmit = (data: ProductFormValues) => {
+  const onSubmit = async (data: ProductFormValues) => {
     if (!firestore || !storage) return;
 
     try {
-        if (product) {
-            // TODO: Implement update logic with image handling
-            const productData = { name: data.name, description: data.description, image: product.image };
-            updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
-            toast({ title: "Product Updated!" });
-        } else {
-             if (!data.image || typeof data.image === 'string' || data.image.length === 0) {
-                throw new Error("A new image file must be provided for the product.");
-            }
-            
-            const file = data.image[0];
-            const imageRef = ref(storage, `products/${uuidv4()}-${file.name}`);
-            
-            const productData = {
-                name: data.name,
-                description: data.description,
-                image: '', // Start with a placeholder
-            };
-
-            // Immediately add the document to Firestore non-blockingly
-            const newDocRefPromise = addDocumentNonBlocking(collection(firestore, 'products'), productData);
-            toast({ title: "Product Added!" });
-
-            // In the background, upload the image and then update the doc
-            newDocRefPromise.then(docRef => {
-                uploadBytes(imageRef, file).then(snapshot => {
-                    getDownloadURL(snapshot.ref).then(url => {
-                        // Use the docRef from the addDocumentNonBlocking promise
-                        updateDocumentNonBlocking(docRef, { image: url });
-                    });
-                });
-            }).catch(error => {
-                 console.error("Failed to add product document:", error);
-                 toast({
-                     variant: "destructive",
-                     title: "Saving Failed",
-                     description: error.message || "Could not save the product document.",
-                 });
-            });
+      if (product) {
+        await updateProduct(firestore, storage, {
+          productId: product.id,
+          name: data.name,
+          description: data.description,
+          newImage: typeof data.image !== 'string' ? data.image[0] : undefined,
+          currentImageUrl: product.image,
+        });
+        toast({ title: "Product Updated!" });
+      } else {
+        if (!data.image || typeof data.image === 'string' || data.image.length === 0) {
+           throw new Error("A new image file must be provided for the product.");
         }
-        onSave();
-        form.reset();
+        const file = data.image[0];
+        await addProduct(firestore, storage, {
+          name: data.name,
+          description: data.description,
+          imageFile: file,
+        });
+        toast({ title: "Product Added!" });
+      }
+      onSave();
+      form.reset();
     } catch (error: any) {
         console.error("Operation failed:", error);
         toast({
@@ -155,7 +137,7 @@ export function ProductManagement() {
         <CardTitle>Products</CardTitle>
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogTrigger asChild>
-                <Button size="sm" onClick={() => setEditingProduct(undefined)}>
+                <Button size="sm" onClick={() => { setEditingProduct(undefined); setIsFormOpen(true); }}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Add Product
                 </Button>
