@@ -30,8 +30,7 @@ export default function ProductsPage() {
            const Icon = FlaskConical;
            return (
             <AnimateOnScroll key={product.id} delay={index * 100}>
-             <Link href={`/products/${product.id}`}>
-              <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center group cursor-pointer">
+             <div id={product.id} className="grid md:grid-cols-2 gap-8 md:gap-12 items-center group scroll-mt-24">
                 {/* Image on the left */}
                 <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg bg-secondary flex items-center justify-center p-4">
                   {product.image ? (
@@ -59,7 +58,6 @@ export default function ProductsPage() {
                   <p className="text-muted-foreground leading-relaxed">{product.description_long}</p>
                 </div>
               </div>
-              </Link>
             </AnimateOnScroll>
         )})}
       </div>

@@ -34,7 +34,7 @@ export default function Home() {
   const ProductCard = ({ product }: { product: any }) => {
     const Icon = FlaskConical;
     return (
-      <Link href={`/products/${product.id}`} className="h-full flex">
+      <Link href={`/products#${product.id}`} className="h-full flex">
         <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
           {product.image ? (
             <div className="relative aspect-video overflow-hidden rounded-t-lg">
