@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Accordion,
@@ -7,10 +6,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
+import { useCollection, useFirebase, useMemoFirebase, useUser } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { addDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { useToast } from "@/hooks/use-toast";
 import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
+import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 
 const faqSchema = z.object({
   question: z.string().min(1, "Question is required"),
@@ -85,12 +85,20 @@ function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer
 }
 
 export default function FaqPage() {
-  const { firestore } = useFirebase();
+  const { auth, firestore } = useFirebase();
+  const { user, isUserLoading } = useUser();
   const faqsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'faqs') : null, [firestore]);
   const { data: faqs, isLoading } = useCollection(faqsCollection);
   const isAdmin = useUserIsAdmin();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState<{ id: string, question: string, answer: string } | undefined>(undefined);
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [isUserLoading, user, auth]);
+
 
   return (
     <div className="container max-w-4xl py-16 md:py-24">

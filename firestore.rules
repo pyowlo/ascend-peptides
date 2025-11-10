@@ -98,13 +98,13 @@ service cloud.firestore {
      * @path /roles_admin/{userId}
      *   - Users can read their own role document to check their admin status.
      *   - Admins can read the full list of admins.
-     *   - Any signed-in user can create their own admin role document (for prototyping).
+     *   - Only admins can create new admin roles.
      *   - Only admins can delete admin roles.
      */
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && request.auth.uid == userId;
       allow list: if isAdmin();
-      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isAdmin();
       allow update: if false;
       allow delete: if isAdmin();
     }
@@ -122,7 +122,7 @@ service cloud.firestore {
      * @returns {boolean} True if the user is an admin, false otherwise.
      */
     function isAdmin() {
-      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
   }
 }

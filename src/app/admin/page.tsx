@@ -2,68 +2,109 @@
 
 import { useFirebase, useUser } from '@/firebase';
 import {
-  initiateAnonymousSignIn,
   initiateEmailSignIn,
 } from '@/firebase/non-blocking-login';
 import { Button } from '@/components/ui/button';
 import { useUserIsAdmin } from '@/hooks/use-user-is-admin';
-import { doc } from 'firebase/firestore';
-import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+const loginSchema = z.object({
+  email: z.string().email("Please enter a valid email address."),
+  password: z.string().min(1, "Password is required."),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function AdminPage() {
-  const { auth, firestore } = useFirebase();
+  const { auth } = useFirebase();
   const { user, isUserLoading } = useUser();
   const isAdmin = useUserIsAdmin();
   const { toast } = useToast();
 
-  useEffect(() => {
-    // If no user is logged in after the initial check, sign in anonymously.
-    if (!isUserLoading && !user) {
-      initiateAnonymousSignIn(auth);
-    }
-  }, [isUserLoading, user, auth]);
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
 
-  const grantAdminRole = () => {
-    if (user) {
-      const adminRoleRef = doc(firestore, 'roles_admin', user.uid);
-      setDocumentNonBlocking(adminRoleRef, { isAdmin: true }, {});
-      toast({
-        title: 'Admin Role Granted',
-        description: 'You are now an administrator.',
-      });
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'You must be signed in to grant admin roles.',
-      });
-    }
+  const handleLogin = (data: LoginFormValues) => {
+    initiateEmailSignIn(auth, data.email, data.password);
+    toast({
+      title: 'Signing In...',
+      description: 'Please wait while we verify your credentials.',
+    });
   };
+  
+  const handleLogout = () => {
+    auth.signOut();
+    toast({
+        title: 'Signed Out',
+        description: 'You have been successfully signed out.',
+    });
+  }
 
   if (isUserLoading) {
-    return <p>Loading user status...</p>;
+    return <p className="text-center py-16">Loading...</p>;
+  }
+  
+  if (user && !user.isAnonymous && isAdmin) {
+    return (
+        <div className="container py-16 md:py-24 text-center">
+            <h1 className="text-3xl font-bold mb-4">Admin Control Panel</h1>
+            <p className="mb-4">Welcome back, {user.email}.</p>
+            <p className="text-green-500 font-semibold mb-8">You have administrator privileges.</p>
+            <Button onClick={handleLogout}>Sign Out</Button>
+        </div>
+    )
   }
 
   return (
-    <div className="container py-16 md:py-24 text-center">
-      <h1 className="text-3xl font-bold mb-4">Admin Control Panel</h1>
-      {user ? (
-        <div>
-          <p className="mb-4">Welcome, {user.isAnonymous ? 'Anonymous User' : user.email} (UID: {user.uid})</p>
-          {isAdmin ? (
-            <p className="text-green-500 font-semibold">You have administrator privileges.</p>
-          ) : (
-            <div className="flex flex-col items-center gap-4">
-              <p>You are a standard user.</p>
-              <Button onClick={grantAdminRole}>Become an Admin</Button>
-            </div>
-          )}
-        </div>
-      ) : (
-         <p>Please sign in to manage roles.</p>
-      )}
+    <div className="container py-16 md:py-24 flex items-center justify-center">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-2xl text-center">Administrator Login</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleLogin)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="admin@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input type="password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? 'Signing In...' : 'Sign In'}
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
