@@ -123,12 +123,12 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
 
 export function ProductManagement() {
   const { firestore } = useFirebase();
+  const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const { data: products, isLoading } = useCollection(productsCollection);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & { name: string; description: string; image: string; }) | undefined>(undefined);
-  const { toast } = useToast();
-
+  
   const handleDelete = (id: string) => {
     if(firestore) {
       deleteDocumentNonBlocking(doc(firestore, 'products', id));
