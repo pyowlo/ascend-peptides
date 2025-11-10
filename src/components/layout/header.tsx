@@ -37,9 +37,7 @@ export function Header() {
 
   const getLinkClass = (href: string) => {
     const baseClass = "transition-colors hover:text-white text-gray-300";
-    if (!isClient) {
-      return baseClass;
-    }
+    if (!isClient) return baseClass; // Don't apply active styles on server or before hydration
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
     return cn(baseClass, isActive && "text-white font-semibold");
   };
@@ -81,7 +79,7 @@ export function Header() {
                 <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4" onClick={() => setIsOpen(false)}>
                   <AscendLogo width={200} height={70} className="text-primary" />
                 </Link>
-                {navLinks.map((link) => (
+                {isClient && navLinks.map((link) => (
                   <SheetClose asChild key={link.href}>
                     <Link
                       href={link.href}
@@ -98,6 +96,7 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 )}
+                {!isClient && <div className="h-96" />}
               </nav>
             </SheetContent>
           </Sheet>
