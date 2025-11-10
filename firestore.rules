@@ -2,21 +2,24 @@
  * @fileoverview Firestore Security Rules for Prototyping.
  *
  * Core Philosophy:
- * This ruleset prioritizes security by enforcing authorization checks on all write operations while keeping data validation minimal for rapid prototyping.  It assumes a public-read, owner-write model for blog posts.
+ * This ruleset prioritizes security by enforcing authorization checks on all write operations while keeping data validation minimal for rapid prototyping.  It assumes a public-read, owner-write model for blog posts and a self-read model for admin roles.
  *
  * Data Structure:
- * The data is organized under the top-level `/blog_posts/{blogPostId}` collection.
+ * - `/blog_posts/{blogPostId}`: Stores public blog content.
+ * - `/roles_admin/{uid}`: Stores admin role flags for users.
+ * - `/products/{productId}`: Stores product information.
  *
  * Key Security Decisions:
- * - Read access (get, list) to `/blog_posts` is completely public.
- * - Write access (create, update, delete) to `/blog_posts` requires the user to be the author of the blog post.
- * - The rules enforce the `author` field consistency between the request and the document itself.  This prevents users from creating documents on behalf of others or changing the author after creation.
+ * - Read access to `/blog_posts` is public.
+ * - Write access to `/blog_posts` requires authenticated authorship.
+ * - Read access to a user's own document in `/roles_admin` is allowed to check for admin privileges.
+ * - Admin role documents themselves cannot be written by clients to prevent self-promotion to admin status.
+ * - Public read access for products.
+ * - Write access for products is restricted to authenticated users (admins).
  *
  * Denormalization for Authorization:
- * - The `author` field within each `/blog_posts/{blogPostId}` document is used to directly determine ownership, avoiding costly `get()` calls to other collections.
- *
- * Structural Segregation:
- * - All posts are stored in a single top-level collection, which implies a public-facing nature.
+ * - The `author` field in blog posts is used for direct ownership checks.
+ * - Admin status is checked by reading a document with the user's UID as the ID in `roles_admin`.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -24,23 +27,29 @@ service cloud.firestore {
 
     /**
      * @description Controls access to individual blog post documents.
-     * @path /blog_posts/{blogPostId}
-     * @allow (get, list) Anyone can read blog posts.
-     * @allow (create) Authenticated user can create a blog post if they are the author.
-     * @allow (update, delete) Authenticated user can update or delete a blog post if they are the author.
-     * @deny (create) Unauthenticated user cannot create a blog post.
-     * @deny (update, delete) Authenticated user cannot update or delete a blog post if they are not the author.
-     * @principle Enforces document ownership for writes, allows public reads.
      */
     match /blog_posts/{blogPostId} {
-      // Allow anyone to read blog posts
       allow get, list: if true;
-
-      // Allow create only if the user is signed in and the author field matches the user ID.
       allow create: if isSignedIn() && request.resource.data.author == request.auth.uid;
+      allow update, delete: if isSignedIn() && isOwner(get(/databases/$(database)/documents/blog_posts/$(blogPostId)).data.author);
+    }
+    
+    /**
+     * @description Controls access to product documents.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() && isUserAdmin();
+    }
 
-      // Allow update and delete only if the user is signed in and is the owner of the blog post.
-      allow update, delete: if isSignedIn() && isExistingOwner(resource.data.author);
+    /**
+     * @description Controls access to admin role documents.
+     * Users can read their own admin status, but cannot write to it.
+     * Writes should be done via a trusted server or the Firebase Console.
+     */
+    match /roles_admin/{uid} {
+      allow get: if isSignedIn() && isOwner(uid);
+      allow list, create, update, delete: if false;
     }
 
     // Helper functions
@@ -51,9 +60,9 @@ service cloud.firestore {
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
-
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
+    
+    function isUserAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
   }
 }
