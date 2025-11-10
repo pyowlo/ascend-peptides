@@ -2,7 +2,6 @@
 'use client';
 
 import { useFirebase, useUser } from '@/firebase';
-import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { Button } from '@/components/ui/button';
 import { useUserIsAdmin } from '@/hooks/use-user-is-admin';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +12,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AdminDashboard } from '@/components/admin-dashboard';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -32,12 +32,25 @@ export default function AdminPage() {
     defaultValues: { email: "", password: "" },
   });
 
-  const handleLogin = (data: LoginFormValues) => {
-    initiateEmailSignIn(auth, data.email, data.password);
-    toast({
-      title: 'Signing In...',
-      description: 'Please wait while we verify your credentials.',
-    });
+  const handleLogin = async (data: LoginFormValues) => {
+    try {
+      await signInWithEmailAndPassword(auth, data.email, data.password);
+      toast({
+        title: 'Sign-in Successful',
+        description: 'Welcome back!',
+      });
+    } catch (error: any) {
+      console.error("Sign-in failed:", error);
+      let description = "An unknown error occurred.";
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        description = "Invalid email or password. Please try again.";
+      }
+      toast({
+        variant: "destructive",
+        title: 'Sign-in Failed',
+        description: description,
+      });
+    }
   };
   
   const handleLogout = () => {
@@ -105,6 +118,12 @@ export default function AdminPage() {
               </Button>
             </form>
           </Form>
+           {user && !isAdmin && !isUserLoading && (
+            <div className="mt-4 text-center text-red-500">
+              <p>Sign-in successful, but you do not have admin privileges.</p>
+              <p className="text-sm text-muted-foreground mt-1">Please ensure an admin record exists for your user in the 'roles_admin' collection in Firestore.</p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
