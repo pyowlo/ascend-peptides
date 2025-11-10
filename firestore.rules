@@ -94,12 +94,16 @@ service cloud.firestore {
     }
 
     /**
-     * @description Allows admins to manage admin roles.  The existence of a document grants admin privileges.
+     * @description Allows admins to manage admin roles. The existence of a document grants admin privileges.
      * @path /roles_admin/{userId}
-     *   In this prototyping phase, all document validation is skipped.
+     *   - Users can read their own role document to check their admin status.
+     *   - Admins can read the full list of admins.
+     *   - Any signed-in user can create their own admin role document (for prototyping).
+     *   - Only admins can delete admin roles.
      */
     match /roles_admin/{userId} {
-      allow get, list: if isAdmin();
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow list: if isAdmin();
       allow create: if isSignedIn() && request.auth.uid == userId;
       allow update: if false;
       allow delete: if isAdmin();
