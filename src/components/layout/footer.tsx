@@ -16,7 +16,7 @@ export function Footer() {
       <div className="container py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2 font-bold text-lg">
-            <AscendLogo width={24} height={24} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+            <AscendLogo width={200} height={70} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
           </div>
           <div className="flex gap-4">
             {socialLinks.map((social) => (
