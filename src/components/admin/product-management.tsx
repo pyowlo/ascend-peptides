@@ -18,18 +18,12 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { addProduct, updateProduct } from '@/firebase/mutations';
 import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
-const imageSchema = typeof window === 'undefined'
-  ? z.any()
-  : z.instanceof(FileList).refine(files => files?.length > 0, 'Image is required.');
-
+// Use z.any() for the image field to avoid server-side errors with FileList.
+// Validation will be handled in the component logic.
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().min(1, "Description is required"),
-  image: imageSchema.optional(),
-});
-
-const productSchemaForCreate = productSchema.extend({
-  image: imageSchema,
+  image: z.any().optional(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -40,21 +34,35 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
   const [isSaving, setIsSaving] = useState(false);
 
   const form = useForm<ProductFormValues>({
-    resolver: zodResolver(product ? productSchema : productSchemaForCreate),
-    defaultValues: product || { name: "", description: "" },
+    resolver: zodResolver(productSchema),
+    defaultValues: product ? { name: product.name, description: product.description } : { name: "", description: "" },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
-    if (!firestore || !storage) return;
+    if (!firestore || !storage) {
+        toast({
+            variant: "destructive",
+            title: "Firebase not available",
+            description: "Please try again later.",
+        });
+        return;
+    }
     
     setIsSaving(true);
     try {
-      const imageFile = data.image?.[0];
+      const imageFile = data.image && data.image.length > 0 ? data.image[0] : undefined;
 
       if (product) {
+        // Update existing product
         await updateProduct(firestore, storage, product.id, { name: data.name, description: data.description }, imageFile);
         toast({ title: "Product Updated!" });
-      } else if (imageFile) {
+      } else {
+        // Create new product
+        if (!imageFile) {
+          form.setError("image", { type: "manual", message: "Image is required." });
+          setIsSaving(false);
+          return;
+        }
         await addProduct(firestore, storage, { name: data.name, description: data.description }, imageFile);
         toast({ title: "Product Added!" });
       }
@@ -88,8 +96,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
                             type="file"
                             accept="image/*"
                             onChange={(e) => {
-                                const files = e.target.files;
-                                onChange(files);
+                                onChange(e.target.files);
                             }}
                             {...rest}
                         />
@@ -128,7 +135,12 @@ export function ProductManagement() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Products</CardTitle>
-        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <Dialog open={isFormOpen} onOpenChange={(isOpen) => {
+          setIsFormOpen(isOpen);
+          if (!isOpen) {
+            setEditingProduct(undefined);
+          }
+        }}>
             <DialogTrigger asChild>
                 <Button size="sm" onClick={() => { setEditingProduct(undefined); setIsFormOpen(true); }}>
                     <PlusCircle className="mr-2 h-4 w-4" />
