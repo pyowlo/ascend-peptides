@@ -28,9 +28,15 @@ const productSchema = z.object({
   description: z.string().min(1, "Description is required"),
   image: z.any()
     .refine((files) => files?.length > 0 || typeof files === 'string', "Image is required.")
-    .refine((files) => typeof files === 'string' || (files?.[0] && files[0].size <= MAX_FILE_SIZE), `Max file size is 5MB.`)
+    .refine((files) => {
+        if (typeof files === 'string' || files?.length === 0) return true; // Already uploaded or not changed
+        return files?.[0]?.size <= MAX_FILE_SIZE;
+    }, `Max file size is 5MB.`)
     .refine(
-      (files) => typeof files === 'string' || (files?.[0] && ACCEPTED_IMAGE_TYPES.includes(files[0].type)),
+      (files) => {
+        if (typeof files === 'string' || files?.length === 0) return true; // Already uploaded or not changed
+        return ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type);
+      },
       ".jpg, .jpeg, .png and .webp files are accepted."
     ),
 });
