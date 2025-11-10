@@ -5,8 +5,8 @@ import { TikTok, WhatsApp, AscendLogo } from "@/components/icons";
 
 export function Footer() {
   const socialLinks = [
-    { name: "Facebook", icon: Facebook, href: "#" },
-    { name: "TikTok", icon: TikTok, href: "#" },
+    { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/people/AscendOfficial/61580270062079/" },
+    { name: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" },
     { name: "Instagram", icon: Instagram, href: "#" },
     { name: "WhatsApp", icon: WhatsApp, href: "#" },
   ];
