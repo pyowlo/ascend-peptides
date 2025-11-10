@@ -6,7 +6,7 @@
  *
  * Data Structure:
  * - /blog_posts/{blogPostId}: Blog post content.
- * - /faqs/{faqId}: Frequently asked questions.
+ * - /products/{productId}: Product information.
  * - /contact_info/{contactInfoId}: Organization contact information.
  * - /social_media_links/{socialMediaLinkId}: Links to social media profiles.
  * - /page_content/{pageContentId}: Content for specific pages (e.g., Home, About Us).
@@ -22,7 +22,7 @@
  * - Admin status is managed via the `/roles_admin/{userId}` collection. The existence of a document for a given user ID grants admin privileges. This avoids slow `get()` calls to verify admin status.
  *
  * Structural Segregation:
- * - Different content types (blog posts, FAQs, etc.) are stored in separate collections to simplify access control.
+ * - Different content types (blog posts, products, etc.) are stored in separate collections to simplify access control.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -42,14 +42,14 @@ service cloud.firestore {
     }
 
     /**
-     * @description Allows admins to manage FAQs, while users can read them.
-     * @path /faqs/{faqId}
-     * @allow (read): Any user can read FAQs.
-     * @allow (create, update, delete): Only admins can create, update, or delete FAQs.
-     * @deny (create, update, delete): Non-admin users cannot create, update, or delete FAQs.
+     * @description Allows admins to manage products, while users can read them.
+     * @path /products/{productId}
+     * @allow (read): Any user can read products.
+     * @allow (create, update, delete): Only admins can create, update, or delete products.
+     * @deny (create, update, delete): Non-admin users cannot create, update, or delete products.
      * @principle Role-based access control; public read, admin-only write.
      */
-    match /faqs/{faqId} {
+    match /products/{productId} {
       allow get, list: if true;
       allow create, update, delete: if isAdmin();
     }

@@ -1,9 +1,8 @@
+
 'use client';
 
 import { useFirebase, useUser } from '@/firebase';
-import {
-  initiateEmailSignIn,
-} from '@/firebase/non-blocking-login';
+import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { Button } from '@/components/ui/button';
 import { useUserIsAdmin } from '@/hooks/use-user-is-admin';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +12,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AdminDashboard } from '@/components/admin-dashboard';
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -54,11 +54,13 @@ export default function AdminPage() {
   
   if (user && !user.isAnonymous && isAdmin) {
     return (
-        <div className="container py-16 md:py-24 text-center">
-            <h1 className="text-3xl font-bold mb-4">Admin Control Panel</h1>
+        <div className="container py-16 md:py-24">
+            <div className="flex justify-between items-center mb-8">
+              <h1 className="text-3xl font-bold">Admin Control Panel</h1>
+              <Button onClick={handleLogout} variant="outline">Sign Out</Button>
+            </div>
             <p className="mb-4">Welcome back, {user.email}.</p>
-            <p className="text-green-500 font-semibold mb-8">You have administrator privileges.</p>
-            <Button onClick={handleLogout}>Sign Out</Button>
+            <AdminDashboard />
         </div>
     )
   }

@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Accordion,
@@ -47,6 +48,7 @@ function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer
       toast({ title: "FAQ Added!" });
     }
     onSave();
+    form.reset();
   };
 
   return (
@@ -84,20 +86,39 @@ function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer
   );
 }
 
+const staticFaqs = [
+    {
+      "id": "1",
+      "question": "What are peptides?",
+      "answer": "Peptides are short chains of amino acids that act as signaling molecules in the body, helping to regulate a wide variety of biological functions."
+    },
+    {
+      "id": "2",
+      "question": "Are your peptides tested for purity?",
+      "answer": "Yes, all of our peptides undergo rigorous third-party testing to ensure the highest levels of purity, potency, and safety."
+    },
+    {
+      "id": "3",
+      "question": "How should I store my peptides?",
+      "answer": "Peptides should be stored in a cool, dark place. For long-term storage, refrigeration is recommended to maintain optimal stability."
+    },
+    {
+      "id": "4",
+      "question": "Do I need a prescription?",
+      "answer": "Our peptides are intended for research purposes only and are not for human consumption. A prescription is not required for purchase."
+    }
+  ];
+
 export default function FaqPage() {
-  const { auth, firestore } = useFirebase();
   const { user, isUserLoading } = useUser();
-  const faqsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'faqs') : null, [firestore]);
-  const { data: faqs, isLoading } = useCollection(faqsCollection);
   const isAdmin = useUserIsAdmin();
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingFaq, setEditingFaq] = useState<{ id: string, question: string, answer: string } | undefined>(undefined);
+
 
   useEffect(() => {
     if (!isUserLoading && !user) {
-      initiateAnonymousSignIn(auth);
+      initiateAnonymousSignIn();
     }
-  }, [isUserLoading, user, auth]);
+  }, [isUserLoading, user]);
 
 
   return (
@@ -111,43 +132,14 @@ export default function FaqPage() {
         </div>
       </AnimateOnScroll>
 
-      {isAdmin && (
-        <div className="text-center mb-8">
-          <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={() => setEditingFaq(undefined)}>Add New FAQ</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{editingFaq ? 'Edit FAQ' : 'Add New FAQ'}</DialogTitle>
-              </DialogHeader>
-              <FaqForm faq={editingFaq} onSave={() => setIsFormOpen(false)} />
-            </DialogContent>
-          </Dialog>
-        </div>
-      )}
 
       <AnimateOnScroll delay={100}>
         <Accordion type="single" collapsible className="w-full">
-          {isLoading && <p>Loading FAQs...</p>}
-          {faqs?.map((faq, index) => (
+          {staticFaqs?.map((faq, index) => (
             <AccordionItem key={faq.id} value={`item-${index}`}>
               <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
               <AccordionContent className="text-base text-muted-foreground">
                 {faq.answer}
-                 {isAdmin && (
-                   <Dialog>
-                    <DialogTrigger asChild>
-                      <Button variant="link" className="p-0 mt-2" onClick={() => setEditingFaq(faq)}>Edit</Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Edit FAQ</DialogTitle>
-                      </DialogHeader>
-                      <FaqForm faq={editingFaq} onSave={() => {}} />
-                    </DialogContent>
-                  </Dialog>
-                 )}
               </AccordionContent>
             </AccordionItem>
           ))}

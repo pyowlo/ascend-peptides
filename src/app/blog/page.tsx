@@ -1,16 +1,20 @@
 
-
+'use client';
 import Image from "next/image";
 import Link from "next/link";
-import { getBlogPosts } from "@/lib/blog-posts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format } from "date-fns";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
+import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
+import { collection, query, orderBy } from "firebase/firestore";
 
 export default function BlogPage() {
-  const posts = getBlogPosts();
+  const { firestore } = useFirebase();
+  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
+  const postsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, orderBy('date', 'desc')) : null, [blogPostsCollection]);
+  const { data: posts, isLoading } = useCollection(postsQuery);
 
   return (
     <div className="container py-16 md:py-24">
@@ -23,8 +27,10 @@ export default function BlogPage() {
         </div>
       </AnimateOnScroll>
 
+      {isLoading && <p className="text-center">Loading posts...</p>}
+
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {posts.map((post, index) => {
+        {posts?.map((post, index) => {
            const postImage = PlaceHolderImages.find(p => p.id === post.image);
            return (
             <AnimateOnScroll key={post.slug} delay={index * 100}>

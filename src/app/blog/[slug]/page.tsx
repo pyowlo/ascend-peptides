@@ -1,25 +1,41 @@
 
-
-import { getBlogPost, getBlogPosts } from "@/lib/blog-posts";
+'use client';
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format } from "date-fns";
-import { Card, CardContent } from "@/components/ui/card";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-
-export async function generateStaticParams() {
-  const posts = getBlogPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
+import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import { useEffect } from "react";
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getBlogPost(params.slug);
+  const { firestore } = useFirebase();
+  
+  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
+  
+  const postQuery = useMemoFirebase(
+    () => blogPostsCollection ? query(blogPostsCollection, where('slug', '==', params.slug), limit(1)) : null,
+    [blogPostsCollection, params.slug]
+  );
+  
+  const { data: posts, isLoading } = useCollection(postQuery);
+
+  const post = posts?.[0];
+
+  useEffect(() => {
+    if (!isLoading && !post) {
+      // notFound(); // This causes issues in client components with hooks
+    }
+  }, [isLoading, post]);
+
+  if (isLoading) {
+    return <p className="container text-center py-24">Loading post...</p>;
+  }
 
   if (!post) {
-    notFound();
+    // A simple not found message for client-side rendering
+    return <p className="container text-center py-24">Post not found.</p>;
   }
 
   const postImage = PlaceHolderImages.find(p => p.id === post.image);

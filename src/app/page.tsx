@@ -1,38 +1,29 @@
 
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, FlaskConical } from "lucide-react";
-import { getBlogPosts } from "@/lib/blog-posts";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
+import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
+import { collection, query, limit } from "firebase/firestore";
 
 export default function Home() {
-  const latestPosts = getBlogPosts().slice(0, 3);
+  const { firestore } = useFirebase();
+
+  const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
+  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
+  
+  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, limit(3)) : null, [blogPostsCollection]);
+
+  const { data: latestPosts, isLoading: isLoadingPosts } = useCollection(latestPostsQuery);
+  const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
+
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
-
-  const products = [
-    {
-      name: "Rejuvenate X",
-      description: "A cutting-edge peptide blend designed to support cellular repair and promote youthful vitality. Enhances skin elasticity and reduces oxidative stress.",
-      image: "product-rejuvenate",
-      icon: FlaskConical
-    },
-    {
-      name: "Build Pro",
-      description: "Formulated for athletes and fitness enthusiasts to accelerate lean muscle growth, improve strength, and shorten recovery times post-workout.",
-      image: "product-build",
-      icon: FlaskConical
-    },
-    {
-      name: "Cogni-Boost",
-      description: "A nootropic peptide complex aimed at enhancing cognitive function, improving mental clarity, and supporting long-term brain health.",
-      image: "product-cogni",
-      icon: FlaskConical
-    }
-  ];
 
   return (
     <div className="flex flex-col">
@@ -130,11 +121,12 @@ export default function Home() {
             </div>
           </AnimateOnScroll>
           <div className="grid md:grid-cols-3 gap-8">
-            {products.map((product, index) => {
+            {isLoadingProducts && <p>Loading products...</p>}
+            {products?.map((product, index) => {
               const productImage = PlaceHolderImages.find(p => p.id === product.image);
-              const Icon = product.icon;
+              const Icon = FlaskConical;
               return (
-              <AnimateOnScroll key={product.name} delay={index * 100}>
+              <AnimateOnScroll key={product.id} delay={index * 100}>
                 <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
                   {productImage && (
                     <div className="relative aspect-video overflow-hidden rounded-t-lg">
@@ -175,7 +167,8 @@ export default function Home() {
             </div>
           </AnimateOnScroll>
           <div className="grid md:grid-cols-3 gap-8">
-            {latestPosts.map((post, index) => {
+            {isLoadingPosts && <p>Loading posts...</p>}
+            {latestPosts?.map((post, index) => {
               const postImage = PlaceHolderImages.find(p => p.id === post.image);
               return (
               <AnimateOnScroll key={post.slug} delay={index * 100}>
