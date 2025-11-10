@@ -1,4 +1,4 @@
-
+'use client';
 import {
   Accordion,
   AccordionContent,
@@ -6,31 +6,90 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
+import { useCollection, useFirebase } from "@/firebase";
+import { collection, doc } from "firebase/firestore";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { addDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { useToast } from "@/hooks/use-toast";
+import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
 
-const faqs = [
-  {
-    question: "What are peptides?",
-    answer: "Peptides are short chains of amino acids, which are the building blocks of proteins. They act as signaling molecules in your body, instructing cells and molecules on what functions to perform."
-  },
-  {
-    question: "Are peptides safe?",
-    answer: "When sourced from a reputable supplier and used correctly, many peptides have a high safety profile. They are often naturally occurring in the body. However, it's crucial to consult with a healthcare professional before starting any new therapy."
-  },
-  {
-    question: "How are peptides administered?",
-    answer: "The administration method depends on the specific peptide. Common methods include subcutaneous injections, nasal sprays, and topical creams. Always follow the specific instructions for your product."
-  },
-  {
-    question: "What is the difference between peptides and proteins?",
-    answer: "The main difference is size. Peptides are generally defined as having 50 or fewer amino acids, while proteins are made up of longer chains. This smaller size allows peptides to be absorbed and utilized by the body more easily."
-  },
-  {
-    question: "How should I store my peptides?",
-    answer: "Most peptides are sensitive to light and temperature. They should typically be stored in a cool, dark place. Lyophilized (freeze-dried) peptides should be refrigerated, and once reconstituted with bacteriostatic water, they should be kept refrigerated and used within a specific timeframe."
-  }
-];
+const faqSchema = z.object({
+  question: z.string().min(1, "Question is required"),
+  answer: z.string().min(1, "Answer is required"),
+});
+
+type FaqFormValues = z.infer<typeof faqSchema>;
+
+function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer: string }, onSave: () => void }) {
+  const { firestore } = useFirebase();
+  const { toast } = useToast();
+  const faqsCollection = collection(firestore, 'faqs');
+  const form = useForm<FaqFormValues>({
+    resolver: zodResolver(faqSchema),
+    defaultValues: faq || { question: "", answer: "" },
+  });
+
+  const onSubmit = (data: FaqFormValues) => {
+    if (faq) {
+      updateDocumentNonBlocking(doc(firestore, 'faqs', faq.id), data);
+      toast({ title: "FAQ Updated!" });
+    } else {
+      addDocumentNonBlocking(faqsCollection, data);
+      toast({ title: "FAQ Added!" });
+    }
+    onSave();
+  };
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="question"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Question</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="answer"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Answer</FormLabel>
+              <FormControl>
+                <Textarea {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit">Save</Button>
+      </form>
+    </Form>
+  );
+}
 
 export default function FaqPage() {
+  const { firestore } = useFirebase();
+  const faqsCollection = collection(firestore, 'faqs');
+  const { data: faqs, isLoading } = useCollection(faqsCollection);
+  const isAdmin = useUserIsAdmin();
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
   return (
     <div className="container max-w-4xl py-16 md:py-24">
       <AnimateOnScroll>
@@ -42,13 +101,43 @@ export default function FaqPage() {
         </div>
       </AnimateOnScroll>
 
+      {isAdmin && (
+        <div className="text-center mb-8">
+          <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+            <DialogTrigger asChild>
+              <Button>Add New FAQ</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add New FAQ</DialogTitle>
+              </DialogHeader>
+              <FaqForm onSave={() => setIsFormOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        </div>
+      )}
+
       <AnimateOnScroll delay={100}>
         <Accordion type="single" collapsible className="w-full">
-          {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`}>
+          {isLoading && <p>Loading FAQs...</p>}
+          {faqs?.map((faq, index) => (
+            <AccordionItem key={faq.id} value={`item-${index}`}>
               <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
               <AccordionContent className="text-base text-muted-foreground">
                 {faq.answer}
+                 {isAdmin && (
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="link" className="p-0 mt-2">Edit</Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Edit FAQ</DialogTitle>
+                      </DialogHeader>
+                      <FaqForm faq={faq} onSave={() => {}} />
+                    </DialogContent>
+                  </Dialog>
+                 )}
               </AccordionContent>
             </AccordionItem>
           ))}

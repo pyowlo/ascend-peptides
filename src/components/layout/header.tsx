@@ -11,6 +11,7 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import { useState } from "react";
+import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -22,6 +23,8 @@ const navLinks = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const isAdmin = useUserIsAdmin();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
@@ -40,6 +43,11 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+           {isAdmin && (
+            <Link href="/admin" className="transition-colors hover:text-primary font-semibold text-primary">
+              Admin
+            </Link>
+          )}
         </nav>
 
         <div className="md:hidden">
@@ -66,6 +74,13 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
+                 {isAdmin && (
+                  <SheetClose asChild>
+                    <Link href="/admin" className="text-lg font-medium transition-colors text-primary hover:text-primary">
+                      Admin
+                    </Link>
+                  </SheetClose>
+                )}
               </nav>
             </SheetContent>
           </Sheet>
