@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -14,13 +15,13 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[70vh] w-full flex items-center justify-center text-center text-white">
+      <section className="relative h-[60vh] md:h-[70vh] w-full flex items-center justify-center text-center text-white group overflow-hidden">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             priority
             data-ai-hint={heroImage.imageHint}
           />
@@ -49,21 +50,21 @@ export default function Home() {
             </p>
             <ul className="space-y-4">
               <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
                 <div>
                   <h3 className="font-semibold">Purity Guaranteed</h3>
                   <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
                 </div>
               </li>
               <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
                 <div>
                   <h3 className="font-semibold">Scientifically Formulated</h3>
                   <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
                 </div>
               </li>
               <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
                 <div>
                   <h3 className="font-semibold">Dedicated Support</h3>
                   <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
@@ -71,13 +72,13 @@ export default function Home() {
               </li>
             </ul>
           </div>
-          <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+          <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
             {whyUsImage && (
                 <Image
                     src={whyUsImage.imageUrl}
                     alt={whyUsImage.description}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                     data-ai-hint={whyUsImage.imageHint}
                 />
             )}
@@ -98,15 +99,15 @@ export default function Home() {
             {latestPosts.map((post) => {
               const postImage = PlaceHolderImages.find(p => p.id === post.image);
               return (
-              <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300">
+              <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300 group">
                 {postImage && (
-                  <div className="relative aspect-video">
+                  <div className="relative aspect-video overflow-hidden rounded-t-lg">
                      <Link href={`/blog/${post.slug}`}>
                         <Image 
                           src={postImage.imageUrl} 
                           alt={postImage.description}
                           fill
-                          className="object-cover rounded-t-lg"
+                          className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
                           data-ai-hint={postImage.imageHint}
                         />
                       </Link>

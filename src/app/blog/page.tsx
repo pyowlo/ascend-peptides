@@ -23,15 +23,15 @@ export default function BlogPage() {
         {posts.map((post) => {
            const postImage = PlaceHolderImages.find(p => p.id === post.image);
            return (
-          <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300">
+          <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300 group">
              {postImage && (
-              <div className="relative aspect-video">
+              <div className="relative aspect-video overflow-hidden rounded-t-lg">
                 <Link href={`/blog/${post.slug}`}>
                   <Image 
                     src={postImage.imageUrl} 
                     alt={postImage.description}
                     fill
-                    className="object-cover rounded-t-lg"
+                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                     data-ai-hint={postImage.imageHint}
                   />
                 </Link>

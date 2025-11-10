@@ -16,13 +16,13 @@ export function Footer() {
       <div className="container py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2 font-bold text-lg">
-            <Syringe className="h-6 w-6 text-primary" />
+            <Syringe className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
             <span className="font-headline">Ascend Peptides</span>
           </div>
           <div className="flex gap-4">
             {socialLinks.map((social) => (
               <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
-                <social.icon className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors" />
+                <social.icon className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors hover:scale-110 hover:-rotate-12 duration-300 ease-in-out" />
               </Link>
             ))}
           </div>

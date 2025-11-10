@@ -32,12 +32,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       </div>
 
       {postImage && (
-        <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg">
+        <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg group">
           <Image
             src={postImage.imageUrl}
             alt={postImage.description}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             data-ai-hint={postImage.imageHint}
             priority
           />

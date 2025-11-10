@@ -17,7 +17,7 @@ export default function ContactPage() {
           <div className="space-y-8">
             <h2 className="text-2xl font-headline font-semibold">Get in Touch</h2>
             <div className="flex items-start gap-4">
-              <Mail className="h-6 w-6 text-primary mt-1" />
+              <Mail className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
               <div>
                 <h3 className="font-semibold">Email</h3>
                 <p className="text-muted-foreground">For general inquiries, support, and sales.</p>
@@ -27,7 +27,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <Phone className="h-6 w-6 text-primary mt-1" />
+              <Phone className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
               <div>
                 <h3 className="font-semibold">Phone</h3>
                 <p className="text-muted-foreground">Mon - Fri, 9am - 5pm EST</p>
@@ -37,7 +37,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <MapPin className="h-6 w-6 text-primary mt-1" />
+              <MapPin className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
               <div>
                 <h3 className="font-semibold">Our Office</h3>
                 <p className="text-muted-foreground">123 Wellness Avenue<br />Suite 100<br />Miami, FL 33101</p>
