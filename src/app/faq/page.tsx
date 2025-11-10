@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 
 const faqs = [
   {
@@ -32,23 +33,27 @@ const faqs = [
 export default function FaqPage() {
   return (
     <div className="container max-w-4xl py-16 md:py-24">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">Frequently Asked Questions</h1>
-        <p className="text-muted-foreground text-lg mt-4">
-          Have questions? We have answers. If you can't find what you're looking for, feel free to contact us.
-        </p>
-      </div>
+      <AnimateOnScroll>
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-headline font-bold">Frequently Asked Questions</h1>
+          <p className="text-muted-foreground text-lg mt-4">
+            Have questions? We have answers. If you can't find what you're looking for, feel free to contact us.
+          </p>
+        </div>
+      </AnimateOnScroll>
 
-      <Accordion type="single" collapsible className="w-full">
-        {faqs.map((faq, index) => (
-          <AccordionItem key={index} value={`item-${index}`}>
-            <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
-            <AccordionContent className="text-base text-muted-foreground">
-              {faq.answer}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <AnimateOnScroll delay={100}>
+        <Accordion type="single" collapsible className="w-full">
+          {faqs.map((faq, index) => (
+            <AccordionItem key={index} value={`item-${index}`}>
+              <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
+              <AccordionContent className="text-base text-muted-foreground">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </AnimateOnScroll>
     </div>
   );
 }

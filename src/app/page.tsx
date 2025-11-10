@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
 import { getBlogPosts } from "@/lib/blog-posts";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 
 export default function Home() {
   const latestPosts = getBlogPosts().slice(0, 3);
@@ -43,88 +44,96 @@ export default function Home() {
       {/* Why Choose Us Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">Why Ascend Peptides?</h2>
-            <p className="text-muted-foreground text-lg">
-              We are committed to providing the highest quality peptides, backed by rigorous scientific research and an unwavering commitment to purity and efficacy.
-            </p>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
-                <div>
-                  <h3 className="font-semibold">Purity Guaranteed</h3>
-                  <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
-                <div>
-                  <h3 className="font-semibold">Scientifically Formulated</h3>
-                  <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
-                <div>
-                  <h3 className="font-semibold">Dedicated Support</h3>
-                  <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
-            {whyUsImage && (
-                <Image
-                    src={whyUsImage.imageUrl}
-                    alt={whyUsImage.description}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                    data-ai-hint={whyUsImage.imageHint}
-                />
-            )}
-          </div>
+          <AnimateOnScroll>
+            <div className="space-y-6">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">Why Ascend Peptides?</h2>
+              <p className="text-muted-foreground text-lg">
+                We are committed to providing the highest quality peptides, backed by rigorous scientific research and an unwavering commitment to purity and efficacy.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <div>
+                    <h3 className="font-semibold">Purity Guaranteed</h3>
+                    <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <div>
+                    <h3 className="font-semibold">Scientifically Formulated</h3>
+                    <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <div>
+                    <h3 className="font-semibold">Dedicated Support</h3>
+                    <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
+              {whyUsImage && (
+                  <Image
+                      src={whyUsImage.imageUrl}
+                      alt={whyUsImage.description}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                      data-ai-hint={whyUsImage.imageHint}
+                  />
+              )}
+            </div>
+          </AnimateOnScroll>
         </div>
       </section>
 
       {/* Featured Blog Posts Section */}
       <section className="py-16 md:py-24 bg-secondary">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">From Our Blog</h2>
-            <p className="text-muted-foreground text-lg mt-4">
-              Stay informed with the latest news, research, and insights in the world of peptide therapy.
-            </p>
-          </div>
+          <AnimateOnScroll>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">From Our Blog</h2>
+              <p className="text-muted-foreground text-lg mt-4">
+                Stay informed with the latest news, research, and insights in the world of peptide therapy.
+              </p>
+            </div>
+          </AnimateOnScroll>
           <div className="grid md:grid-cols-3 gap-8">
-            {latestPosts.map((post) => {
+            {latestPosts.map((post, index) => {
               const postImage = PlaceHolderImages.find(p => p.id === post.image);
               return (
-              <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300 group">
-                {postImage && (
-                  <div className="relative aspect-video overflow-hidden rounded-t-lg">
-                     <Link href={`/blog/${post.slug}`}>
-                        <Image 
-                          src={postImage.imageUrl} 
-                          alt={postImage.description}
-                          fill
-                          className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                          data-ai-hint={postImage.imageHint}
-                        />
-                      </Link>
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="text-xl font-headline">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col">
-                  <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
-                  <Button asChild variant="link" className="p-0 justify-start mt-4">
-                    <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
-                  </Button>
-                </CardContent>
-              </Card>
+              <AnimateOnScroll key={post.slug} delay={index * 100}>
+                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group">
+                  {postImage && (
+                    <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                       <Link href={`/blog/${post.slug}`}>
+                          <Image 
+                            src={postImage.imageUrl} 
+                            alt={postImage.description}
+                            fill
+                            className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                            data-ai-hint={postImage.imageHint}
+                          />
+                        </Link>
+                    </div>
+                  )}
+                  <CardHeader>
+                    <CardTitle className="text-xl font-headline">
+                      <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow flex flex-col">
+                    <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
+                    <Button asChild variant="link" className="p-0 justify-start mt-4">
+                      <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </AnimateOnScroll>
             )})}
           </div>
         </div>

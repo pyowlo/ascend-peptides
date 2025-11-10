@@ -14,12 +14,14 @@ export default function BlogPage() {
 
   return (
     <div className="container py-16 md:py-24">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">The Ascend Blog</h1>
-        <p className="text-muted-foreground text-lg mt-4">
-          Insights, research, and news from the world of peptide science and wellness.
-        </p>
-      </div>
+      <AnimateOnScroll>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h1 className="text-4xl md:text-5xl font-headline font-bold">The Ascend Blog</h1>
+          <p className="text-muted-foreground text-lg mt-4">
+            Insights, research, and news from the world of peptide science and wellness.
+          </p>
+        </div>
+      </AnimateOnScroll>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {posts.map((post, index) => {

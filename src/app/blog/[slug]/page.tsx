@@ -26,15 +26,17 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <article className="container max-w-4xl py-16 md:py-24">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">{post.title}</h1>
-        <p className="text-muted-foreground text-lg mt-4">
-          {format(new Date(post.date), 'MMMM d, yyyy')}
-        </p>
-      </div>
+      <AnimateOnScroll>
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-headline font-bold">{post.title}</h1>
+          <p className="text-muted-foreground text-lg mt-4">
+            {format(new Date(post.date), 'MMMM d, yyyy')}
+          </p>
+        </div>
+      </AnimateOnScroll>
 
       {postImage && (
-        <AnimateOnScroll>
+        <AnimateOnScroll delay={100}>
           <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg group">
             <Image
               src={postImage.imageUrl}
@@ -48,10 +50,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </AnimateOnScroll>
       )}
       
-      <div
-        className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto"
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
+      <AnimateOnScroll delay={200}>
+        <div
+          className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
+      </AnimateOnScroll>
 
     </article>
   );
