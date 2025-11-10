@@ -42,8 +42,8 @@ export default function AdminPage() {
     } catch (error: any) {
       console.error("Sign-in failed:", error);
       let description = "An unknown error occurred.";
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        description = "Invalid email or password. Please try again.";
+      if (error.code === 'auth/invalid-credential') {
+        description = "Invalid email or password. Please double-check your credentials and try again.";
       }
       toast({
         variant: "destructive",
@@ -54,11 +54,13 @@ export default function AdminPage() {
   };
   
   const handleLogout = () => {
-    auth.signOut();
-    toast({
-        title: 'Signed Out',
-        description: 'You have been successfully signed out.',
-    });
+    if (auth) {
+      auth.signOut();
+      toast({
+          title: 'Signed Out',
+          description: 'You have been successfully signed out.',
+      });
+    }
   }
 
   if (isUserLoading) {
@@ -118,7 +120,7 @@ export default function AdminPage() {
               </Button>
             </form>
           </Form>
-           {user && !isAdmin && !isUserLoading && (
+           {user && !isAdmin && !isUserLoading && !user.isAnonymous && (
             <div className="mt-4 text-center text-red-500">
               <p>Sign-in successful, but you do not have admin privileges.</p>
               <p className="text-sm text-muted-foreground mt-1">Please ensure an admin record exists for your user in the 'roles_admin' collection in Firestore.</p>
