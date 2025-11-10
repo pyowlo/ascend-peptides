@@ -45,7 +45,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
   
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: product || { name: "", description: "", image: undefined },
+    defaultValues: product ? { ...product, image: product.image || '' } : { name: "", description: "", image: undefined },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
@@ -86,8 +86,10 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
         toast({ variant: "destructive", title: "Image Required", description: "Please upload an image for the new product." });
         return;
       }
-      addDocumentNonBlocking(productsCollection!, productData);
-      toast({ title: "Product Added!" });
+      if (productsCollection) {
+        addDocumentNonBlocking(productsCollection, productData);
+        toast({ title: "Product Added!" });
+      }
     }
 
     onSave();
@@ -109,7 +111,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
                 <Input type="file" accept="image/*" onChange={(e) => field.onChange(e.target.files)} />
               </FormControl>
               <FormMessage />
-              {product?.image && (
+              {product?.image && typeof product.image === 'string' && (
                 <div className="mt-2">
                   <p className="text-sm text-muted-foreground">Current Image:</p>
                   <Image src={product.image} alt={product.name} width={80} height={80} className="rounded-md object-cover mt-1" />
@@ -156,7 +158,7 @@ export function ProductManagement() {
                 <DialogHeader>
                     <DialogTitle>{editingProduct ? 'Edit Product' : 'Add New Product'}</DialogTitle>
                 </DialogHeader>
-                <ProductForm product={editingProduct} onSave={() => setIsFormOpe(false)} />
+                <ProductForm product={editingProduct} onSave={() => setIsFormOpen(false)} />
             </DialogContent>
         </Dialog>
       </CardHeader>

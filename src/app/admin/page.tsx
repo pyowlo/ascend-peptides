@@ -12,7 +12,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AdminDashboard } from '@/components/admin-dashboard';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { useEffect, useState } from 'react';
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -26,6 +27,11 @@ export default function AdminPage() {
   const { user, isUserLoading } = useUser();
   const isAdmin = useUserIsAdmin();
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -34,22 +40,19 @@ export default function AdminPage() {
 
   const handleLogin = async (data: LoginFormValues) => {
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password);
-      toast({
-        title: 'Sign-in Successful',
-        description: 'Welcome back!',
-      });
+        initiateEmailSignIn(auth, data.email, data.password);
+        // The onAuthStateChanged listener in FirebaseProvider will handle the UI update
     } catch (error: any) {
-      console.error("Sign-in failed:", error);
-      let description = "An unknown error occurred.";
-      if (error.code === 'auth/invalid-credential') {
-        description = "Invalid email or password. Please double-check your credentials and try again.";
-      }
-      toast({
-        variant: "destructive",
-        title: 'Sign-in Failed',
-        description: description,
-      });
+        console.error("Sign-in initiation failed:", error);
+        let description = "An unknown error occurred during sign-in initiation.";
+         if (error.code === 'auth/invalid-credential') {
+            description = "Invalid email or password. Please double-check your credentials and try again.";
+        }
+        toast({
+            variant: "destructive",
+            title: 'Sign-in Failed',
+            description: description,
+        });
     }
   };
   
@@ -63,7 +66,7 @@ export default function AdminPage() {
     }
   }
 
-  if (isUserLoading) {
+  if (isUserLoading || !isClient) {
     return <p className="text-center py-16">Loading...</p>;
   }
   

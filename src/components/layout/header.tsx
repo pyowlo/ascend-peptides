@@ -10,7 +10,7 @@ import {
   SheetTrigger,
   SheetClose
 } from "@/components/ui/sheet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
 
 const navLinks = [
@@ -25,6 +25,12 @@ const navLinks = [
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const isAdmin = useUserIsAdmin();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -44,7 +50,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-           {isAdmin && (
+           {isClient && isAdmin && (
             <Link href="/admin" className="transition-colors hover:text-primary font-semibold text-primary">
               Admin
             </Link>
@@ -75,7 +81,7 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
-                 {isAdmin && (
+                 {isClient && isAdmin && (
                   <SheetClose asChild>
                     <Link href="/admin" className="text-lg font-medium transition-colors text-primary hover:text-primary">
                       Admin

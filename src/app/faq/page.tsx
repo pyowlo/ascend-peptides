@@ -7,84 +7,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { useCollection, useFirebase, useMemoFirebase, useUser } from "@/firebase";
-import { collection, doc } from "firebase/firestore";
-import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { addDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase/non-blocking-updates";
-import { useToast } from "@/hooks/use-toast";
-import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
+import { useFirebase, useUser } from "@/firebase";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
+import { useEffect } from "react";
 
-const faqSchema = z.object({
-  question: z.string().min(1, "Question is required"),
-  answer: z.string().min(1, "Answer is required"),
-});
-
-type FaqFormValues = z.infer<typeof faqSchema>;
-
-function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer: string }, onSave: () => void }) {
-  const { firestore } = useFirebase();
-  const { toast } = useToast();
-  const faqsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'faqs') : null, [firestore]);
-  const form = useForm<FaqFormValues>({
-    resolver: zodResolver(faqSchema),
-    defaultValues: faq || { question: "", answer: "" },
-  });
-
-  const onSubmit = (data: FaqFormValues) => {
-    if (faq && firestore) {
-      updateDocumentNonBlocking(doc(firestore, 'faqs', faq.id), data);
-      toast({ title: "FAQ Updated!" });
-    } else if (faqsCollection) {
-      addDocumentNonBlocking(faqsCollection, data);
-      toast({ title: "FAQ Added!" });
-    }
-    onSave();
-    form.reset();
-  };
-
-  return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField
-          control={form.control}
-          name="question"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Question</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="answer"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Answer</FormLabel>
-              <FormControl>
-                <Textarea {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <Button type="submit">Save</Button>
-      </form>
-    </Form>
-  );
-}
 
 const staticFaqs = [
     {
@@ -110,15 +36,15 @@ const staticFaqs = [
   ];
 
 export default function FaqPage() {
+  const { auth } = useFirebase();
   const { user, isUserLoading } = useUser();
-  const isAdmin = useUserIsAdmin();
 
 
   useEffect(() => {
-    if (!isUserLoading && !user) {
-      initiateAnonymousSignIn();
+    if (!isUserLoading && !user && auth) {
+      initiateAnonymousSignIn(auth);
     }
-  }, [isUserLoading, user]);
+  }, [isUserLoading, user, auth]);
 
 
   return (
