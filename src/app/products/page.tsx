@@ -1,3 +1,4 @@
+
 'use client';
 import Image from "next/image";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
@@ -51,7 +52,7 @@ export default function ProductsPage() {
             align: "start",
             loop: true,
           }}
-          className="w-full max-w-4xl mx-auto"
+          className="w-full max-w-6xl mx-auto"
         >
           <CarouselContent>
             {products.map((product) => (
