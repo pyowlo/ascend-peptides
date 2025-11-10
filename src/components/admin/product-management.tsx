@@ -1,3 +1,4 @@
+
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection, doc, orderBy, query } from 'firebase/firestore';
@@ -20,7 +21,8 @@ import { VisuallyHidden } from '../ui/visually-hidden';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
-  description: z.string().min(1, "Description is required"),
+  description: z.string().min(1, "Short description is required"),
+  description_long: z.string().min(1, "Detailed description is required"),
   image: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
 
@@ -34,7 +36,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: product || { name: "", description: "", image: "" },
+    defaultValues: product || { name: "", description: "", description_long: "", image: "" },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
@@ -69,7 +71,8 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Product Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Short Description (Home Page)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="description_long" render={({ field }) => (<FormItem><FormLabel>Detailed Description (Product Page)</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input placeholder="https://example.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Product"}
