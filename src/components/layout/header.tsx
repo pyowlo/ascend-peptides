@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -12,6 +11,8 @@ import {
 } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
 import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -26,11 +27,19 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const isAdmin = useUserIsAdmin();
   const [isClient, setIsClient] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  const getLinkClass = (href: string) => {
+    const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
+    return cn(
+      "transition-colors hover:text-primary",
+      isActive ? "text-primary font-semibold" : ""
+    );
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -45,13 +54,13 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-primary"
+              className={getLinkClass(link.href)}
             >
               {link.label}
             </Link>
           ))}
            {isClient && isAdmin && (
-            <Link href="/admin" className="transition-colors hover:text-primary font-semibold text-primary">
+            <Link href="/admin" className={getLinkClass("/admin")}>
               Admin
             </Link>
           )}
@@ -75,7 +84,7 @@ export function Header() {
                   <SheetClose asChild key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-lg font-medium transition-colors hover:text-primary"
+                      className={cn(getLinkClass(link.href), "text-lg")}
                     >
                       {link.label}
                     </Link>
@@ -83,7 +92,7 @@ export function Header() {
                 ))}
                  {isClient && isAdmin && (
                   <SheetClose asChild>
-                    <Link href="/admin" className="text-lg font-medium transition-colors text-primary hover:text-primary">
+                    <Link href="/admin" className={cn(getLinkClass("/admin"), "text-lg")}>
                       Admin
                     </Link>
                   </SheetClose>
