@@ -54,7 +54,8 @@ export default function ProductsPage() {
                     <Icon className="h-8 w-8 text-primary transition-transform duration-300 ease-in-out group-hover:scale-110" />
                     <h2 className="text-3xl font-headline font-semibold">{product.name}</h2>
                   </div>
-                  <p className="text-lg text-muted-foreground leading-relaxed">{product.description_long || product.description}</p>
+                  <p className="text-lg font-semibold text-foreground">{product.description}</p>
+                  <p className="text-muted-foreground leading-relaxed">{product.description_long}</p>
                 </div>
               </div>
             </AnimateOnScroll>
