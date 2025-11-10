@@ -1,5 +1,5 @@
 /**
- * @fileoverview Firestore Security Rules for Prototyping.
+ * @fileoverview Firestore Security Rules for Prototyaping.
  *
  * Core Philosophy:
  * This ruleset prioritizes security by enforcing authorization checks on all write operations while keeping data validation minimal for rapid prototyping.  It assumes a public-read, owner-write model for blog posts and a self-read model for admin roles.
@@ -10,12 +10,10 @@
  * - `/products/{productId}`: Stores product information.
  *
  * Key Security Decisions:
- * - Read access to `/blog_posts` is public.
- * - Write access to `/blog_posts` requires admin privileges.
+ * - Read access to `/blog_posts` and `/products` is public.
+ * - Write access to `/blog_posts` and `/products` requires admin privileges.
  * - Read access to a user's own document in `/roles_admin` is allowed to check for admin privileges.
  * - Admin role documents themselves cannot be written by clients to prevent self-promotion to admin status.
- * - Public read access for products.
- * - Write access for products is restricted to authenticated users (admins).
  *
  * Denormalization for Authorization:
  * - Admin status is checked by reading a document with the user's UID as the ID in `roles_admin`.
@@ -29,7 +27,7 @@ service cloud.firestore {
      */
     match /blog_posts/{blogPostId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isUserAdmin();
+      allow create, update, delete: if isUserAdmin();
     }
     
     /**
@@ -37,7 +35,7 @@ service cloud.firestore {
      */
     match /products/{productId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isUserAdmin();
+      allow create, update, delete: if isUserAdmin();
     }
 
     /**
