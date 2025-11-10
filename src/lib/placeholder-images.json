@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "home-hero",
+      "description": "Abstract visualization of molecules and wellness.",
+      "imageUrl": "https://images.unsplash.com/photo-1721853892903-99164c75d6bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3ZWxsbmVzcyUyMGFic3RyYWN0fGVufDB8fHx8MTc2Mjc4MzQ3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wellness abstract"
+    },
+    {
+      "id": "why-us",
+      "description": "A clean, modern laboratory setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1739607448062-7d4accb12fe1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBsYWJvcmF0b3J5fGVufDB8fHx8MTc2MjcwNDc2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern laboratory"
+    },
+    {
+      "id": "about-us",
+      "description": "A diverse team of professionals in a meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1590650486895-79681b6f26a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwcm9mZXNzaW9uYWwlMjB0ZWFtfGVufDB8fHx8MTc2Mjc4MzQ3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional team"
+    },
+    {
+      "id": "blog-intro-peptides",
+      "description": "A diagram showing peptide chains.",
+      "imageUrl": "https://images.unsplash.com/photo-1529015917039-e479726c588e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVwdGlkZSUyMHNjaWVuY2V8ZW58MHx8fHwxNzYyNzgzNDc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "peptide science"
+    },
+    {
+      "id": "blog-anti-aging",
+      "description": "A person with healthy, glowing skin.",
+      "imageUrl": "https://images.unsplash.com/photo-1555820585-c5ae44394b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZWFsdGh5JTIwc2tpbnxlbnwwfHx8fDE3NjI3ODM0Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy skin"
+    },
+    {
+      "id": "blog-muscle-growth",
+      "description": "An athlete working out in a gym.",
+      "imageUrl": "https://images.unsplash.com/photo-1648748571046-11488c70cd35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdGhsZXRlJTIwd29ya291dHxlbnwwfHx8fDE3NjI3MTAyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "athlete workout"
+    }
+  ]
 }

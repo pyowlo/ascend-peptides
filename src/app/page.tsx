@@ -1,3 +1,133 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle } from "lucide-react";
+import { getBlogPosts } from "@/lib/blog-posts";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
 export default function Home() {
-  return <></>;
+  const latestPosts = getBlogPosts().slice(0, 3);
+  const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
+  const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+
+  return (
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="relative h-[60vh] md:h-[70vh] w-full flex items-center justify-center text-center text-white">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+            Elevate Your Wellness Journey
+          </h1>
+          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8">
+            Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+          </p>
+          <Button asChild size="lg">
+            <Link href="/blog">Explore Our Research</Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold">Why Ascend Peptides?</h2>
+            <p className="text-muted-foreground text-lg">
+              We are committed to providing the highest quality peptides, backed by rigorous scientific research and an unwavering commitment to purity and efficacy.
+            </p>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-4">
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold">Purity Guaranteed</h3>
+                  <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold">Scientifically Formulated</h3>
+                  <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold">Dedicated Support</h3>
+                  <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+            {whyUsImage && (
+                <Image
+                    src={whyUsImage.imageUrl}
+                    alt={whyUsImage.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={whyUsImage.imageHint}
+                />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Blog Posts Section */}
+      <section className="py-16 md:py-24 bg-secondary">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold">From Our Blog</h2>
+            <p className="text-muted-foreground text-lg mt-4">
+              Stay informed with the latest news, research, and insights in the world of peptide therapy.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {latestPosts.map((post) => {
+              const postImage = PlaceHolderImages.find(p => p.id === post.image);
+              return (
+              <Card key={post.slug} className="flex flex-col hover:shadow-lg transition-shadow duration-300">
+                {postImage && (
+                  <div className="relative aspect-video">
+                     <Link href={`/blog/${post.slug}`}>
+                        <Image 
+                          src={postImage.imageUrl} 
+                          alt={postImage.description}
+                          fill
+                          className="object-cover rounded-t-lg"
+                          data-ai-hint={postImage.imageHint}
+                        />
+                      </Link>
+                  </div>
+                )}
+                <CardHeader>
+                  <CardTitle className="text-xl font-headline">
+                    <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex flex-col">
+                  <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
+                  <Button asChild variant="link" className="p-0 justify-start mt-4">
+                    <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            )})}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

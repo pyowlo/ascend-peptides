@@ -1,0 +1,36 @@
+
+import Link from "next/link";
+import { Facebook, Instagram, Syringe } from "lucide-react";
+import { TikTok, WhatsApp } from "@/components/icons";
+
+export function Footer() {
+  const socialLinks = [
+    { name: "Facebook", icon: Facebook, href: "#" },
+    { name: "TikTok", icon: TikTok, href: "#" },
+    { name: "Instagram", icon: Instagram, href: "#" },
+    { name: "WhatsApp", icon: WhatsApp, href: "#" },
+  ];
+
+  return (
+    <footer className="bg-secondary text-secondary-foreground">
+      <div className="container py-8">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2 font-bold text-lg">
+            <Syringe className="h-6 w-6 text-primary" />
+            <span className="font-headline">Ascend Peptides</span>
+          </div>
+          <div className="flex gap-4">
+            {socialLinks.map((social) => (
+              <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
+                <social.icon className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors" />
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 text-center text-sm text-muted-foreground border-t border-border pt-8">
+          &copy; {new Date().getFullYear()} Ascend Peptides. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
