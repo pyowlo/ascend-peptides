@@ -11,14 +11,13 @@
  *
  * Key Security Decisions:
  * - Read access to `/blog_posts` is public.
- * - Write access to `/blog_posts` requires authenticated authorship.
+ * - Write access to `/blog_posts` requires admin privileges.
  * - Read access to a user's own document in `/roles_admin` is allowed to check for admin privileges.
  * - Admin role documents themselves cannot be written by clients to prevent self-promotion to admin status.
  * - Public read access for products.
  * - Write access for products is restricted to authenticated users (admins).
  *
  * Denormalization for Authorization:
- * - The `author` field in blog posts is used for direct ownership checks.
  * - Admin status is checked by reading a document with the user's UID as the ID in `roles_admin`.
  */
 rules_version = '2';
@@ -30,8 +29,7 @@ service cloud.firestore {
      */
     match /blog_posts/{blogPostId} {
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.author == request.auth.uid;
-      allow update, delete: if isSignedIn() && isOwner(get(/databases/$(database)/documents/blog_posts/$(blogPostId)).data.author);
+      allow create, update, delete: if isSignedIn() && isUserAdmin();
     }
     
     /**
@@ -62,7 +60,7 @@ service cloud.firestore {
     }
     
     function isUserAdmin() {
-      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
   }
 }

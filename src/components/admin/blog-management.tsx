@@ -32,6 +32,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
   const { firestore } = useFirebase();
   const { toast } = useToast();
   const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
+  
   const form = useForm<BlogPostFormValues>({
     resolver: zodResolver(blogPostSchema),
     defaultValues: post || { 
