@@ -12,7 +12,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-secondary text-secondary-foreground rounded-t-2xl">
+    <footer className="bg-brand-dark text-white rounded-t-2xl">
       <div className="container py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2 font-bold text-lg">
@@ -21,12 +21,12 @@ export function Footer() {
           <div className="flex gap-4">
             {socialLinks.map((social) => (
               <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
-                <social.icon className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors hover:scale-110 hover:-rotate-12 duration-300 ease-in-out" />
+                <social.icon className="h-6 w-6 text-gray-400 hover:text-white transition-colors hover:scale-110 hover:-rotate-12 duration-300 ease-in-out" />
               </Link>
             ))}
           </div>
         </div>
-        <div className="mt-8 text-center text-sm text-muted-foreground border-t border-border pt-8">
+        <div className="mt-8 text-center text-sm text-gray-400 border-t border-gray-700 pt-8">
           &copy; {new Date().getFullYear()} Ascend Peptides. All rights reserved.
         </div>
       </div>

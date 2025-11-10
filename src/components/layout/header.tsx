@@ -38,13 +38,13 @@ export function Header() {
   const getLinkClass = (href: string) => {
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
     return cn(
-      "transition-colors hover:text-primary",
-      isActive ? "text-primary font-semibold" : ""
+      "transition-colors hover:text-white",
+      isActive ? "text-white font-semibold" : "text-gray-300"
     );
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-brand-dark/95 backdrop-blur supports-[backdrop-filter]:bg-brand-dark/60">
       <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <AscendLogo width={200} height={70} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-12" />
@@ -70,12 +70,12 @@ export function Header() {
         <div className="md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-white hover:text-white hover:bg-white/10">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="bg-brand-dark text-white border-l-gray-700">
               <nav className="flex flex-col gap-6 pt-12">
                 <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4" onClick={() => setIsOpen(false)}>
                   <AscendLogo width={200} height={70} className="text-primary" />
