@@ -4,75 +4,44 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "BlogPost",
       "type": "object",
-      "description": "Represents a blog post with content managed by the admin.",
+      "description": "Represents a blog post entity.",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the blog post entity."
+        },
         "title": {
           "type": "string",
           "description": "Title of the blog post."
         },
         "content": {
           "type": "string",
-          "description": "Main content of the blog post, likely in HTML format."
+          "description": "Content of the blog post."
         },
-        "excerpt": {
+        "author": {
           "type": "string",
-          "description": "A short summary of the blog post."
+          "description": "Author of the blog post."
         },
-        "slug": {
+        "publicationDate": {
           "type": "string",
-          "description": "URL-friendly identifier for the blog post."
-        },
-        "date": {
-          "type": "string",
-          "description": "Date when the blog post was published.",
+          "description": "Date and time when the blog post was published.",
           "format": "date-time"
         },
-        "image": {
-          "type": "string",
-          "description": "Identifier for the placeholder image."
+        "tags": {
+          "type": "array",
+          "description": "Tags associated with the blog post.",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
+        "id",
         "title",
         "content",
-        "excerpt",
-        "slug",
-        "date",
-        "image"
+        "author",
+        "publicationDate"
       ]
-    },
-    "Product": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Product",
-      "type": "object",
-      "description": "Represents a product for sale on the website.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The name of the product."
-        },
-        "description": {
-          "type": "string",
-          "description": "A detailed description of the product."
-        },
-        "image": {
-          "type": "string",
-          "description": "URL of the product image.",
-          "format": "uri"
-        }
-      },
-      "required": [
-        "name",
-        "description",
-        "image"
-      ]
-    },
-    "adminRole": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Admin Role",
-      "type": "object",
-      "description": "An empty object whose existence in the roles_admin collection indicates admin privileges for the user ID.",
-      "properties": {}
     }
   },
   "auth": {
@@ -90,7 +59,7 @@
           "schema": {
             "$ref": "#/backend/entities/BlogPost"
           },
-          "description": "Stores blog posts. Admins can create, update, and delete posts. Users can only read posts.",
+          "description": "Stores blog post data. Supports listing all blog posts. Requires authorization rules (not defined here) to control who can create, read, update, and delete blog posts.",
           "params": [
             {
               "name": "blogPostId",
@@ -98,39 +67,8 @@
             }
           ]
         }
-      },
-      {
-        "path": "/products/{productId}",
-        "definition": {
-          "entityName": "Product",
-          "schema": {
-            "$ref": "#/backend/entities/Product"
-          },
-          "description": "Stores products. Admins can create, update, and delete products. Users can only read products.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "Unique identifier for the product."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/roles_admin/{userId}",
-        "definition": {
-          "entityName": "adminRole",
-          "schema": {
-            "$ref": "#/backend/entities/adminRole"
-          },
-          "description": "Collection to store admin roles. The existence of a document with the user's UID grants admin privileges. Used for authorization checks in security rules.  Authorization Independence is achieved because rules only check for the *existence* of a document here (no `get()` calls required).",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The UID of the user who is an admin."
-            }
-          ]
-        }
       }
-    ]
+    ],
+    "reasoning": "Given the requirements, the structure focuses on blog post management. A top-level collection `/blog_posts` is used. This structure prioritizes simplicity. Since there are no users defined or complex authorization requirements, we do not need to apply the more advanced patterns such as Authorization Independence via Denormalization. This structure is simple and secure because it relies only on path-based rules (e.g. only admins can create, update, or delete blog posts; that authorization check is not implemented in this response.). Future requirements might benefit from introducing a dedicated `/roles_admin/{uid}` collection to manage administrative privileges more explicitly, rather than relying on claims or client-side logic."
   }
 }

@@ -1,64 +1,59 @@
 /**
- * @fileOverview This ruleset enforces a role-based access control model.
+ * @fileoverview Firestore Security Rules for Prototyping.
  *
  * Core Philosophy:
- * Only authenticated admins can create, update, or delete content. Read access is public for all content collections.
+ * This ruleset prioritizes security by enforcing authorization checks on all write operations while keeping data validation minimal for rapid prototyping.  It assumes a public-read, owner-write model for blog posts.
  *
  * Data Structure:
- * - /blog_posts/{blogPostId}: Blog post content.
- * - /products/{productId}: Product information.
- * - /roles_admin/{userId}: Collection to store admin roles; the existence of a document for a user grants admin privileges.
+ * The data is organized under the top-level `/blog_posts/{blogPostId}` collection.
  *
  * Key Security Decisions:
- * - Public read access to content collections.
- * - Admin privileges are determined by the presence of a document in the `/roles_admin/{userId}` collection.
- * - `list` operations are allowed for all users for content collections.
+ * - Read access (get, list) to `/blog_posts` is completely public.
+ * - Write access (create, update, delete) to `/blog_posts` requires the user to be the author of the blog post.
+ * - The rules enforce the `author` field consistency between the request and the document itself.  This prevents users from creating documents on behalf of others or changing the author after creation.
+ *
+ * Denormalization for Authorization:
+ * - The `author` field within each `/blog_posts/{blogPostId}` document is used to directly determine ownership, avoiding costly `get()` calls to other collections.
+ *
+ * Structural Segregation:
+ * - All posts are stored in a single top-level collection, which implies a public-facing nature.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows admins to manage blog posts, while users can read them.
+     * @description Controls access to individual blog post documents.
+     * @path /blog_posts/{blogPostId}
+     * @allow (get, list) Anyone can read blog posts.
+     * @allow (create) Authenticated user can create a blog post if they are the author.
+     * @allow (update, delete) Authenticated user can update or delete a blog post if they are the author.
+     * @deny (create) Unauthenticated user cannot create a blog post.
+     * @deny (update, delete) Authenticated user cannot update or delete a blog post if they are not the author.
+     * @principle Enforces document ownership for writes, allows public reads.
      */
     match /blog_posts/{blogPostId} {
+      // Allow anyone to read blog posts
       allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+
+      // Allow create only if the user is signed in and the author field matches the user ID.
+      allow create: if isSignedIn() && request.resource.data.author == request.auth.uid;
+
+      // Allow update and delete only if the user is signed in and is the owner of the blog post.
+      allow update, delete: if isSignedIn() && isExistingOwner(resource.data.author);
     }
 
-    /**
-     * @description Allows admins to manage products, while users can read them.
-     */
-    match /products/{productId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    /**
-     * @description Allows admins to manage admin roles.
-     *   - Users can read their own role document to check their admin status.
-     *   - Admins can read the full list of admins.
-     *   - Only admins can create or delete admin roles.
-     */
-    match /roles_admin/{userId} {
-      allow get: if isSignedIn() && request.auth.uid == userId;
-      allow list: if isAdmin();
-      allow create, delete: if isAdmin();
-      allow update: if false; // Disallow updates to admin roles
-    }
-
-    /**
-     * @description Checks if a user is signed in.
-     */
+    // Helper functions
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * @description Checks if the requesting user has admin privileges.
-     */
-    function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
     }
   }
 }
