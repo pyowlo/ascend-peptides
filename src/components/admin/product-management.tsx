@@ -12,11 +12,12 @@ import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { addProduct } from '@/firebase/mutations';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { v4 as uuidv4 } from 'uuid';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
@@ -55,8 +56,38 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
             updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
             toast({ title: "Product Updated!" });
         } else {
-            await addProduct({ firestore, storage }, data);
+             if (!data.image || typeof data.image === 'string' || data.image.length === 0) {
+                throw new Error("A new image file must be provided for the product.");
+            }
+            
+            const file = data.image[0];
+            const imageRef = ref(storage, `products/${uuidv4()}-${file.name}`);
+            
+            const productData = {
+                name: data.name,
+                description: data.description,
+                image: '', // Start with a placeholder
+            };
+
+            // Immediately add the document to Firestore non-blockingly
+            const newDocRefPromise = addDocumentNonBlocking(collection(firestore, 'products'), productData);
             toast({ title: "Product Added!" });
+
+            // In the background, upload the image and then update the doc
+            newDocRefPromise.then(docRef => {
+                uploadBytes(imageRef, file).then(snapshot => {
+                    getDownloadURL(snapshot.ref).then(url => {
+                        updateDocumentNonBlocking(docRef, { image: url });
+                    });
+                });
+            }).catch(error => {
+                 console.error("Failed to add product document:", error);
+                 toast({
+                     variant: "destructive",
+                     title: "Saving Failed",
+                     description: error.message || "Could not save the product document.",
+                 });
+            });
         }
         onSave();
         form.reset();
