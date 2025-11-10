@@ -28,6 +28,7 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
   const { firestore } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
+  const [isSaving, setIsSaving] = useState(false);
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -35,16 +36,22 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
   });
 
   const onSubmit = async (data: ProductFormValues) => {
+    if (!firestore || !productsCollection) {
+      toast({ variant: "destructive", title: "Error", description: "Database not ready. Please try again." });
+      return;
+    }
+    
+    setIsSaving(true);
     try {
-      if (product && firestore) {
-        // When updating, preserve the existing image URL.
+      if (product) {
+        // When updating, preserve the existing image URL if it exists.
         const dataToUpdate: any = { ...data };
         if (product.image) {
           dataToUpdate.image = product.image;
         }
         updateDocumentNonBlocking(doc(firestore, 'products', product.id), dataToUpdate);
         toast({ title: "Product Updated!" });
-      } else if (productsCollection) {
+      } else {
         await addDocumentNonBlocking(productsCollection, data);
         toast({ title: "Product Added!" });
       }
@@ -56,6 +63,8 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
             title: "Operation Failed",
             description: error.message || "Could not save the product.",
         });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -64,8 +73,8 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Product Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <Button type="submit" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Saving..." : "Save Product"}
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Save Product"}
         </Button>
       </form>
     </Form>
