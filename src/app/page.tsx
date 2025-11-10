@@ -58,7 +58,7 @@ export default function Home() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex-grow flex flex-col">
-          <p className="text-muted-foreground flex-grow">{product.description}</p>
+          <p className="text-muted-foreground flex-grow break-words">{product.description}</p>
         </CardContent>
       </Card>
     );
@@ -258,3 +258,4 @@ export default function Home() {
 
 
     
+
