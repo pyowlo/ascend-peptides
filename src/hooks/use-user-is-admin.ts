@@ -1,6 +1,6 @@
 'use client';
 
-import { useUser, useFirestore, useDoc } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
 /**
@@ -12,8 +12,12 @@ export function useUserIsAdmin(): boolean {
   const firestore = useFirestore();
 
   // Create a document reference to the user's admin role document.
-  // This will be null if the user is not logged in.
-  const adminRoleRef = user ? doc(firestore, 'roles_admin', user.uid) : null;
+  // This is memoized to prevent re-creating the reference on every render,
+  // which would cause an infinite loop in the useDoc hook.
+  const adminRoleRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'roles_admin', user.uid) : null),
+    [firestore, user]
+  );
 
   // Use the useDoc hook to get the admin role document.
   const { data: adminRole } = useDoc(adminRoleRef);
