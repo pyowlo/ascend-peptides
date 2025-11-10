@@ -58,7 +58,7 @@ export async function updateProduct(firestore: Firestore, storage: FirebaseStora
         imageUrl = await getDownloadURL(imageRef);
     }
     
-    const dataToUpdate: ProductData = { ...product };
+    const dataToUpdate: Partial<ProductData> = { ...product };
     if (imageUrl) {
         dataToUpdate.image = imageUrl;
     }
