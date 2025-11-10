@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -56,8 +57,8 @@ export default function Home() {
             {product.name}
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">{product.description}</p>
+        <CardContent className="flex-grow flex flex-col">
+          <p className="text-muted-foreground flex-grow">{product.description}</p>
         </CardContent>
       </Card>
     );
@@ -254,3 +255,6 @@ export default function Home() {
 
 
 
+
+
+    

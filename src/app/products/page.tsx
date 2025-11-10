@@ -1,3 +1,4 @@
+
 'use client';
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,8 +53,8 @@ export default function ProductsPage() {
                       {product.name}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{product.description}</p>
+                  <CardContent className="flex-grow flex flex-col">
+                    <p className="text-muted-foreground flex-grow">{product.description}</p>
                   </CardContent>
               </Card>
             </AnimateOnScroll>
@@ -62,3 +63,5 @@ export default function ProductsPage() {
     </div>
   );
 }
+
+    
