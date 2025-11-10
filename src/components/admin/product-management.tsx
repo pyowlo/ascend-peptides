@@ -1,6 +1,6 @@
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query, addDoc } from 'firebase/firestore';
+import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash, FlaskConical } from 'lucide-react';
@@ -15,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -24,7 +24,7 @@ const productSchema = z.object({
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
-function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
+function ProductForm({ product, onSave }: { product?: { id: string, image?: string } & ProductFormValues, onSave: () => void }) {
   const { firestore } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
@@ -37,10 +37,15 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
   const onSubmit = async (data: ProductFormValues) => {
     try {
       if (product && firestore) {
-        updateDocumentNonBlocking(doc(firestore, 'products', product.id), data);
+        // When updating, preserve the existing image URL.
+        const dataToUpdate: any = { ...data };
+        if (product.image) {
+          dataToUpdate.image = product.image;
+        }
+        updateDocumentNonBlocking(doc(firestore, 'products', product.id), dataToUpdate);
         toast({ title: "Product Updated!" });
       } else if (productsCollection) {
-        await addDoc(productsCollection, data);
+        await addDocumentNonBlocking(productsCollection, data);
         toast({ title: "Product Added!" });
       }
       onSave();
@@ -75,7 +80,7 @@ export function ProductManagement() {
   const productsQuery = useMemoFirebase(() => productsCollection ? query(productsCollection, orderBy('name')) : null, [productsCollection]);
   const { data: products, isLoading } = useCollection(productsQuery);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
+  const [editingProduct, setEditingProduct] = useState<({ id: string, image?: string } & ProductFormValues) | undefined>(undefined);
   
   const handleDelete = (id: string) => {
     if(firestore) {
