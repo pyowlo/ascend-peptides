@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Accordion,
@@ -6,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { useCollection, useFirebase } from "@/firebase";
+import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, doc } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -31,17 +32,17 @@ type FaqFormValues = z.infer<typeof faqSchema>;
 function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer: string }, onSave: () => void }) {
   const { firestore } = useFirebase();
   const { toast } = useToast();
-  const faqsCollection = collection(firestore, 'faqs');
+  const faqsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'faqs') : null, [firestore]);
   const form = useForm<FaqFormValues>({
     resolver: zodResolver(faqSchema),
     defaultValues: faq || { question: "", answer: "" },
   });
 
   const onSubmit = (data: FaqFormValues) => {
-    if (faq) {
+    if (faq && firestore) {
       updateDocumentNonBlocking(doc(firestore, 'faqs', faq.id), data);
       toast({ title: "FAQ Updated!" });
-    } else {
+    } else if (faqsCollection) {
       addDocumentNonBlocking(faqsCollection, data);
       toast({ title: "FAQ Added!" });
     }
@@ -85,10 +86,11 @@ function FaqForm({ faq, onSave }: { faq?: { id: string, question: string, answer
 
 export default function FaqPage() {
   const { firestore } = useFirebase();
-  const faqsCollection = collection(firestore, 'faqs');
+  const faqsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'faqs') : null, [firestore]);
   const { data: faqs, isLoading } = useCollection(faqsCollection);
   const isAdmin = useUserIsAdmin();
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingFaq, setEditingFaq] = useState<{ id: string, question: string, answer: string } | undefined>(undefined);
 
   return (
     <div className="container max-w-4xl py-16 md:py-24">
@@ -105,13 +107,13 @@ export default function FaqPage() {
         <div className="text-center mb-8">
           <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogTrigger asChild>
-              <Button>Add New FAQ</Button>
+              <Button onClick={() => setEditingFaq(undefined)}>Add New FAQ</Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add New FAQ</DialogTitle>
+                <DialogTitle>{editingFaq ? 'Edit FAQ' : 'Add New FAQ'}</DialogTitle>
               </DialogHeader>
-              <FaqForm onSave={() => setIsFormOpen(false)} />
+              <FaqForm faq={editingFaq} onSave={() => setIsFormOpen(false)} />
             </DialogContent>
           </Dialog>
         </div>
@@ -126,15 +128,15 @@ export default function FaqPage() {
               <AccordionContent className="text-base text-muted-foreground">
                 {faq.answer}
                  {isAdmin && (
-                  <Dialog>
+                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="link" className="p-0 mt-2">Edit</Button>
+                      <Button variant="link" className="p-0 mt-2" onClick={() => setEditingFaq(faq)}>Edit</Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
                         <DialogTitle>Edit FAQ</DialogTitle>
                       </DialogHeader>
-                      <FaqForm faq={faq} onSave={() => {}} />
+                      <FaqForm faq={editingFaq} onSave={() => {}} />
                     </DialogContent>
                   </Dialog>
                  )}
