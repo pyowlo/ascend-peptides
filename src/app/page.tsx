@@ -11,6 +11,8 @@ import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import React from "react";
 
 export default function Home() {
   const { firestore } = useFirebase();
@@ -24,6 +26,10 @@ export default function Home() {
 
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true, stopOnHover: true })
+  );
 
   const ProductCard = ({ product }: { product: any }) => {
     const Icon = FlaskConical;
@@ -154,6 +160,7 @@ export default function Home() {
 
           {!isLoadingProducts && products && products.length >= 4 && (
             <Carousel
+              plugins={[plugin.current]}
               opts={{
                 align: "start",
                 loop: true,
@@ -240,4 +247,5 @@ export default function Home() {
   );
 
     
+
 
