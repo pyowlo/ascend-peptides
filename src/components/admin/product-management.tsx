@@ -1,6 +1,6 @@
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, orderBy, query, addDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash, FlaskConical } from 'lucide-react';
@@ -15,54 +15,35 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { addProduct, updateProduct } from '@/firebase/mutations';
-import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().min(1, "Description is required"),
-  image: z.any(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
 function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
-  const { firestore, storage } = useFirebase();
+  const { firestore } = useFirebase();
   const { toast } = useToast();
-  const [isSaving, setIsSaving] = useState(false);
+  const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: product ? { name: product.name, description: product.description } : { name: "", description: "" },
+    defaultValues: product || { name: "", description: "" },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
-    if (!firestore || !storage) {
-        toast({
-            variant: "destructive",
-            title: "Firebase not available",
-            description: "Please try again later.",
-        });
-        return;
-    }
-    
-    setIsSaving(true);
     try {
-      const imageFile = data.image && data.image[0] ? data.image[0] : undefined;
-
-      if (product) {
-        await updateProduct(firestore, storage, product.id, { name: data.name, description: data.description }, imageFile);
+      if (product && firestore) {
+        updateDocumentNonBlocking(doc(firestore, 'products', product.id), data);
         toast({ title: "Product Updated!" });
-      } else {
-        if (!imageFile) {
-            form.setError("image", { type: "manual", message: "An image is required." });
-            setIsSaving(false);
-            return;
-        }
-        await addProduct(firestore, storage, { name: data.name, description: data.description }, imageFile);
+      } else if (productsCollection) {
+        await addDoc(productsCollection, data);
         toast({ title: "Product Added!" });
       }
-      onSave(); // This closes the dialog
+      onSave();
     } catch (error: any) {
         console.error("Failed to save product:", error);
         toast({
@@ -70,8 +51,6 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             title: "Operation Failed",
             description: error.message || "Could not save the product.",
         });
-    } finally {
-      setIsSaving(false);
     }
   };
 
@@ -80,28 +59,8 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Product Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField
-            control={form.control}
-            name="image"
-            render={({ field: { onChange, value, ...rest } }) => (
-                <FormItem>
-                    <FormLabel>{product ? 'Replace Image (Optional)' : 'Product Image'}</FormLabel>
-                    <FormControl>
-                        <Input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) => {
-                                onChange(e.target.files);
-                            }}
-                            {...rest}
-                        />
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-            )}
-        />
-        <Button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : "Save Product"}
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? "Saving..." : "Save Product"}
         </Button>
       </form>
     </Form>
@@ -113,7 +72,8 @@ export function ProductManagement() {
   const { firestore } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
-  const { data: products, isLoading } = useCollection(productsCollection);
+  const productsQuery = useMemoFirebase(() => productsCollection ? query(productsCollection, orderBy('name')) : null, [productsCollection]);
+  const { data: products, isLoading } = useCollection(productsQuery);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
   
