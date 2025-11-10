@@ -123,11 +123,12 @@ export function ProductManagement() {
   const { data: products, isLoading } = useCollection(productsCollection);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & { name: string; description: string; image: string; }) | undefined>(undefined);
+  const { toast } = useToast();
 
   const handleDelete = (id: string) => {
     if(firestore) {
       deleteDocumentNonBlocking(doc(firestore, 'products', id));
-      useToast().toast({ title: "Product Deleted" });
+      toast({ title: "Product Deleted" });
     }
   }
 

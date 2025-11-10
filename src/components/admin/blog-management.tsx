@@ -92,11 +92,12 @@ export function BlogManagement() {
   const { data: posts, isLoading } = useCollection(postsQuery);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<({ id: string } & BlogPostFormValues) | undefined>(undefined);
+  const { toast } = useToast();
 
   const handleDelete = (id: string) => {
     if(firestore) {
       deleteDocumentNonBlocking(doc(firestore, 'blog_posts', id));
-      useToast().toast({ title: "Blog Post Deleted" });
+      toast({ title: "Blog Post Deleted" });
     }
   }
 
