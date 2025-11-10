@@ -41,6 +41,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
   const { firestore } = useFirebase();
   const storage = getStorage();
   const { toast } = useToast();
+  const [isSaving, setIsSaving] = useState(false);
   
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -50,6 +51,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
   const onSubmit = async (data: ProductFormValues) => {
     if (!firestore || !storage) return;
 
+    setIsSaving(true);
     try {
       if (product) {
         await updateProduct(firestore, storage, {
@@ -81,6 +83,8 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
             title: "Operation Failed",
             description: error.message || "Could not save the product.",
         });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -108,8 +112,8 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
             </FormItem>
           )}
         />
-        <Button type="submit" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Saving..." : "Save Product"}
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Save Product"}
         </Button>
       </form>
     </Form>
