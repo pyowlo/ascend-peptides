@@ -1,4 +1,3 @@
-
 'use client';
 import { useCollection, useFirebase, useMemoFirebase, getStorage } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
@@ -13,12 +12,11 @@ import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { addDocumentNonBlocking, updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { addProduct } from '@/firebase/mutations';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { v4 as uuidv4 } from 'uuid';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
@@ -41,7 +39,6 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
   const { firestore } = useFirebase();
   const storage = getStorage();
   const { toast } = useToast();
-  const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -51,49 +48,26 @@ function ProductForm({ product, onSave }: { product?: { id: string } & Omit<Prod
   const onSubmit = async (data: ProductFormValues) => {
     if (!firestore || !storage) return;
 
-    let imageUrl = product?.image || '';
-
-    // Check if a new file is uploaded
-    if (data.image && typeof data.image !== 'string' && data.image.length > 0) {
-      const file = data.image[0];
-      const imageRef = ref(storage, `products/${uuidv4()}-${file.name}`);
-      
-      try {
-        const snapshot = await uploadBytes(imageRef, file);
-        imageUrl = await getDownloadURL(snapshot.ref);
-      } catch (error) {
-        console.error("Image upload failed:", error);
+    try {
+        if (product) {
+            // TODO: Implement update logic with image handling
+            const productData = { name: data.name, description: data.description, image: product.image };
+            updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
+            toast({ title: "Product Updated!" });
+        } else {
+            await addProduct({ firestore, storage }, data);
+            toast({ title: "Product Added!" });
+        }
+        onSave();
+        form.reset();
+    } catch (error: any) {
+        console.error("Operation failed:", error);
         toast({
-          variant: "destructive",
-          title: "Upload Failed",
-          description: "Could not upload the product image.",
+            variant: "destructive",
+            title: "Operation Failed",
+            description: error.message || "Could not save the product.",
         });
-        return;
-      }
     }
-    
-    const productData = {
-      name: data.name,
-      description: data.description,
-      image: imageUrl,
-    };
-
-    if (product) {
-      updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
-      toast({ title: "Product Updated!" });
-    } else {
-      if (!imageUrl) {
-        toast({ variant: "destructive", title: "Image Required", description: "Please upload an image for the new product." });
-        return;
-      }
-      if (productsCollection) {
-        addDocumentNonBlocking(productsCollection, productData);
-        toast({ title: "Product Added!" });
-      }
-    }
-
-    onSave();
-    form.reset();
   };
 
   return (

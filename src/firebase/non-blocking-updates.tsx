@@ -43,6 +43,9 @@ export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
         requestResourceData: data,
       });
       errorEmitter.emit('permission-error', permissionError);
+      // We must re-throw the error to ensure the promise is rejected,
+      // which is important for any code that might be awaiting this promise.
+      throw permissionError;
     });
   return promise;
 }
