@@ -1,6 +1,6 @@
 
 'use client';
-import { useCollection, useFirebase, useMemoFirebase, getStorage } from '@/firebase';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,8 +38,7 @@ const productSchema = z.object({
 type ProductFormValues = z.infer<typeof productSchema>;
 
 function ProductForm({ product, onSave }: { product?: { id: string } & Omit<ProductFormValues, 'image'> & { image: string }, onSave: () => void }) {
-  const { firestore } = useFirebase();
-  const storage = getStorage();
+  const { firestore, storage } = useFirebase();
   const { toast } = useToast();
   const [isSaving, setIsSaving] = useState(false);
   
