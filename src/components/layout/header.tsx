@@ -36,13 +36,13 @@ export function Header() {
 
   const getLinkClass = (href: string) => {
     const baseClass = "transition-colors hover:text-white text-gray-300";
-    // This check is now safe because it's only called when isClient is true
+    if (!isClient) return baseClass;
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
     return cn(baseClass, isActive && "text-white font-semibold");
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-brand-dark/95 backdrop-blur supports-[backdrop-filter]:bg-brand-dark/60">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-brand-dark">
       <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <AscendLogo width={200} height={70} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-12" />
