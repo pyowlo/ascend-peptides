@@ -34,32 +34,34 @@ export default function Home() {
   const ProductCard = ({ product }: { product: any }) => {
     const Icon = FlaskConical;
     return (
-      <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-        {product.image ? (
-          <div className="relative aspect-video overflow-hidden rounded-t-lg">
-              <Image 
-                src={product.image} 
-                alt={product.name}
-                fill
-                className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-          </div>
-        ) : (
-            <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
-                <Icon className="h-16 w-16 text-muted-foreground" />
+      <Link href={`/products/${product.id}`} className="h-full flex">
+        <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
+          {product.image ? (
+            <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                <Image 
+                  src={product.image} 
+                  alt={product.name}
+                  fill
+                  className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
             </div>
-        )}
-        <CardHeader>
-          <CardTitle className="text-xl font-headline flex items-center gap-2">
-            <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
-            {product.name}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-grow flex flex-col">
-          <p className="text-muted-foreground flex-grow break-words">{product.description}</p>
-        </CardContent>
-      </Card>
+          ) : (
+              <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
+                  <Icon className="h-16 w-16 text-muted-foreground" />
+              </div>
+          )}
+          <CardHeader>
+            <CardTitle className="text-xl font-headline flex items-center gap-2">
+              <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+              {product.name}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex-grow flex flex-col">
+            <p className="text-muted-foreground flex-grow break-words">{product.description}</p>
+          </CardContent>
+        </Card>
+      </Link>
     );
   }
 
@@ -249,15 +251,4 @@ export default function Home() {
       </section>
     </div>
   );
-
-    
-
-
-
-
-
-    
-
-
-
     
