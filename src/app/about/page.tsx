@@ -1,8 +1,9 @@
 
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Syringe, Target, TestTube } from "lucide-react";
+import { Target, TestTube } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
+import { AscendLogo } from "@/components/icons";
 
 export default function AboutPage() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us');
@@ -53,7 +54,7 @@ export default function AboutPage() {
           <AnimateOnScroll delay={200}>
             <div className="flex flex-col items-center">
               <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-primary-foreground mb-4">
-                  <Syringe className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <AscendLogo className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
               </div>
               <h2 className="text-2xl font-headline font-semibold">Our Commitment</h2>
               <p className="text-muted-foreground mt-2">We are committed to rigorous third-party testing, exceptional customer support, and a science-first approach in everything we do.</p>

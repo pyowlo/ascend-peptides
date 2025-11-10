@@ -1,7 +1,7 @@
 
 import Link from "next/link";
-import { Facebook, Instagram, Syringe } from "lucide-react";
-import { TikTok, WhatsApp } from "@/components/icons";
+import { Facebook, Instagram } from "lucide-react";
+import { TikTok, WhatsApp, AscendLogo } from "@/components/icons";
 
 export function Footer() {
   const socialLinks = [
@@ -16,7 +16,7 @@ export function Footer() {
       <div className="container py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2 font-bold text-lg">
-            <Syringe className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+            <AscendLogo className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
             <span className="font-headline">Ascend Peptides</span>
           </div>
           <div className="flex gap-4">
