@@ -38,7 +38,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     return <p className="container text-center py-24">Post not found.</p>;
   }
 
-  const postImage = PlaceHolderImages.find(p => p.id === post.image);
+  const postImage = post.image ? PlaceHolderImages.find(p => p.id === post.image) : null;
+  const imageUrl = post.imageUrl || postImage?.imageUrl;
 
   return (
     <article className="container max-w-4xl py-16 md:py-24">
@@ -51,15 +52,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       </AnimateOnScroll>
 
-      {postImage && (
+      {imageUrl && (
         <AnimateOnScroll delay={100}>
           <div className="relative aspect-video rounded-xl overflow-hidden mb-12 shadow-lg group">
             <Image
-              src={postImage.imageUrl}
-              alt={postImage.description}
+              src={imageUrl}
+              alt={post.title}
               fill
               className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-              data-ai-hint={postImage.imageHint}
+              data-ai-hint={postImage?.imageHint}
               priority
             />
           </div>

@@ -31,19 +31,20 @@ export default function BlogPage() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {posts?.map((post, index) => {
-           const postImage = PlaceHolderImages.find(p => p.id === post.image);
+           const postImage = post.image ? PlaceHolderImages.find(p => p.id === post.image) : null;
+           const imageUrl = post.imageUrl || postImage?.imageUrl;
            return (
             <AnimateOnScroll key={post.slug} delay={index * 100}>
               <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                {postImage && (
+                {imageUrl && (
                   <div className="relative aspect-video overflow-hidden rounded-t-lg">
                     <Link href={`/blog/${post.slug}`}>
                       <Image 
-                        src={postImage.imageUrl} 
-                        alt={postImage.description}
+                        src={imageUrl} 
+                        alt={post.title}
                         fill
                         className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                        data-ai-hint={postImage.imageHint}
+                        data-ai-hint={postImage?.imageHint}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     </Link>

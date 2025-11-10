@@ -23,7 +23,8 @@ const blogPostSchema = z.object({
   excerpt: z.string().min(1, "Excerpt is required"),
   content: z.string().min(1, "Content is required"),
   date: z.string().min(1, "Date is required"),
-  image: z.string().min(1, "Image ID is required"),
+  image: z.string().optional(),
+  imageUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
 
 type BlogPostFormValues = z.infer<typeof blogPostSchema>;
@@ -41,7 +42,8 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
       excerpt: "", 
       content: "", 
       date: new Date().toISOString().split('T')[0], 
-      image: "" 
+      image: "",
+      imageUrl: "",
     },
   });
 
@@ -74,7 +76,8 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
         <FormField control={form.control} name="title" render={({ field }) => (<FormItem><FormLabel>Title</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="slug" render={({ field }) => (<FormItem><FormLabel>Slug</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image ID</FormLabel><FormControl><Input {...field} placeholder="e.g. blog-intro-peptides" /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image ID (from placeholder images)</FormLabel><FormControl><Input {...field} placeholder="e.g. blog-intro-peptides" /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g., from Google Drive)</FormLabel><FormControl><Input {...field} placeholder="https://example.com/image.png" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="excerpt" render={({ field }) => (<FormItem><FormLabel>Excerpt</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="content" render={({ field }) => (<FormItem><FormLabel>Content (HTML)</FormLabel><FormControl><Textarea {...field} className="min-h-[200px]" /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={form.formState.isSubmitting}>
