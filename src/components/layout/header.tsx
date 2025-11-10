@@ -36,15 +36,12 @@ export function Header() {
   }, []);
 
   const getLinkClass = (href: string) => {
-    // Return a default class on the server and only apply active styles on the client
+    const baseClass = "transition-colors hover:text-white text-gray-300";
     if (!isClient) {
-      return "transition-colors hover:text-white text-gray-300";
+      return baseClass;
     }
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
-    return cn(
-      "transition-colors hover:text-white",
-      isActive ? "text-white font-semibold" : "text-gray-300"
-    );
+    return cn(baseClass, isActive && "text-white font-semibold");
   };
 
   return (
