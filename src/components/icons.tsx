@@ -4,7 +4,7 @@ import type { SVGProps } from "react";
 export function AscendLogo(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M7.48,16.32,5.38,6.8h2.15L9.6,13l2.07-6.2h2.15l-4.18,9.52Z M16.94,15.62,18,11.12V7.62a2.3,2.3,0,0,0-2.3-2.3H14a2.3,2.3,0,0,0-2.3,2.3v.6h2.1v-.6a.2.2,0,0,1,.2-.2h1.7a.2.2,0,0,1,.2.2v3.7Z" />
+      <path d="M12.42 20.37L15.32 12.87H9.52L6.62 20.37H2.82L10.32 4.87H14.52L22.02 20.37H18.22L17.52 18.37H14.82L12.42 20.37ZM10.59 11.12H14.24L12.42 6.02L10.59 11.12Z" />
     </svg>
   );
 }
@@ -24,6 +24,7 @@ export function WhatsApp(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
 
 
 
