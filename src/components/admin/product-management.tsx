@@ -20,11 +20,12 @@ import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlo
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().min(1, "Description is required"),
+  image: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
-function ProductForm({ product, onSave }: { product?: { id: string, image?: string } & ProductFormValues, onSave: () => void }) {
+function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
   const { firestore } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
@@ -32,7 +33,7 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: product || { name: "", description: "" },
+    defaultValues: product || { name: "", description: "", image: "" },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
@@ -44,12 +45,7 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
     setIsSaving(true);
     try {
       if (product) {
-        // When updating, preserve the existing image URL if it exists.
-        const dataToUpdate: any = { ...data };
-        if (product.image) {
-          dataToUpdate.image = product.image;
-        }
-        updateDocumentNonBlocking(doc(firestore, 'products', product.id), dataToUpdate);
+        updateDocumentNonBlocking(doc(firestore, 'products', product.id), data);
         toast({ title: "Product Updated!" });
       } else {
         await addDocumentNonBlocking(productsCollection, data);
@@ -73,6 +69,7 @@ function ProductForm({ product, onSave }: { product?: { id: string, image?: stri
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Product Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input placeholder="https://example.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Product"}
         </Button>
@@ -89,7 +86,7 @@ export function ProductManagement() {
   const productsQuery = useMemoFirebase(() => productsCollection ? query(productsCollection, orderBy('name')) : null, [productsCollection]);
   const { data: products, isLoading } = useCollection(productsQuery);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<({ id: string, image?: string } & ProductFormValues) | undefined>(undefined);
+  const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
   
   const handleDelete = (id: string) => {
     if(firestore) {
