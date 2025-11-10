@@ -1,11 +1,20 @@
 
 import type { SVGProps } from "react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 
-export function AscendLogo(props: SVGProps<SVGSVGElement>) {
+export function AscendLogo(props: SVGProps<SVGSVGElement> & { width?: number; height?: number; }) {
+  const { width = 24, height = 24, className, ...rest } = props;
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M12.42 20.37L15.32 12.87H9.52L6.62 20.37H2.82L10.32 4.87H14.52L22.02 20.37H18.22L17.52 18.37H14.82L12.42 20.37ZM10.59 11.12H14.24L12.42 6.02L10.59 11.12Z" />
-    </svg>
+    <div style={{ width, height }} className={cn("relative", className)} {...rest}>
+      <Image
+        src="https://i.imgur.com/gY9eJ0g.png"
+        alt="Ascend Peptides Logo"
+        fill
+        sizes={`${width}px`}
+        className="object-contain"
+      />
+    </div>
   );
 }
 
@@ -24,7 +33,3 @@ export function WhatsApp(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-
-
-
-

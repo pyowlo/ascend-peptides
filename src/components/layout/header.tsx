@@ -47,7 +47,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <AscendLogo className="h-8 w-8 text-primary transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-12" />
+          <AscendLogo width={32} height={32} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-12" />
           <span className="font-headline">Ascend Peptides</span>
         </Link>
 
@@ -79,7 +79,7 @@ export function Header() {
             <SheetContent side="right">
               <nav className="flex flex-col gap-6 pt-12">
                 <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4" onClick={() => setIsOpen(false)}>
-                  <AscendLogo className="h-8 w-8 text-primary" />
+                  <AscendLogo width={32} height={32} className="text-primary" />
                   <span className="font-headline">Ascend Peptides</span>
                 </Link>
                 {navLinks.map((link) => (
