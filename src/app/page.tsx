@@ -10,20 +10,49 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, query, limit } from "firebase/firestore";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 export default function Home() {
   const { firestore } = useFirebase();
 
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
-  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
-  
-  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, limit(3)) : null, [blogPostsCollection]);
-
-  const { data: latestPosts, isLoading: isLoadingPosts } = useCollection(latestPostsQuery);
   const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
+  
+  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
+  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, limit(3)) : null, [blogPostsCollection]);
+  const { data: latestPosts, isLoading: isLoadingPosts } = useCollection(latestPostsQuery);
 
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+
+  const ProductCard = ({ product }: { product: any }) => {
+    const productImage = PlaceHolderImages.find(p => p.id === product.image);
+    const Icon = FlaskConical;
+    return (
+      <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
+        {productImage && (
+          <div className="relative aspect-video overflow-hidden rounded-t-lg">
+              <Image 
+                src={productImage.imageUrl} 
+                alt={productImage.description}
+                fill
+                className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                data-ai-hint={productImage.imageHint}
+              />
+          </div>
+        )}
+        <CardHeader>
+          <CardTitle className="text-xl font-headline flex items-center gap-2">
+            <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
+            {product.name}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-muted-foreground">{product.description}</p>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <div className="flex flex-col">
@@ -120,38 +149,41 @@ export default function Home() {
               </p>
             </div>
           </AnimateOnScroll>
-          <div className="grid md:grid-cols-3 gap-8">
-            {isLoadingProducts && <p>Loading products...</p>}
-            {products?.map((product, index) => {
-              const productImage = PlaceHolderImages.find(p => p.id === product.image);
-              const Icon = FlaskConical;
-              return (
-              <AnimateOnScroll key={product.id} delay={index * 100}>
-                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                  {productImage && (
-                    <div className="relative aspect-video overflow-hidden rounded-t-lg">
-                        <Image 
-                          src={productImage.imageUrl} 
-                          alt={productImage.description}
-                          fill
-                          className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                          data-ai-hint={productImage.imageHint}
-                        />
+
+          {isLoadingProducts && <p className="text-center">Loading products...</p>}
+
+          {!isLoadingProducts && products && products.length >= 4 && (
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent>
+                {products.map((product) => (
+                  <CarouselItem key={product.id} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1">
+                      <ProductCard product={product} />
                     </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="text-xl font-headline flex items-center gap-2">
-                      <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
-                      {product.name}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{product.description}</p>
-                  </CardContent>
-                </Card>
-              </AnimateOnScroll>
-            )})}
-          </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          )}
+
+          {!isLoadingProducts && products && products.length < 4 && (
+            <div className="grid md:grid-cols-3 gap-8">
+              {products.map((product, index) => (
+                <AnimateOnScroll key={product.id} delay={index * 100}>
+                  <ProductCard product={product} />
+                </AnimateOnScroll>
+              ))}
+            </div>
+          )}
+
         </div>
       </section>
 
@@ -205,4 +237,5 @@ export default function Home() {
       </section>
     </div>
   );
-}
+
+    
