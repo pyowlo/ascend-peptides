@@ -8,7 +8,7 @@ export function AscendLogo(props: SVGProps<SVGSVGElement> & { width?: number; he
   return (
     <div style={{ width, height }} className={cn("relative", className)} {...rest}>
       <Image
-        src="https://i.imgur.com/gY9eJ0g.png"
+        src="https://i.imgur.com/7gHsbI6.png"
         alt="Ascend Peptides Logo"
         fill
         sizes={`${width}px`}
