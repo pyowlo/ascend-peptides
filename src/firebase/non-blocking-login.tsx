@@ -32,7 +32,9 @@ export function initiateEmailSignIn(authInstance: Auth, email: string, password:
   signInWithEmailAndPassword(authInstance, email, password).catch((err) => {
     // This is where you can handle the auth/invalid-credential error
     // For now, we log it, but you could also show a toast notification
-    console.error("Email sign-in failed:", err.code);
+    if (err.code !== 'auth/invalid-credential') {
+      console.error("Email sign-in failed:", err.code);
+    }
   });
   // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }

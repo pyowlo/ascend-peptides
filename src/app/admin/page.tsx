@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AdminDashboard } from '@/components/admin-dashboard';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useEffect, useState } from 'react';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -38,22 +39,22 @@ export default function AdminPage() {
     defaultValues: { email: "", password: "" },
   });
 
-  const handleLogin = async (data: LoginFormValues) => {
-    try {
-        initiateEmailSignIn(auth, data.email, data.password);
-        // The onAuthStateChanged listener in FirebaseProvider will handle the UI update
-    } catch (error: any) {
-        console.error("Sign-in initiation failed:", error);
-        let description = "An unknown error occurred during sign-in initiation.";
-         if (error.code === 'auth/invalid-credential') {
-            description = "Invalid email or password. Please double-check your credentials and try again.";
-        }
-        toast({
-            variant: "destructive",
-            title: 'Sign-in Failed',
-            description: description,
+  const handleLogin = (data: LoginFormValues) => {
+    if (!auth) return;
+    // We use signInWithEmailAndPassword here instead of the non-blocking
+    // version so we can `catch` the specific invalid credential error and show a toast.
+    signInWithEmailAndPassword(auth, data.email, data.password)
+        .catch((error: any) => {
+            let description = "An unknown error occurred during sign-in.";
+            if (error.code === 'auth/invalid-credential') {
+                description = "Invalid email or password. Please double-check your credentials and try again.";
+            }
+            toast({
+                variant: "destructive",
+                title: 'Sign-in Failed',
+                description: description,
+            });
         });
-    }
   };
   
   const handleLogout = () => {
