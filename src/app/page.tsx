@@ -177,21 +177,21 @@ export default function Home() {
               </p>
               <ul className="space-y-4">
                 <li className="flex items-start gap-4">
-                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Purity Guaranteed</h3>
                     <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Scientifically Formulated</h3>
                     <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0 transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Dedicated Support</h3>
                     <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
@@ -280,7 +280,7 @@ export default function Home() {
           </AnimateOnScroll>
           
           <Carousel
-            plugins={[Autoplay({ delay: 8000, stopOnInteraction: true })]}
+            plugins={[Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })]}
             opts={{
               align: "start",
               loop: true,
