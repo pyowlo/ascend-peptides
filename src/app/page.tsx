@@ -86,6 +86,12 @@ export default function Home() {
       story: "As a competitive athlete, recovery is everything. These peptides have significantly reduced my downtime and helped me push my performance to new heights.",
       beforeImage: PlaceHolderImages.find(p => p.id === "transformation-3-before")!,
       afterImage: PlaceHolderImages.find(p => p.id === "transformation-3-after")!
+    },
+    {
+      name: "David P.",
+      story: "Getting back in shape felt impossible. Ascend helped me find the energy and focus to transform my body and my mindset. I haven't felt this good in decades.",
+      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-4-before")!,
+      afterImage: PlaceHolderImages.find(p => p.id === "transformation-4-after")!
     }
   ].filter(t => t.beforeImage && t.afterImage);
 
