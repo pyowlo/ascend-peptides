@@ -54,7 +54,7 @@ export default function AboutPage() {
           <AnimateOnScroll delay={200}>
             <div className="flex flex-col items-center">
               <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-primary-foreground mb-4">
-                  <AscendLogo width={32} height={32} className="text-primary-foreground transition-transform duration-300 ease-in-out hover:scale-110" />
+                  <AscendLogo width={32} height={32} className="text-primary-foreground" />
               </div>
               <h2 className="text-2xl font-headline font-semibold">Our Commitment</h2>
               <p className="text-muted-foreground mt-2">We are committed to rigorous third-party testing, exceptional customer support, and a science-first approach in everything we do.</p>
