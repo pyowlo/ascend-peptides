@@ -23,7 +23,7 @@ export default {
         code: ['monospace'],
       },
       colors: {
-        'brand-dark': '#112A45',
+        'brand-dark': '#253b39',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
