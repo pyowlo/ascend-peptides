@@ -97,7 +97,7 @@ export default function Home() {
 
 
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })
+    Autoplay({ delay: 2000, stopOnInteraction: true })
   );
 
   const ProductCard = ({ product }: { product: any }) => {
@@ -139,7 +139,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="w-full py-16 md:py-24">
         <div className="container">
-            <div className="max-w-4xl text-left">
+            <div className="max-w-4xl text-center mx-auto">
                 <AnimateOnScroll>
                     <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
                         Elevate Your Wellness Journey
