@@ -80,11 +80,6 @@ export default function Home() {
                     Discover the transformative power of premium peptides for optimal health, recovery, and performance.
                 </p>
             </AnimateOnScroll>
-            <AnimateOnScroll delay={200}>
-                <Button asChild size="lg">
-                    <Link href="/blog">Explore Our Research</Link>
-                </Button>
-            </AnimateOnScroll>
         </div>
         {heroImage && (
             <div className="mt-12 w-[90%] mx-auto relative aspect-video rounded-xl overflow-hidden shadow-lg group">
