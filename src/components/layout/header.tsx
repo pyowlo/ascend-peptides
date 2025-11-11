@@ -36,7 +36,10 @@ export function Header() {
 
   const getLinkClass = (href: string) => {
     const baseClass = "transition-colors hover:text-primary text-muted-foreground";
-    if (!isClient) return baseClass; // Render default on server
+    // Only apply active styles on the client-side after mount
+    if (!isClient) {
+      return baseClass;
+    }
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
     return cn(baseClass, isActive && "text-primary font-semibold");
   };
