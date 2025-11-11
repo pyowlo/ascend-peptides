@@ -35,14 +35,14 @@ export function Header() {
   }, []);
 
   const getLinkClass = (href: string) => {
-    const baseClass = "transition-colors hover:text-white text-gray-300";
-    if (!isClient) return baseClass;
+    const baseClass = "transition-colors hover:text-primary text-muted-foreground";
+    if (!isClient) return baseClass; // Render default on server
     const isActive = (href === "/" && pathname === "/") || (href !== "/" && pathname.startsWith(href));
-    return cn(baseClass, isActive && "text-white font-semibold");
+    return cn(baseClass, isActive && "text-primary font-semibold");
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-brand-dark">
+    <header className="sticky top-0 z-50 w-full border-b bg-background shadow-sm">
       <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <AscendLogo width={200} height={70} className="text-primary transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-12" />
@@ -70,12 +70,12 @@ export function Header() {
             <div className="md:hidden">
               <Sheet open={isOpen} onOpenChange={setIsOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-white hover:text-white hover:bg-white/10">
+                  <Button variant="ghost" size="icon" className="text-foreground hover:bg-muted">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Toggle navigation menu</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="bg-brand-dark text-white border-l-gray-700">
+                <SheetContent side="right" className="bg-background text-foreground border-l">
                   <nav className="flex flex-col gap-6 pt-12">
                     <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4" onClick={() => setIsOpen(false)}>
                       <AscendLogo width={200} height={70} className="text-primary" />
