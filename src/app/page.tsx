@@ -68,8 +68,8 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="w-full py-16 md:py-24 text-center">
-        <div className="container max-w-4xl mx-auto px-4 text-center">
+      <section className="w-full py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 lg:px-16 text-center">
             <AnimateOnScroll>
                 <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
                     Elevate Your Wellness Journey
@@ -82,7 +82,7 @@ export default function Home() {
             </AnimateOnScroll>
         </div>
         {heroImage && (
-            <div className="container mt-12 w-[90%] mx-auto relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+            <div className="mt-12 w-[90%] mx-auto px-4 md:px-8 lg:px-16 relative aspect-video rounded-xl overflow-hidden shadow-lg group">
                 <Image
                     src={heroImage.imageUrl}
                     alt={heroImage.description}
@@ -256,4 +256,5 @@ export default function Home() {
 
 
     
+
 

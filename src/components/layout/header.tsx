@@ -46,7 +46,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-md">
-      <div className="container flex h-20 items-center justify-between">
+      <div className="flex h-20 items-center justify-between px-4 md:px-8 lg:px-16">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <AscendLogo width={200} height={70} />
         </Link>
@@ -81,7 +81,7 @@ export function Header() {
                 <SheetContent side="right" className="bg-background text-foreground border-l">
                   <nav className="flex flex-col gap-6 pt-12">
                     <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4" onClick={() => setIsOpen(false)}>
-                      <AscendLogo width={200} height={70} className="text-primary" />
+                      <AscendLogo width={200} height={70} />
                     </Link>
                     {navLinks.map((link) => (
                       <SheetClose asChild key={link.href}>
