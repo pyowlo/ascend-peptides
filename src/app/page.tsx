@@ -68,36 +68,37 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[70vh] w-full flex items-center justify-center text-center text-white group overflow-hidden">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <AnimateOnScroll>
-            <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-              Elevate Your Wellness Journey
-            </h1>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={100}>
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-8">
-              Discover the transformative power of premium peptides for optimal health, recovery, and performance.
-            </p>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={200}>
-            <Button asChild size="lg">
-              <Link href="/blog">Explore Our Research</Link>
-            </Button>
-          </AnimateOnScroll>
+      <section className="w-full py-16 md:py-24 text-center">
+        <div className="container max-w-4xl mx-auto px-4">
+            <AnimateOnScroll>
+                <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+                    Elevate Your Wellness Journey
+                </h1>
+            </AnimateOnScroll>
+            <AnimateOnScroll delay={100}>
+                <p className="text-lg md:text-xl text-muted-foreground mb-8">
+                    Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+                </p>
+            </AnimateOnScroll>
+            <AnimateOnScroll delay={200}>
+                <Button asChild size="lg">
+                    <Link href="/blog">Explore Our Research</Link>
+                </Button>
+            </AnimateOnScroll>
         </div>
-      </section>
+        {heroImage && (
+            <div className="mt-12 w-4/5 mx-auto relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+                <Image
+                    src={heroImage.imageUrl}
+                    alt={heroImage.description}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                    priority
+                    data-ai-hint={heroImage.imageHint}
+                />
+            </div>
+        )}
+    </section>
 
       {/* Why Choose Us Section */}
       <section className="py-16 md:py-24 bg-background">
@@ -255,4 +256,5 @@ export default function Home() {
     
 
     
+
 
