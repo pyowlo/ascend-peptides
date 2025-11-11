@@ -278,28 +278,35 @@ export default function Home() {
               </p>
             </div>
           </AnimateOnScroll>
-          
-          <div
-            className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] group">
-            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll group-hover:animate-pause">
+
+          <Carousel
+            plugins={[
+              Autoplay({
+                delay: 2000,
+                stopOnInteraction: false,
+                stopOnHover: true,
+              }),
+            ]}
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
               {transformations.map((testimonial, index) => (
-                  <li key={index} className="flex-shrink-0 w-[350px]">
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
                     <TransformationCard testimonial={testimonial} />
-                  </li>
-                ))}
-            </ul>
-            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll group-hover:animate-pause" aria-hidden="true">
-               {transformations.map((testimonial, index) => (
-                  <li key={index} className="flex-shrink-0 w-[350px]">
-                    <TransformationCard testimonial={testimonial} />
-                  </li>
-                ))}
-            </ul>
-          </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         </div>
       </section>
     </div>
   );
 }
-
-    
