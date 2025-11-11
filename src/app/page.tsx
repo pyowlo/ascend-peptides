@@ -280,13 +280,6 @@ export default function Home() {
           </AnimateOnScroll>
 
           <Carousel
-            plugins={[
-              Autoplay({
-                delay: 2000,
-                stopOnInteraction: false,
-                stopOnHover: true,
-              }),
-            ]}
             opts={{
               align: "start",
               loop: true,
