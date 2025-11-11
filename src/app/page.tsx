@@ -6,13 +6,58 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, FlaskConical, Quote } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import React from "react";
+import React, { useState, useEffect } from "react";
+
+const TransformationCard = ({ testimonial }: { testimonial: Transformation }) => {
+  const [currentImage, setCurrentImage] = useState(testimonial.beforeImage);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage(prevImage => 
+        prevImage.id === testimonial.beforeImage.id ? testimonial.afterImage : testimonial.beforeImage
+      );
+    }, 3000); // Swap every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [testimonial]);
+
+  return (
+    <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
+      <div className="relative aspect-square overflow-hidden rounded-t-lg">
+        <Image 
+          key={currentImage.id}
+          src={currentImage.imageUrl} 
+          alt={currentImage.description}
+          fill
+          className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
+          style={{ opacity: 1 }}
+          data-ai-hint={currentImage.imageHint}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+      </div>
+      <CardContent className="flex-grow flex flex-col p-6">
+        <Quote className="w-8 h-8 text-primary mb-4" />
+        <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
+        <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
+      </CardContent>
+    </Card>
+  );
+};
+
+
+interface Transformation {
+    name: string;
+    story: string;
+    beforeImage: ImagePlaceholder;
+    afterImage: ImagePlaceholder;
+}
+
 
 export default function Home() {
   const { firestore } = useFirebase();
@@ -22,30 +67,31 @@ export default function Home() {
   
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
-  const transformation1Image = PlaceHolderImages.find(p => p.id === "transformation-1");
-  const transformation2Image = PlaceHolderImages.find(p => p.id === "transformation-2");
-  const transformation3Image = PlaceHolderImages.find(p => p.id === "transformation-3");
-
-  const transformations = [
+  
+  const transformations: Transformation[] = [
     {
       name: "John D.",
       story: "After just a few months, I've seen incredible improvements in my energy levels and recovery time. Ascend Peptides has been a game-changer for my fitness journey.",
-      image: transformation1Image
+      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-1-before")!,
+      afterImage: PlaceHolderImages.find(p => p.id === "transformation-1-after")!
     },
     {
       name: "Sarah L.",
       story: "I was skeptical at first, but the results speak for themselves. My skin looks more youthful, and I feel more vibrant than I have in years. Highly recommend!",
-      image: transformation2Image
+      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-2-before")!,
+      afterImage: PlaceHolderImages.find(p => p.id === "transformation-2-after")!
     },
     {
       name: "Mike R.",
       story: "As a competitive athlete, recovery is everything. These peptides have significantly reduced my downtime and helped me push my performance to new heights.",
-      image: transformation3Image
+      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-3-before")!,
+      afterImage: PlaceHolderImages.find(p => p.id === "transformation-3-after")!
     }
-  ];
+  ].filter(t => t.beforeImage && t.afterImage);
+
 
   const plugin = React.useRef(
-    Autoplay({ delay: 3000, stopOnInteraction: true, stopOnHover: true })
+    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnHover: true })
   );
 
   const ProductCard = ({ product }: { product: any }) => {
@@ -86,30 +132,32 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="w-full py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 md:px-8 lg:px-16 text-center">
-            <AnimateOnScroll>
-                <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-                    Elevate Your Wellness Journey
-                </h1>
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={100}>
-                <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                    Discover the transformative power of premium peptides for optimal health, recovery, and performance.
-                </p>
-            </AnimateOnScroll>
-        </div>
-        {heroImage && (
-            <div className="mt-12 w-[90%] mx-auto px-4 md:px-8 lg:px-16 relative aspect-video rounded-xl overflow-hidden shadow-lg group">
-                <Image
-                    src={heroImage.imageUrl}
-                    alt={heroImage.description}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                    priority
-                    data-ai-hint={heroImage.imageHint}
-                />
+        <div className="px-4 md:px-8 lg:px-16">
+            <div className="max-w-4xl text-left">
+                <AnimateOnScroll>
+                    <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+                        Elevate Your Wellness Journey
+                    </h1>
+                </AnimateOnScroll>
+                <AnimateOnScroll delay={100}>
+                    <p className="text-lg md:text-xl text-muted-foreground mb-8">
+                        Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+                    </p>
+                </AnimateOnScroll>
             </div>
-        )}
+            {heroImage && (
+                <div className="mt-12 w-[90%] relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+                    <Image
+                        src={heroImage.imageUrl}
+                        alt={heroImage.description}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                        priority
+                        data-ai-hint={heroImage.imageHint}
+                    />
+                </div>
+            )}
+        </div>
     </section>
 
       {/* Why Choose Us Section */}
@@ -224,43 +272,29 @@ export default function Home() {
               </p>
             </div>
           </AnimateOnScroll>
-          <div className="grid md:grid-cols-3 gap-8">
-            {transformations.map((testimonial, index) => (
-              <AnimateOnScroll key={index} delay={index * 100}>
-                <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                  {testimonial.image && (
-                    <div className="relative aspect-square overflow-hidden rounded-t-lg">
-                      <Image 
-                        src={testimonial.image.imageUrl} 
-                        alt={testimonial.name}
-                        fill
-                        className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                        data-ai-hint={testimonial.image.imageHint}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    </div>
-                  )}
-                  <CardContent className="flex-grow flex flex-col p-6">
-                    <Quote className="w-8 h-8 text-primary mb-4" />
-                    <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
-                    <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
-                  </CardContent>
-                </Card>
-              </AnimateOnScroll>
-            ))}
-          </div>
+          
+          <Carousel
+            plugins={[Autoplay({ delay: 8000, stopOnInteraction: true })]}
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {transformations.map((testimonial, index) => (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <TransformationCard testimonial={testimonial} />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         </div>
       </section>
     </div>
   );
-    
-
-    
-
-
-
-
-    
-
-
-
+}

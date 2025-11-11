@@ -55,21 +55,39 @@
       "imageHint": "neural network"
     },
     {
-      "id": "transformation-1",
-      "description": "A fit man smiling after a workout.",
+      "id": "transformation-1-before",
+      "description": "An overweight person looking determined before a workout.",
+      "imageUrl": "https://images.unsplash.com/photo-1577903279172-65f573543851?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvdmVyd2VpZ2h0JTIwbWFufGVufDB8fHx8MTc2NDA4MzQ1OXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "overweight man"
+    },
+    {
+      "id": "transformation-1-after",
+      "description": "A fit man smiling and looking healthy.",
       "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaXRuZXNzJTIwaGFwcHl8ZW58MHx8fHwxNzYzNTcyMTc0fDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "fitness happy"
     },
     {
-      "id": "transformation-2",
+      "id": "transformation-2-before",
+      "description": "A woman looking thoughtful before starting a fitness journey.",
+      "imageUrl": "https://images.unsplash.com/photo-1574632249649-7c15ea543d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvdmVyd2VpZ2h0JTIwd29tYW58ZW58MHx8fHwxNzY0MDgzNTIwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "overweight woman"
+    },
+    {
+      "id": "transformation-2-after",
       "description": "A woman with glowing, healthy skin smiling.",
       "imageUrl": "https://images.unsplash.com/photo-1594535163155-23f6d70a597a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwc2tpbiUyMHdvbWFufGVufDB8fHx8MTc2MzU3MjI1Nnww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "healthy skin"
     },
     {
-      "id": "transformation-3",
+      "id": "transformation-3-before",
+      "description": "A person looking at their reflection, contemplating change.",
+      "imageUrl": "https://images.unsplash.com/photo-1568210352721-aa0292067753?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxvdmVyd2VpZ2h0JTIwcGVyc29ufGVufDB8fHx8MTc2NDA4MzU0NHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "contemplating change"
+    },
+    {
+      "id": "transformation-3-after",
       "description": "An athlete celebrating a victory or achievement.",
-      "imageUrl": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdGhsZXRlJTIwc3VjY2Vzc3xlbnwwfHx8fDE3NjM1NzIyODh8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdGhsZXRlJTIwc3VjY2Vzc3xlbnwwfHx8fDE3NjM1NzIyODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "athlete success"
     }
   ]
