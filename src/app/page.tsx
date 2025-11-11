@@ -11,33 +11,42 @@ import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 import React, { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 const TransformationCard = ({ testimonial }: { testimonial: Transformation }) => {
-  const [currentImage, setCurrentImage] = useState(testimonial.beforeImage);
+  const [isAfter, setIsAfter] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImage(prevImage => 
-        prevImage.id === testimonial.beforeImage.id ? testimonial.afterImage : testimonial.beforeImage
-      );
+      setIsAfter(prev => !prev);
     }, 3000); // Swap every 3 seconds
 
     return () => clearInterval(interval);
-  }, [testimonial]);
+  }, []);
 
   return (
     <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
       <div className="relative aspect-square overflow-hidden rounded-t-lg">
-        <Image 
-          key={currentImage.id}
-          src={currentImage.imageUrl} 
-          alt={currentImage.description}
+        {/* Before Image (Always present) */}
+        <Image
+          src={testimonial.beforeImage.imageUrl}
+          alt={testimonial.beforeImage.description}
           fill
           className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
-          style={{ opacity: 1 }}
-          data-ai-hint={currentImage.imageHint}
+          data-ai-hint={testimonial.beforeImage.imageHint}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+        {/* After Image (Fades in and out) */}
+        <Image
+          src={testimonial.afterImage.imageUrl}
+          alt={testimonial.afterImage.description}
+          fill
+          className={cn(
+            "object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
+            isAfter ? "opacity-100" : "opacity-0"
+          )}
+          data-ai-hint={testimonial.afterImage.imageHint}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
@@ -97,7 +106,7 @@ export default function Home() {
 
 
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: true })
+    // Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })
   );
 
   const ProductCard = ({ product }: { product: any }) => {
