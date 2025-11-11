@@ -97,7 +97,7 @@ export default function Home() {
 
 
   const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnHover: true })
+    Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })
   );
 
   const ProductCard = ({ product }: { product: any }) => {
@@ -138,7 +138,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="w-full py-16 md:py-24">
-        <div className="px-4 md:px-8 lg:px-16">
+        <div className="container">
             <div className="max-w-4xl text-left">
                 <AnimateOnScroll>
                     <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
