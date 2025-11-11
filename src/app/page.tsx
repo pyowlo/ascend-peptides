@@ -51,7 +51,6 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
         />
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
-        <Quote className="w-8 h-8 text-primary mb-4" />
         <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
         <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
       </CardContent>
