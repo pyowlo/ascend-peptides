@@ -4,7 +4,6 @@ import Image from "next/image";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
-import { FlaskConical } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Carousel, CarouselContent, CarouselItem, CarouselApi, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import React, { useEffect, useState } from "react";
@@ -72,7 +71,6 @@ export default function ProductsPage() {
                                 />
                             ) : (
                                 <div className="bg-secondary flex items-center justify-center h-full">
-                                <FlaskConical className="h-24 w-24 text-muted-foreground" />
                                 </div>
                             )}
                             </div>
@@ -80,7 +78,6 @@ export default function ProductsPage() {
                             {/* Name and Description on the right */}
                             <div className="space-y-4 p-6">
                             <div className="flex items-center gap-3">
-                                <FlaskConical className="h-8 w-8 text-primary transition-transform duration-300 ease-in-out group-hover:scale-110" />
                                 <h2 className="text-3xl font-headline font-semibold">{product.name}</h2>
                             </div>
                             <p className="text-lg font-semibold text-foreground">{product.description}</p>

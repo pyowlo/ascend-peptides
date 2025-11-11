@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, FlaskConical, Quote } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
@@ -109,7 +109,6 @@ export default function Home() {
   );
 
   const ProductCard = ({ product }: { product: any }) => {
-    const Icon = FlaskConical;
     return (
       <Link href={`/products?id=${product.id}`} className="h-full flex">
         <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
@@ -125,12 +124,10 @@ export default function Home() {
             </div>
           ) : (
               <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
-                  <Icon className="h-16 w-16 text-muted-foreground" />
               </div>
           )}
           <CardHeader>
             <CardTitle className="text-xl font-headline flex items-center gap-2">
-              <Icon className="h-6 w-6 text-primary transition-transform duration-300 ease-in-out hover:scale-110" />
               {product.name}
             </CardTitle>
           </CardHeader>

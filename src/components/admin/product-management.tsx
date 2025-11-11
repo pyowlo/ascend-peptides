@@ -4,7 +4,7 @@ import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlusCircle, Edit, Trash, FlaskConical } from 'lucide-react';
+import { PlusCircle, Edit, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useForm } from 'react-hook-form';
@@ -134,7 +134,6 @@ export function ProductManagement() {
                                 <Image src={product.image} alt={product.name} width={50} height={50} className="rounded-md object-cover aspect-square" />
                             ) : (
                                 <div className="h-[50px] w-[50px] bg-secondary rounded-md flex items-center justify-center">
-                                    <FlaskConical className="h-6 w-6 text-muted-foreground" />
                                 </div>
                             )}
                             <p className="font-medium">{product.name}</p>
