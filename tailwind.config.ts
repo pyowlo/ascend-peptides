@@ -18,12 +18,12 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Arial', 'Helvetica', 'sans-serif'],
-        headline: ['Arial', 'Helvetica', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        headline: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
-        'brand-dark': '#253b39',
+        'brand-dark': '#112A45',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
