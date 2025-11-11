@@ -152,7 +152,7 @@ export default function Home() {
                 </AnimateOnScroll>
             </div>
             {heroImage && (
-                <div className="mt-12 w-[90%] relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+                <div className="mt-12 w-full relative aspect-video rounded-xl overflow-hidden shadow-lg group">
                     <Image
                         src={heroImage.imageUrl}
                         alt={heroImage.description}
