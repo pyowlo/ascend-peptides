@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, FlaskConical } from "lucide-react";
+import { CheckCircle, FlaskConical, Quote } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
@@ -20,12 +20,29 @@ export default function Home() {
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
   
-  const blogPostsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'blog_posts') : null, [firestore]);
-  const latestPostsQuery = useMemoFirebase(() => blogPostsCollection ? query(blogPostsCollection, orderBy("date", "desc"), limit(3)) : null, [blogPostsCollection]);
-  const { data: latestPosts, isLoading: isLoadingPosts } = useCollection(latestPostsQuery);
-
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+  const transformation1Image = PlaceHolderImages.find(p => p.id === "transformation-1");
+  const transformation2Image = PlaceHolderImages.find(p => p.id === "transformation-2");
+  const transformation3Image = PlaceHolderImages.find(p => p.id === "transformation-3");
+
+  const transformations = [
+    {
+      name: "John D.",
+      story: "After just a few months, I've seen incredible improvements in my energy levels and recovery time. Ascend Peptides has been a game-changer for my fitness journey.",
+      image: transformation1Image
+    },
+    {
+      name: "Sarah L.",
+      story: "I was skeptical at first, but the results speak for themselves. My skin looks more youthful, and I feel more vibrant than I have in years. Highly recommend!",
+      image: transformation2Image
+    },
+    {
+      name: "Mike R.",
+      story: "As a competitive athlete, recovery is everything. These peptides have significantly reduced my downtime and helped me push my performance to new heights.",
+      image: transformation3Image
+    }
+  ];
 
   const plugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true, stopOnHover: true })
@@ -196,53 +213,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Blog Posts Section */}
+      {/* Client Transformations Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-3xl md:text-4xl font-headline font-bold">From Our Blog</h2>
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">Client Transformations</h2>
               <p className="text-muted-foreground text-lg mt-4">
-                Stay informed with the latest news, research, and insights in the world of peptide therapy.
+                See the real-world impact of our peptides on health and wellness.
               </p>
             </div>
           </AnimateOnScroll>
           <div className="grid md:grid-cols-3 gap-8">
-            {isLoadingPosts && <p>Loading posts...</p>}
-            {latestPosts?.map((post, index) => {
-              const postImage = post.image ? PlaceHolderImages.find(p => p.id === post.image) : null;
-              const imageUrl = post.imageUrl || postImage?.imageUrl;
-              return (
-              <AnimateOnScroll key={post.slug} delay={index * 100}>
+            {transformations.map((testimonial, index) => (
+              <AnimateOnScroll key={index} delay={index * 100}>
                 <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                  {imageUrl && (
-                    <div className="relative aspect-video overflow-hidden rounded-t-lg">
-                       <Link href={`/blog/${post.slug}`}>
-                          <Image 
-                            src={imageUrl} 
-                            alt={post.title}
-                            fill
-                            className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
-                            data-ai-hint={postImage?.imageHint}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          />
-                        </Link>
+                  {testimonial.image && (
+                    <div className="relative aspect-square overflow-hidden rounded-t-lg">
+                      <Image 
+                        src={testimonial.image.imageUrl} 
+                        alt={testimonial.name}
+                        fill
+                        className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                        data-ai-hint={testimonial.image.imageHint}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
                     </div>
                   )}
-                  <CardHeader>
-                    <CardTitle className="text-xl font-headline">
-                      <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow flex flex-col">
-                    <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
-                    <Button asChild variant="link" className="p-0 justify-start mt-4">
-                      <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
-                    </Button>
+                  <CardContent className="flex-grow flex flex-col p-6">
+                    <Quote className="w-8 h-8 text-primary mb-4" />
+                    <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
+                    <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
                   </CardContent>
                 </Card>
               </AnimateOnScroll>
-            )})}
+            ))}
           </div>
         </div>
       </section>
@@ -256,5 +261,6 @@ export default function Home() {
 
 
     
+
 
 

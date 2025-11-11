@@ -53,6 +53,24 @@
       "description": "An abstract image of neural networks or brain activity.",
       "imageUrl": "https://images.unsplash.com/photo-1639322537231-2f206e06af84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2Mjc4MDU5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "neural network"
+    },
+    {
+      "id": "transformation-1",
+      "description": "A fit man smiling after a workout.",
+      "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaXRuZXNzJTIwaGFwcHl8ZW58MHx8fHwxNzYzNTcyMTc0fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "fitness happy"
+    },
+    {
+      "id": "transformation-2",
+      "description": "A woman with glowing, healthy skin smiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1594535163155-23f6d70a597a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwc2tpbiUyMHdvbWFufGVufDB8fHx8MTc2MzU3MjI1Nnww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "healthy skin"
+    },
+    {
+      "id": "transformation-3",
+      "description": "An athlete celebrating a victory or achievement.",
+      "imageUrl": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdGhsZXRlJTIwc3VjY2Vzc3xlbnwwfHx8fDE3NjM1NzIyODh8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "athlete success"
     }
   ]
 }
