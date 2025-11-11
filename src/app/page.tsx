@@ -280,15 +280,15 @@ export default function Home() {
           </AnimateOnScroll>
           
           <div
-            className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll">
+            className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] group">
+            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll group-hover:animate-pause">
               {transformations.map((testimonial, index) => (
                   <li key={index} className="flex-shrink-0 w-[350px]">
                     <TransformationCard testimonial={testimonial} />
                   </li>
                 ))}
             </ul>
-            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll" aria-hidden="true">
+            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll group-hover:animate-pause" aria-hidden="true">
                {transformations.map((testimonial, index) => (
                   <li key={index} className="flex-shrink-0 w-[350px]">
                     <TransformationCard testimonial={testimonial} />
@@ -301,3 +301,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
