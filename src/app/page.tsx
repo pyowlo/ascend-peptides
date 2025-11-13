@@ -13,6 +13,7 @@ import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import Autoplay from "embla-carousel-autoplay";
 
 const TransformationCard = ({ testimonial }: { testimonial: Transformation }) => {
   const [isAfter, setIsAfter] = useState(false);
@@ -30,23 +31,21 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
       <div className="relative aspect-square overflow-hidden rounded-t-lg">
         {/* Before Image (Always present) */}
         <Image
-          src={testimonial.beforeImage.imageUrl}
-          alt={testimonial.beforeImage.description}
+          src={testimonial.beforeImageUrl}
+          alt={`Before transformation for ${testimonial.name}`}
           fill
           className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
-          data-ai-hint={testimonial.beforeImage.imageHint}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         {/* After Image (Fades in and out) */}
         <Image
-          src={testimonial.afterImage.imageUrl}
-          alt={testimonial.afterImage.description}
+          src={testimonial.afterImageUrl}
+          alt={`After transformation for ${testimonial.name}`}
           fill
           className={cn(
             "object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
             isAfter ? "opacity-100" : "opacity-0"
           )}
-          data-ai-hint={testimonial.afterImage.imageHint}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
@@ -60,10 +59,11 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
 
 
 interface Transformation {
+    id: string;
     name: string;
     story: string;
-    beforeImage: ImagePlaceholder;
-    afterImage: ImagePlaceholder;
+    beforeImageUrl: string;
+    afterImageUrl: string;
 }
 
 
@@ -72,38 +72,13 @@ export default function Home() {
 
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
+
+  const transformationsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'transformations') : null, [firestore]);
+  const { data: transformations, isLoading: isLoadingTransformations } = useCollection(transformationsCollection);
   
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
   const scienceImage = PlaceHolderImages.find(p => p.id === "science-research");
-  
-  const transformations: Transformation[] = [
-    {
-      name: "John D.",
-      story: "After just a few months, I've seen incredible improvements in my energy levels and recovery time. Ascend Peptides has been a game-changer for my fitness journey.",
-      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-1-before")!,
-      afterImage: PlaceHolderImages.find(p => p.id === "transformation-1-after")!
-    },
-    {
-      name: "Sarah L.",
-      story: "I was skeptical at first, but the results speak for themselves. My skin looks more youthful, and I feel more vibrant than I have in years. Highly recommend!",
-      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-2-before")!,
-      afterImage: PlaceHolderImages.find(p => p.id === "transformation-2-after")!
-    },
-    {
-      name: "Mike R.",
-      story: "As a competitive athlete, recovery is everything. These peptides have significantly reduced my downtime and helped me push my performance to new heights.",
-      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-3-before")!,
-      afterImage: PlaceHolderImages.find(p => p.id === "transformation-3-after")!
-    },
-    {
-      name: "David P.",
-      story: "Getting back in shape felt impossible. Ascend helped me find the energy and focus to transform my body and my mindset. I haven't felt this good in decades.",
-      beforeImage: PlaceHolderImages.find(p => p.id === "transformation-4-before")!,
-      afterImage: PlaceHolderImages.find(p => p.id === "transformation-4-after")!
-    }
-  ].filter(t => t.beforeImage && t.afterImage);
-
 
   const plugin = React.useRef(
     // Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })
@@ -336,25 +311,29 @@ export default function Home() {
             </div>
           </AnimateOnScroll>
 
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent>
-              {transformations.map((testimonial, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1 h-full">
-                    <TransformationCard testimonial={testimonial} />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
+          {isLoadingTransformations && <p className="text-center">Loading transformations...</p>}
+          
+          {transformations && transformations.length > 0 && (
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent>
+                {transformations.map((testimonial) => (
+                  <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1 h-full">
+                      <TransformationCard testimonial={testimonial} />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          )}
         </div>
       </section>
     </div>

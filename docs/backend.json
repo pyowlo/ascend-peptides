@@ -42,6 +42,38 @@
         "author",
         "publicationDate"
       ]
+    },
+    "Transformation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transformation",
+      "type": "object",
+      "description": "Represents a client transformation story.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the client."
+        },
+        "story": {
+          "type": "string",
+          "description": "The client's transformation story."
+        },
+        "beforeImageUrl": {
+          "type": "string",
+          "description": "URL for the 'before' image.",
+          "format": "uri"
+        },
+        "afterImageUrl": {
+          "type": "string",
+          "description": "URL for the 'after' image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "name",
+        "story",
+        "beforeImageUrl",
+        "afterImageUrl"
+      ]
     }
   },
   "auth": {
@@ -64,6 +96,22 @@
             {
               "name": "blogPostId",
               "description": "Unique identifier for the blog post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/transformations/{transformationId}",
+        "definition": {
+          "entityName": "Transformation",
+          "schema": {
+            "$ref": "#/backend/entities/Transformation"
+          },
+          "description": "Stores client transformation stories.",
+          "params": [
+            {
+              "name": "transformationId",
+              "description": "Unique identifier for the transformation."
             }
           ]
         }
