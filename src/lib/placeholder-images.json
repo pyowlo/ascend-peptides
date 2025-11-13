@@ -13,6 +13,12 @@
       "imageHint": "modern laboratory"
     },
     {
+      "id": "science-research",
+      "description": "A scientist looking through a microscope in a lab.",
+      "imageUrl": "https://images.unsplash.com/photo-1576086213369-97a306d36557?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzY2llbnRpc3QlMjBsYWJ8ZW58MHx8fHwxNzY0MDgzMjYzfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "scientist lab"
+    },
+    {
       "id": "about-us",
       "description": "A diverse team of professionals in a meeting.",
       "imageUrl": "https://images.unsplash.com/photo-1590650486895-79681b6f26a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwcm9mZXNzaW9uYWwlMjB0ZWFtfGVufDB8fHx8MTc2Mjc4MzQ3OHww&ixlib=rb-4.1.0&q=80&w=1080",

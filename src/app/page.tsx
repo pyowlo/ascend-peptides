@@ -75,6 +75,7 @@ export default function Home() {
   
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
   const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
+  const scienceImage = PlaceHolderImages.find(p => p.id === "science-research");
   
   const transformations: Transformation[] = [
     {
@@ -146,7 +147,7 @@ export default function Home() {
         <div className="container">
             <div className="max-w-4xl text-center mx-auto">
                 <AnimateOnScroll>
-                    <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+                    <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4 tracking-tight">
                         Elevate Your Wellness Journey
                     </h1>
                 </AnimateOnScroll>
@@ -172,7 +173,7 @@ export default function Home() {
     </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="container grid md:grid-cols-2 gap-12 items-center">
           <AnimateOnScroll>
             <div className="space-y-6">
@@ -217,6 +218,57 @@ export default function Home() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                   />
               )}
+            </div>
+          </AnimateOnScroll>
+        </div>
+      </section>
+
+      {/* The Science Behind Section */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container grid md:grid-cols-2 gap-12 items-center">
+          <AnimateOnScroll delay={100}>
+            <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
+              {scienceImage && (
+                  <Image
+                      src={scienceImage.imageUrl}
+                      alt={scienceImage.description}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                      data-ai-hint={scienceImage.imageHint}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+              )}
+            </div>
+          </AnimateOnScroll>
+          <AnimateOnScroll>
+            <div className="space-y-6">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">The Science of Transformation</h2>
+              <p className="text-muted-foreground text-lg">
+                Peptides are powerful signaling molecules that your body naturally produces. Our research-grade formulations are designed to optimize these biological signals, helping to promote cellular repair, enhance cognitive function, and support your body's innate ability to heal and thrive.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-semibold">Research-Backed</h3>
+                    <p className="text-muted-foreground">Every product is developed based on peer-reviewed scientific literature.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-semibold">Maximum Bioavailability</h3>
+                    <p className="text-muted-foreground">Formulated for optimal absorption, ensuring you get the full benefits.</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4">
+                  <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-semibold">Commitment to Education</h3>
+                    <p className="text-muted-foreground">We believe in empowering our community with knowledge and transparency.</p>
+                  </div>
+                </li>
+              </ul>
             </div>
           </AnimateOnScroll>
         </div>
