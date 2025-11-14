@@ -14,7 +14,7 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-export const ContactFormInputSchema = z.object({
+const ContactFormInputSchema = z.object({
   name: z.string().describe('The name of the person submitting the form.'),
   email: z.string().email().describe('The email address of the person.'),
   message: z.string().describe('The message content from the form.'),
