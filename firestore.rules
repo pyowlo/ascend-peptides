@@ -33,10 +33,11 @@ service cloud.firestore {
     
     /**
      * @description Controls access to product documents.
+     * Anyone can read, but only admins can write.
      */
     match /products/{productId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
+      allow create, update, delete: if isUserAdmin();
     }
 
     /**
