@@ -154,7 +154,7 @@ export default function Home() {
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
-              Harness the power of research-backed peptides to rewrite your story of health and vitality.
+              Harness the power of research-backed peptides to rewrite your story of health and wellness.
             </p>
           </AnimateOnScroll>
         </div>
