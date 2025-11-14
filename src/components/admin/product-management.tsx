@@ -1,6 +1,6 @@
 
 'use client';
-import { useCollection, useFirebase, useMemoFirebase, useStorage } from '@/firebase';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,8 +55,7 @@ const initialProducts: Omit<ProductFormValues, 'imageFile'>[] = [
 ];
 
 function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
-  const { firestore } = useFirebase();
-  const storage = useStorage();
+  const { firestore, storage } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const [isSaving, setIsSaving] = useState(false);
@@ -246,3 +245,5 @@ export function ProductManagement() {
     </Card>
   );
 }
+
+    

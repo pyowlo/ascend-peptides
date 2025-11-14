@@ -2,6 +2,7 @@
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { useAuth } from '@/firebase';
 
 /**
  * Custom hook to determine if the current user has admin privileges.
@@ -25,3 +26,5 @@ export function useUserIsAdmin(): boolean {
   // The user is an admin if the admin role document exists.
   return !!adminRole;
 }
+
+    
