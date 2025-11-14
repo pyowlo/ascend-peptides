@@ -24,9 +24,6 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
   }),
-  subject: z.string().min(5, {
-    message: "Subject must be at least 5 characters.",
-  }),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -39,7 +36,6 @@ export function ContactForm() {
     defaultValues: {
       name: "",
       email: "",
-      subject: "",
       message: "",
     },
   });
@@ -49,7 +45,7 @@ export function ContactForm() {
     // For this demo, we'll just show a success toast and reset the form.
     console.log(values);
     toast({
-      title: "Message Sent!",
+      title: "Inquiry Sent!",
       description: "Thank you for contacting us. We will get back to you shortly.",
     });
     form.reset();
@@ -63,7 +59,7 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>Full Name*</FormLabel>
               <FormControl>
                 <Input placeholder="John Doe" {...field} />
               </FormControl>
@@ -76,22 +72,9 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email Address</FormLabel>
+              <FormLabel>Email Address*</FormLabel>
               <FormControl>
                 <Input placeholder="john.doe@example.com" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="subject"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Subject</FormLabel>
-              <FormControl>
-                <Input placeholder="Question about an order" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -102,10 +85,10 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <FormLabel>Your Message*</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell us how we can help..."
+                  placeholder="Tell us about your research or clinical needs..."
                   className="min-h-[150px]"
                   {...field}
                 />
@@ -114,8 +97,8 @@ export function ContactForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? 'Sending...' : 'Send Message'}
+        <Button type="submit" className="w-full md:w-auto" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
         </Button>
       </form>
     </Form>
