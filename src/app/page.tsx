@@ -134,13 +134,13 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
+      <section className="relative w-full h-screen flex items-center justify-center text-center text-white overflow-hidden">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            className="object-cover"
             priority
             data-ai-hint={heroImage.imageHint}
           />
@@ -149,12 +149,12 @@ export default function Home() {
         <div className="relative container z-10">
           <AnimateOnScroll>
             <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-              Elevate Your Wellness Journey
+              Ascend to a New You
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
-              Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+              Harness the power of research-backed peptides to rewrite your story of health and vitality.
             </p>
           </AnimateOnScroll>
         </div>
