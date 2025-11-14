@@ -20,6 +20,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 const blogPostSchema = z.object({
   title: z.string().min(1, "Title is required"),
   slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase with dashes"),
+  author: z.string().min(1, "Author is required"),
   excerpt: z.string().min(1, "Excerpt is required"),
   content: z.string().min(1, "Content is required"),
   date: z.string().min(1, "Date is required"),
@@ -39,6 +40,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
     defaultValues: post || { 
       title: "", 
       slug: "", 
+      author: "",
       excerpt: "", 
       content: "", 
       date: new Date().toISOString().split('T')[0], 
@@ -75,6 +77,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[80vh] overflow-y-auto p-1">
         <FormField control={form.control} name="title" render={({ field }) => (<FormItem><FormLabel>Title</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="slug" render={({ field }) => (<FormItem><FormLabel>Slug</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="author" render={({ field }) => (<FormItem><FormLabel>Author</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image ID (from placeholder images)</FormLabel><FormControl><Input {...field} placeholder="e.g. blog-intro-peptides" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g., from Google Drive)</FormLabel><FormControl><Input {...field} placeholder="https://example.com/image.png" /></FormControl><FormMessage /></FormItem>)} />

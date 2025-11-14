@@ -46,9 +46,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <AnimateOnScroll>
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">{post.title}</h1>
-          <p className="text-muted-foreground text-lg mt-4">
-            {format(new Date(post.date), 'MMMM d, yyyy')}
-          </p>
+          <div className="text-muted-foreground text-lg mt-4 space-y-1">
+            {post.author && <p>Written by {post.author}</p>}
+            <p>Published on {format(new Date(post.date), 'MMMM d, yyyy')}</p>
+          </div>
         </div>
       </AnimateOnScroll>
 
