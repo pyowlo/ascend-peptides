@@ -67,7 +67,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                                 It's easy. Simply contact us with your desired items, and our team will get back to you with payment and shipping details.
                             </p>
                             <Button asChild size="lg" className="bg-brand-dark text-white">
-                                <Link href="/contact">Place Your Order</Link>
+                                <Link href="/contact">Contact Us Now</Link>
                             </Button>
                         </div>
                         
