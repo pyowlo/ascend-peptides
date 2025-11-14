@@ -9,13 +9,13 @@
     {
       "id": "why-us",
       "description": "A clean, modern laboratory with scientific equipment.",
-      "imageUrl": "https://images.unsplash.com/photo-1581093581563-999333837c17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY2llbmNlJTIwbGFifGVufDB8fHx8MTc2NDA4MzMwNXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2llbmNlJTIwbGFifGVufDB8fHx8MTc2NDA4MzMwNXww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "science lab"
     },
     {
       "id": "science-research",
       "description": "A close-up shot of a researcher handling a petri dish in a lab.",
-      "imageUrl": "https://images.unsplash.com/photo-1554435493-93422e822011?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY2llbnRpc3QlMjBsYWJ8ZW58MHx8fHwxNzY0MDgzMjYzfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY2llbnRpc3QlMjBsYWJ8ZW58MHx8fHwxNzY0MDgzMjYzfDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "research lab"
     },
     {
