@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query, deleteDoc } from 'firebase/firestore';
+import { collection, doc, orderBy, query, deleteDoc, addDoc, updateDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -16,7 +16,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { addDoc, updateDoc } from 'firebase/firestore';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { FirebaseError } from 'firebase/app';
 
@@ -70,7 +69,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
   const onSubmit = async (data: ProductFormValues) => {
     if (!firestore || !storage || !productsCollection) {
-      toast({ variant: "destructive", title: "Error", description: "Services not ready. Please try again." });
+      toast({ variant: "destructive", title: "Error", description: "Firebase services are not ready. Please try again." });
       return;
     }
     
@@ -80,44 +79,51 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     try {
       const imageFile = data.imageFile?.[0];
 
+      // Step 1: Upload image if a new one is provided
       if (imageFile) {
         const uniqueFileName = `${Date.now()}-${imageFile.name}`;
         const storageRef = ref(storage, `products/${uniqueFileName}`);
         
-        // Step 1: Upload the file
         const uploadResult = await uploadBytes(storageRef, imageFile);
-        
-        // Step 2: Get the public downloadable URL from the upload result
         imageUrl = await getDownloadURL(uploadResult.ref);
         
-        toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
+        toast({ title: "Image Uploaded", description: "New image has been saved to Firebase Storage." });
       }
 
+      // Step 2: Prepare data for Firestore
       const productData = {
         name: data.name,
         tagline: data.tagline,
         subtitle: data.subtitle,
         description_long: data.description_long,
-        image: imageUrl, // This is now the correct https://... URL
+        image: imageUrl,
       };
       
+      // Step 3: Save data to Firestore
       if (product) {
-        await updateDoc(doc(firestore, 'products', product.id), productData);
-        toast({ title: "Product Updated!" });
+        const productRef = doc(firestore, 'products', product.id);
+        await updateDoc(productRef, productData);
+        toast({ title: "Success!", description: "Product has been updated." });
       } else {
         await addDoc(productsCollection, productData);
-        toast({ title: "Product Added!" });
+        toast({ title: "Success!", description: "New product has been added." });
       }
+      
       onSave();
 
     } catch (error: any) {
         console.error("Failed to save product:", error);
-        let description = "Could not save the product.";
+        let description = "An unexpected error occurred.";
         if (error instanceof FirebaseError) {
-          if (error.code === 'storage/unauthorized') {
-            description = "Permission denied. Check Storage security rules.";
-          } else if (error.code === 'permission-denied') {
-            description = "Permission denied. Check Firestore security rules.";
+          switch (error.code) {
+            case 'storage/unauthorized':
+              description = "Permission denied to upload image. Check Firebase Storage security rules.";
+              break;
+            case 'permission-denied':
+              description = "Permission denied to save product data. Check Firestore security rules.";
+              break;
+            default:
+              description = `A Firebase error occurred: ${error.message}`;
           }
         }
         toast({
@@ -126,6 +132,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             description: description,
         });
     } finally {
+      // This is crucial to prevent the form from being stuck
       setIsSaving(false);
     }
   };
@@ -271,3 +278,5 @@ export function ProductManagement() {
     </Card>
   );
 }
+
+    
