@@ -99,7 +99,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         <FormField control={form.control} name="tagline" render={({ field }) => (<FormItem><FormLabel>Tagline (for catalog page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="subtitle" render={({ field }) => (<FormItem><FormLabel>Scientific Subtitle (for detail page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="description_long" render={({ field }) => (<FormItem><FormLabel>Detailed Description</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input placeholder="https://example.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g. from Imgur)</FormLabel><FormControl><Input placeholder="https://i.imgur.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Product"}
         </Button>

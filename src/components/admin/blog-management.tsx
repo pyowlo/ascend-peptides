@@ -77,7 +77,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
         <FormField control={form.control} name="slug" render={({ field }) => (<FormItem><FormLabel>Slug</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="author" render={({ field }) => (<FormItem><FormLabel>Author</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g., from Google Drive)</FormLabel><FormControl><Input {...field} placeholder="https://example.com/image.png" /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g., from Imgur)</FormLabel><FormControl><Input {...field} placeholder="https://i.imgur.com/image.png" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="excerpt" render={({ field }) => (<FormItem><FormLabel>Excerpt</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="content" render={({ field }) => (<FormItem><FormLabel>Content (HTML)</FormLabel><FormControl><Textarea {...field} className="min-h-[200px]" /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={form.formState.isSubmitting}>
