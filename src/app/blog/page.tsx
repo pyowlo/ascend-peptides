@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format } from "date-fns";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
@@ -31,8 +30,7 @@ export default function BlogPage() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {posts?.map((post, index) => {
-           const postImage = post.image ? PlaceHolderImages.find(p => p.id === post.image) : null;
-           const imageUrl = post.imageUrl || postImage?.imageUrl;
+           const imageUrl = post.imageUrl;
            return (
             <AnimateOnScroll key={post.slug} delay={index * 100}>
               <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
@@ -44,7 +42,6 @@ export default function BlogPage() {
                         alt={post.title}
                         fill
                         className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                        data-ai-hint={postImage?.imageHint}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     </Link>

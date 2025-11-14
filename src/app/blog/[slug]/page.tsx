@@ -2,7 +2,6 @@
 'use client';
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format } from "date-fns";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
@@ -38,8 +37,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     return <p className="container text-center py-24">Post not found.</p>;
   }
 
-  const postImage = post.image ? PlaceHolderImages.find(p => p.id === post.image) : null;
-  const imageUrl = post.imageUrl || postImage?.imageUrl;
+  const imageUrl = post.imageUrl;
 
   return (
     <article className="container max-w-4xl py-16 md:py-24">
@@ -57,7 +55,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               alt={post.title}
               fill
               className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-              data-ai-hint={postImage?.imageHint}
               priority
             />
             <div className="absolute bottom-4 right-4 bg-black/50 text-white p-4 rounded-lg text-sm">
