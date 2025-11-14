@@ -102,7 +102,7 @@ export function ContactForm() {
               <FormLabel>Your Message*</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell us about your research or clinical needs..."
+                  placeholder="Hi, I'd like to order 2 Tirzepatide..."
                   className="min-h-[150px]"
                   {...field}
                 />
@@ -112,7 +112,7 @@ export function ContactForm() {
           )}
         />
         <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
-          {isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
+          {isSubmitting ? 'Submitting...' : 'Send Message'}
         </Button>
       </form>
     </Form>

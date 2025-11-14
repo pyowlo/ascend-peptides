@@ -1,7 +1,8 @@
 
 import { ContactForm } from "@/components/contact-form";
-import { Mail, Phone, Clock, FileText } from "lucide-react";
+import { Mail, Phone, Clock, FileText, Facebook, Instagram } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
+import Link from "next/link";
 
 export default function ContactPage() {
   return (
@@ -11,10 +12,10 @@ export default function ContactPage() {
         <div className="md:col-span-3 bg-background p-8 md:p-16">
           <AnimateOnScroll>
             <div className="max-w-xl">
-              <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Contact Us</h1>
-              <h3 className="text-xl font-semibold mt-4">Begin Your Eligibility Inquiry</h3>
+              <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Get in Touch</h1>
+              <h3 className="text-xl font-semibold mt-4">We'd love to hear from you.</h3>
               <p className="text-muted-foreground text-lg mt-2 mb-8">
-                Please fill out the form below, and a member of our team will review your submission and respond.
+                Ready to place an order? Have a question about our products or our reseller program? Fill out the form, or contact us directly at +63 956 227 3044 or by messaging us on our social media pages. Our team will get back to you!
               </p>
               <ContactForm />
             </div>
@@ -41,6 +42,21 @@ export default function ContactPage() {
                 </div>
               </div>
               <div>
+                <h3 className="text-2xl font-headline font-semibold mb-4">Follow Us</h3>
+                <div className="flex items-center gap-4 mb-3">
+                    <Facebook className="h-5 w-5" />
+                    <Link href="https://www.facebook.com/people/AscendOfficial/61580270062079/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        Your Facebook Page
+                    </Link>
+                </div>
+                <div className="flex items-center gap-4">
+                    <Instagram className="h-5 w-5" />
+                     <Link href="#" className="hover:underline">
+                        @YourInstagramHandle
+                    </Link>
+                </div>
+              </div>
+              <div>
                 <h3 className="text-2xl font-headline font-semibold mb-4">Business Hours</h3>
                 <div className="flex items-center gap-4">
                   <Clock className="h-5 w-5 flex-shrink-0" />
@@ -51,10 +67,11 @@ export default function ContactPage() {
                 </div>
               </div>
                <div>
-                 <div className="flex items-start gap-4 border-t border-gray-500 pt-6">
+                 <h3 className="text-2xl font-headline font-semibold mb-4">A Note on Wellness</h3>
+                 <div className="flex items-start gap-4">
                   <FileText className="h-5 w-5 flex-shrink-0 mt-1" />
-                  <p className="text-sm italic text-gray-300">
-                    <strong>Legal Disclaimer:</strong> All products are for research purposes only.
+                  <p className="text-sm text-gray-300">
+                    All products are for personal wellness use. As with any supplement, we recommend you consult with your healthcare professional to see if our products are a good fit for you.
                   </p>
                 </div>
               </div>
