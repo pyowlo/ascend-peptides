@@ -16,7 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { deleteDocumentNonBlocking, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { addDoc, updateDoc } from 'firebase/firestore';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { FirebaseError } from 'firebase/app';
 
@@ -101,7 +101,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             });
           }
           console.error("Storage Error:", error);
-          setIsSaving(false); // Stop if image upload fails
+          setIsSaving(false);
           return; 
         }
       }
@@ -115,10 +115,10 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
       };
       
       if (product) {
-        await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
+        await updateDoc(doc(firestore, 'products', product.id), productData);
         toast({ title: "Product Updated!" });
       } else {
-        await addDocumentNonBlocking(productsCollection, productData);
+        await addDoc(productsCollection, productData);
         toast({ title: "Product Added!" });
       }
       onSave();
@@ -171,21 +171,21 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
 
 export function ProductManagement() {
-  const { firestore } = useFirebase();
+  const { firestore, storage } = useFirebase();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const productsQuery = useMemoFirebase(() => productsCollection ? query(productsCollection, orderBy('name')) : null, [productsCollection]);
-  const { data: products, isLoading } = useCollection(productsQuery);
+  const { data: products, isLoading, error } = useCollection(productsQuery);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
   
   useEffect(() => {
-    if (!isLoading && products && products.length === 0 && productsCollection) {
+    if (!isLoading && products && products.length === 0 && productsCollection && storage) {
       const addInitialProducts = async () => {
         toast({ title: "No products found", description: "Adding initial peptide products..." });
         for (const product of initialProducts) {
           try {
-             await addDocumentNonBlocking(productsCollection, product);
+             await addDoc(productsCollection, product);
           } catch (e) {
             console.error("Could not add initial product", e)
           }
@@ -194,13 +194,17 @@ export function ProductManagement() {
       };
       addInitialProducts();
     }
-  }, [isLoading, products, productsCollection, toast]);
+  }, [isLoading, products, productsCollection, toast, storage]);
 
   const handleDelete = (id: string) => {
     if(firestore) {
-      deleteDocumentNonBlocking(doc(firestore, 'products', id));
+      deleteDoc(doc(firestore, 'products', id));
       toast({ title: "Product Deleted" });
     }
+  }
+
+  if (error) {
+    return <Card><CardHeader><CardTitle>Error</CardTitle></CardHeader><CardContent><p className="text-destructive">Failed to load products: {error.message}</p></CardContent></Card>
   }
 
   return (
@@ -272,3 +276,5 @@ export function ProductManagement() {
     </Card>
   );
 }
+
+    
