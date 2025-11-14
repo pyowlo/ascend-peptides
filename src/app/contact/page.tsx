@@ -1,6 +1,6 @@
 
 import { ContactForm } from "@/components/contact-form";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 
 export default function ContactPage() {
@@ -36,13 +36,6 @@ export default function ContactPage() {
                   <a href="tel:+18005551234" className="text-primary hover:underline">
                     +1 (800) 555-1234
                   </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <MapPin className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
-                <div>
-                  <h3 className="font-semibold">Our Office</h3>
-                  <p className="text-muted-foreground">123 Wellness Avenue<br />Suite 100<br />Miami, FL 33101</p>
                 </div>
               </div>
             </div>
