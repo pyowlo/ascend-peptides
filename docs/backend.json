@@ -57,14 +57,6 @@
           "type": "string",
           "description": "The client's transformation story."
         },
-        "mediaType": {
-          "type": "string",
-          "description": "The type of media for the transformation.",
-          "enum": [
-            "image",
-            "video"
-          ]
-        },
         "beforeImageUrl": {
           "type": "string",
           "description": "URL for the 'before' image.",
@@ -74,17 +66,13 @@
           "type": "string",
           "description": "URL for the 'after' image.",
           "format": "uri"
-        },
-        "videoUrl": {
-          "type": "string",
-          "description": "URL for the transformation video.",
-          "format": "uri"
         }
       },
       "required": [
         "name",
         "story",
-        "mediaType"
+        "beforeImageUrl",
+        "afterImageUrl"
       ]
     }
   },

@@ -15,23 +15,21 @@ import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Autoplay from "embla-carousel-autoplay";
 
-const TransformationCard = ({ testimonial }: { testimonial: Transformation }) => {
+const TransformationCard = ({ testimonial }: { testimonial: any }) => {
   const [isAfter, setIsAfter] = useState(false);
 
   useEffect(() => {
-    if (testimonial.mediaType === 'image') {
-      const interval = setInterval(() => {
-        setIsAfter(prev => !prev);
-      }, 3000); // Swap every 3 seconds
+    const interval = setInterval(() => {
+      setIsAfter(prev => !prev);
+    }, 3000); // Swap every 3 seconds
 
-      return () => clearInterval(interval);
-    }
-  }, [testimonial.mediaType]);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
       <div className="relative aspect-square overflow-hidden rounded-t-lg">
-        {testimonial.mediaType === 'image' && testimonial.beforeImageUrl && testimonial.afterImageUrl && (
+        {testimonial.beforeImageUrl && testimonial.afterImageUrl && (
           <>
             <Image
               src={testimonial.beforeImageUrl}
@@ -52,16 +50,6 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
             />
           </>
         )}
-        {testimonial.mediaType === 'video' && testimonial.videoUrl && (
-          <video
-            src={testimonial.videoUrl}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute top-0 left-0 w-full h-full object-cover rounded-t-lg"
-          />
-        )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
         <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
@@ -70,17 +58,6 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
     </Card>
   );
 };
-
-
-interface Transformation {
-    id: string;
-    name: string;
-    story: string;
-    mediaType: 'image' | 'video';
-    beforeImageUrl?: string;
-    afterImageUrl?: string;
-    videoUrl?: string;
-}
 
 
 export default function Home() {
