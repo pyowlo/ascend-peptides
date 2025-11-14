@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query, addDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -183,7 +183,7 @@ export function ProductManagement() {
       const addInitialProducts = async () => {
         toast({ title: "No products found", description: "Adding initial peptide products..." });
         for (const product of initialProducts) {
-          await addDoc(productsCollection, product);
+          await addDocumentNonBlocking(productsCollection, product);
         }
         toast({ title: "Initial products added!", description: "Please update images and details."});
       };
