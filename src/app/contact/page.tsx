@@ -1,6 +1,6 @@
 
 import { ContactForm } from "@/components/contact-form";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, Clock } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 
 export default function ContactPage() {
@@ -32,10 +32,22 @@ export default function ContactPage() {
                 <Phone className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
                 <div>
                   <h3 className="font-semibold">Phone</h3>
-                  <p className="text-muted-foreground">Mon - Fri, 9am - 5pm EST</p>
+                  <p className="text-muted-foreground">For direct assistance during business hours.</p>
                   <a href="tel:+18005551234" className="text-primary hover:underline">
                     +1 (800) 555-1234
                   </a>
+                </div>
+              </div>
+               <div className="flex items-start gap-4">
+                <Clock className="h-6 w-6 text-primary mt-1 transition-transform duration-300 ease-in-out hover:scale-110" />
+                <div>
+                  <h3 className="font-semibold">Business Hours</h3>
+                  <p className="text-muted-foreground">
+                    Monday – Friday: 9am – 5pm EST
+                  </p>
+                  <p className="text-muted-foreground">
+                    Weekends & Holidays: Closed
+                  </p>
                 </div>
               </div>
             </div>
