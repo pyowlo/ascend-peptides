@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "home-hero",
-      "description": "Abstract visualization of molecules and wellness.",
-      "imageUrl": "https://images.unsplash.com/photo-1721853892903-99164c75d6bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3ZWxsbmVzcyUyMGFic3RyYWN0fGVufDB8fHx8MTc2Mjc4MzQ3OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wellness abstract"
+      "description": "A person showing a dramatic weight loss transformation.",
+      "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmaXRuZXNzJTIwdHJhbnNmb3JtYXRpb258ZW58MHx8fHwxNzYyNzgzNDc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness transformation"
     },
     {
       "id": "why-us",

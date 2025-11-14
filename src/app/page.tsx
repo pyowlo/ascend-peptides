@@ -134,34 +134,31 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="w-full py-16 md:py-24">
-        <div className="container">
-            <div className="max-w-4xl text-center mx-auto">
-                <AnimateOnScroll>
-                    <h1 className="text-3xl md:text-5xl font-headline font-bold mb-4 tracking-tight">
-                        Elevate Your Wellness Journey
-                    </h1>
-                </AnimateOnScroll>
-                <AnimateOnScroll delay={100}>
-                    <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                        Discover the transformative power of premium peptides for optimal health, recovery, and performance.
-                    </p>
-                </AnimateOnScroll>
-            </div>
-            {heroImage && (
-                <div className="mt-12 w-full relative aspect-video rounded-xl overflow-hidden shadow-lg group">
-                    <Image
-                        src={heroImage.imageUrl}
-                        alt={heroImage.description}
-                        fill
-                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                        priority
-                        data-ai-hint={heroImage.imageHint}
-                    />
-                </div>
-            )}
+      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative container z-10">
+          <AnimateOnScroll>
+            <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
+              Elevate Your Wellness Journey
+            </h1>
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
+              Discover the transformative power of premium peptides for optimal health, recovery, and performance.
+            </p>
+          </AnimateOnScroll>
         </div>
-    </section>
+      </section>
 
       {/* Why Choose Us Section */}
       <section className="py-16 md:py-24 bg-secondary">
