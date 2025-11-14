@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
         hostname: 'preview.redd.it',
         port: '',
         pathname: '/**',
-      }
+      },
     ],
   },
 };
