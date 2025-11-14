@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { CheckCircle, Target, TestTube } from "lucide-react";
+import { CheckCircle, Target, BookOpenText, Eye } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -47,7 +47,12 @@ export default function AboutPage() {
 
         <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8">
             <section>
-                <h2 className="text-3xl font-headline font-semibold">Our Story</h2>
+                <div className="flex items-center gap-4 mb-4">
+                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
+                        <BookOpenText className="h-6 w-6" />
+                    </div>
+                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Story</h2>
+                </div>
                 <p>
                 Our story began with extensive research into the science of health
                 and human potential. We saw a clear need for a source that not only
@@ -58,14 +63,24 @@ export default function AboutPage() {
             </section>
 
             <section>
-                <h2 className="text-3xl font-headline font-semibold">Our Mission</h2>
+                 <div className="flex items-center gap-4 mb-4">
+                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
+                        <Target className="h-6 w-6" />
+                    </div>
+                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Mission</h2>
+                </div>
                 <p>
                 Our mission is to provide high-quality, science-backed peptides with affordability. We prioritize building trust through unwavering transparency and delivering exceptional customer support. We are committed to ensuring our clients receive safe, effective products to support their health and wellness goals.
                 </p>
             </section>
             
             <section>
-                <h2 className="text-3xl font-headline font-semibold">Our Vision</h2>
+                <div className="flex items-center gap-4 mb-4">
+                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
+                        <Eye className="h-6 w-6" />
+                    </div>
+                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Vision</h2>
+                </div>
                 <p>
                 Our vision is to be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with high-quality products and outstanding service, fostering confidence in their journey to better health.
                 </p>
