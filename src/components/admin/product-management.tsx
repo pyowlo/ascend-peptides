@@ -69,7 +69,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
   const imageFileRef = form.register("imageFile");
 
   const onSubmit = async (data: ProductFormValues) => {
-    if (!firestore || !storage) {
+    if (!firestore || !storage || !productsCollection) {
       toast({ variant: "destructive", title: "Error", description: "Services not ready. Please try again." });
       return;
     }
@@ -101,6 +101,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             });
           }
           console.error("Storage Error:", error);
+          setIsSaving(false); // Stop if image upload fails
           return; 
         }
       }
@@ -113,16 +114,14 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         image: imageUrl,
       };
       
-      if (productsCollection) {
-         if (product) {
-          await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
-          toast({ title: "Product Updated!" });
-        } else {
-          await addDocumentNonBlocking(productsCollection, productData);
-          toast({ title: "Product Added!" });
-        }
-        onSave();
+      if (product) {
+        await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
+        toast({ title: "Product Updated!" });
+      } else {
+        await addDocumentNonBlocking(productsCollection, productData);
+        toast({ title: "Product Added!" });
       }
+      onSave();
 
     } catch (error: any) {
         console.error("Failed to save product:", error);
