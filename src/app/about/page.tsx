@@ -3,8 +3,12 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { CheckCircle, Target, TestTube } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function AboutPage() {
+  const aboutUsImage = PlaceHolderImages.find(p => p.id === "about-us");
+
   return (
     <div className="bg-background">
       <div className="container py-16 md:py-24 max-w-4xl mx-auto">
@@ -26,6 +30,21 @@ export default function AboutPage() {
           </div>
         </AnimateOnScroll>
         
+        {aboutUsImage && (
+          <AnimateOnScroll delay={50} className="mb-12">
+            <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+              <Image
+                src={aboutUsImage.imageUrl}
+                alt={aboutUsImage.description}
+                fill
+                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                data-ai-hint={aboutUsImage.imageHint}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 1024px"
+              />
+            </div>
+          </AnimateOnScroll>
+        )}
+
         <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8">
             <section>
                 <h2 className="text-3xl font-headline font-semibold">Our Story</h2>
