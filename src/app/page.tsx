@@ -149,12 +149,12 @@ export default function Home() {
         <div className="relative container z-10">
           <AnimateOnScroll>
             <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-              Ascend to a New You
+              Rewrite Your Story of Wellness
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
-              Harness the power of research-backed peptides to rewrite your story of health and wellness.
+              Harness the power of research-backed peptides to unlock your body's potential for renewal and wellness.
             </p>
           </AnimateOnScroll>
         </div>
@@ -230,30 +230,30 @@ export default function Home() {
           </AnimateOnScroll>
           <AnimateOnScroll>
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl font-headline font-bold">The Science of Transformation</h2>
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">What Do Peptides Do To Your Body?</h2>
               <p className="text-muted-foreground text-lg">
-                Peptides are powerful signaling molecules that your body naturally produces. Our research-grade formulations are designed to optimize these biological signals, helping to promote cellular repair, enhance cognitive function, and support your body's innate ability to heal and thrive.
+                Peptides are small proteins that act as powerful messengers, telling your cells what to do. They can signal your body to accelerate healing, burn fat, build muscle, and even rejuvenate your skin. Our peptides help optimize these crucial conversations within your body.
               </p>
               <ul className="space-y-4">
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Research-Backed</h3>
-                    <p className="text-muted-foreground">Every product is developed based on peer-reviewed scientific literature.</p>
+                    <h3 className="font-semibold">Optimize Metabolism</h3>
+                    <p className="text-muted-foreground">Peptides like Tirzepatide and Retatrutide can regulate appetite and improve how your body uses energy.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Maximum Bioavailability</h3>
-                    <p className="text-muted-foreground">Formulated for optimal absorption, ensuring you get the full benefits.</p>
+                    <h3 className="font-semibold">Promote Longevity</h3>
+                    <p className="text-muted-foreground">Peptides such as Epitalon are researched for their potential to support cellular health and longevity.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Commitment to Education</h3>
-                    <p className="text-muted-foreground">We believe in empowering our community with knowledge and transparency.</p>
+                    <h3 className="font-semibold">Enhance Repair & Recovery</h3>
+                    <p className="text-muted-foreground">Many peptides are known to accelerate the body's natural repair processes for muscles and tissues.</p>
                   </div>
                 </li>
               </ul>

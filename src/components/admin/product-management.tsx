@@ -5,7 +5,7 @@ import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,6 +27,27 @@ const productSchema = z.object({
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
+
+const initialProducts: ProductFormValues[] = [
+  {
+    name: "Retatrutide",
+    description: "A peptide researched for its potential effects on metabolism and weight management.",
+    description_long: "Retatrutide is an experimental triple agonist peptide that targets GCGR, GIPR, and GLP-1R, making it a subject of research for metabolic conditions.",
+    image: "https://i.imgur.com/your-retatrutide-image.png"
+  },
+  {
+    name: "Tirzepatide",
+    description: "A dual GIP and GLP-1 receptor agonist studied for its role in glycemic control and weight reduction.",
+    description_long: "Tirzepatide activates both GIP and GLP-1 pathways, which is being investigated for its comprehensive impact on metabolic health.",
+    image: "https://i.imgur.com/your-tirzepatide-image.png"
+  },
+  {
+    name: "Epitalon",
+    description: "A synthetic peptide researched for its potential to influence telomerase and cellular longevity.",
+    description_long: "Epitalon is a tetrapeptide that has been studied for its potential effects on the pineal gland and its relationship with aging processes.",
+    image: "https://i.imgur.com/your-epitalon-image.png"
+  }
+];
 
 function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
   const { firestore } = useFirebase();
@@ -92,6 +113,19 @@ export function ProductManagement() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
   
+  useEffect(() => {
+    if (!isLoading && products && products.length === 0 && productsCollection) {
+      const addInitialProducts = async () => {
+        toast({ title: "No products found", description: "Adding initial peptide products..." });
+        for (const product of initialProducts) {
+          await addDocumentNonBlocking(productsCollection, product);
+        }
+        toast({ title: "Initial products added!", description: "Please update images and details."});
+      };
+      addInitialProducts();
+    }
+  }, [isLoading, products, productsCollection, toast]);
+
   const handleDelete = (id: string) => {
     if(firestore) {
       deleteDocumentNonBlocking(doc(firestore, 'products', id));
