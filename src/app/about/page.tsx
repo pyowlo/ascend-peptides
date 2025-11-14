@@ -1,58 +1,108 @@
 
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Target, TestTube } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { AscendLogo } from "@/components/icons";
+import { CheckCircle, Target, TestTube } from "lucide-react";
 
 export default function AboutPage() {
-  const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us');
-
   return (
     <div className="bg-background">
-      <div className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-headline font-bold">About Ascend Peptides</h1>
-          <p className="text-muted-foreground text-lg mt-4">
-            We are a team of dedicated scientists, researchers, and wellness advocates passionate about unlocking human potential through the power of peptides.
-          </p>
-        </div>
-
+      <div className="container py-16 md:py-24 max-w-4xl mx-auto">
         <AnimateOnScroll>
-          <div className="relative aspect-video rounded-xl overflow-hidden my-12 shadow-lg max-w-5xl mx-auto group">
-            {aboutImage && (
-              <Image
-                src={aboutImage.imageUrl}
-                alt={aboutImage.description}
-                fill
-                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                data-ai-hint={aboutImage.imageHint}
-              />
-            )}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold">
+              About Ascend Peptides: Our Commitment to a Higher Standard
+            </h1>
+            <p className="text-muted-foreground text-lg mt-6">
+              Welcome to Ascend Peptides, a company founded on the belief that
+              everyone deserves the tools to pursue a better, healthier version
+              of themselves.
+            </p>
+            <p className="text-muted-foreground text-lg mt-4">
+              Our name, "Ascend," was chosen deliberately. It represents our
+              commitment to growth, improvement, and the shared journey of
+              ascending to a new peak of wellness, together.
+            </p>
           </div>
         </AnimateOnScroll>
+        
+        <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8">
+            <section>
+                <h2 className="text-3xl font-headline font-semibold">Our Story</h2>
+                <p>
+                Our story began with extensive research into the science of health
+                and human potential. We saw a clear need for a source that not only
+                provided high-quality compounds but also operated with total
+                transparency and a genuine desire to support its clients' goals.
+                We built Ascend Peptides to be that source.
+                </p>
+            </section>
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 text-center mt-20">
-          <AnimateOnScroll>
-            <div className="flex flex-col items-center">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-brand-dark text-primary-foreground mb-4">
-                  <Target className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
-              </div>
-              <h2 className="text-2xl font-headline font-semibold">Our Mission</h2>
-              <p className="text-muted-foreground mt-2">Ascend Peptides is committed to providing high-quality, science-backed peptides with affordability. We prioritize building trust through transparency and delivering exceptional customer support, ensuring our clients receive safe, effective products to support their health and wellness goals.</p>
-            </div>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={100}>
-            <div className="flex flex-col items-center">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-brand-dark text-primary-foreground mb-4">
-                  <TestTube className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
-              </div>
-              <h2 className="text-2xl font-headline font-semibold">Our Vision</h2>
-              <p className="text-muted-foreground mt-2">To be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with trusted, high-quality products and outstanding service, fostering confidence in their journey to better health.</p>
-            </div>
-          </AnimateOnScroll>
-        </div>
+            <section>
+                <h2 className="text-3xl font-headline font-semibold">Our Mission</h2>
+                <p>
+                Our mission is to provide high-quality, science-backed peptides with affordability. We prioritize building trust through unwavering transparency and delivering exceptional customer support. We are committed to ensuring our clients receive safe, effective products to support their health and wellness goals.
+                </p>
+            </section>
+            
+            <section>
+                <h2 className="text-3xl font-headline font-semibold">Our Vision</h2>
+                <p>
+                Our vision is to be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with high-quality products and outstanding service, fostering confidence in their journey to better health.
+                </p>
+            </section>
 
+            <section>
+                <h2 className="text-3xl font-headline font-semibold">Our Unwavering Promise to You</h2>
+                <p>
+                In an industry where quality is everything, our promise is our foundation. It is a three-part commitment to you.
+                </p>
+                <ul className="space-y-4 !pl-0">
+                    <li className="flex items-start gap-4">
+                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h3 className="font-semibold !m-0">1. Guaranteed Purity</h3>
+                        <p className="!mt-1">
+                            We guarantee a minimum of 99% purity on all our peptides. This is not just a goal, but our standard. Every product we offer is a result of a meticulous, high-quality process to ensure you receive safe and effective compounds.
+                        </p>
+                        </div>
+                    </li>
+                    <li className="flex items-start gap-4">
+                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h3 className="font-semibold !m-0">2. Radical Transparency</h3>
+                        <p className="!mt-1">
+                            Trust is built, not claimed. We are committed to transparency in our processes and our products. We believe you have the right to know that what you're receiving is genuine, potent, and pure.
+                        </p>
+                        </div>
+                    </li>
+                    <li className="flex items-start gap-4">
+                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h3 className="font-semibold !m-0">3. Outstanding Service</h3>
+                        <p className="!mt-1">
+                            Our commitment to quality extends to our customer support. We are here to provide outstanding service and foster a relationship built on confidence. Your goals are our priority, and we are dedicated to supporting your wellness journey.
+                        </p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+             <section className="text-center border-t pt-12">
+                <h2 className="text-3xl font-headline font-semibold">Begin Your Journey</h2>
+                <p>
+                Explore our catalog of high-purity peptides or contact our team to learn more about our eligibility process. We are here to support your goals.
+                </p>
+                <div className="flex gap-4 justify-center mt-6">
+                    <Button asChild size="lg">
+                        <Link href="/products">Explore Our Products</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="outline">
+                        <Link href="/contact">Contact Us</Link>
+                    </Button>
+                </div>
+            </section>
+        </AnimateOnScroll>
       </div>
     </div>
   );
