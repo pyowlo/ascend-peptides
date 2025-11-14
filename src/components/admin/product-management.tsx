@@ -18,6 +18,7 @@ import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { deleteDocumentNonBlocking, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { FirebaseError } from 'firebase/app';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -75,16 +76,34 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     
     setIsSaving(true);
     try {
-      let imageUrl = product?.image || ''; // Keep existing image if no new one is uploaded
+      let imageUrl = product?.image || '';
       const imageFile = data.imageFile?.[0];
 
       if (imageFile) {
-        // Upload new image
-        const uniqueFileName = `${Date.now()}-${imageFile.name}`;
-        const storageRef = ref(storage, `products/${uniqueFileName}`);
-        const uploadResult = await uploadBytes(storageRef, imageFile);
-        imageUrl = await getDownloadURL(uploadResult.ref);
-        toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
+        try {
+          const uniqueFileName = `${Date.now()}-${imageFile.name}`;
+          const storageRef = ref(storage, `products/${uniqueFileName}`);
+          const uploadResult = await uploadBytes(storageRef, imageFile);
+          imageUrl = await getDownloadURL(uploadResult.ref);
+          toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
+        } catch (error) {
+           if (error instanceof FirebaseError && error.code === 'storage/unauthorized') {
+            toast({
+              variant: "destructive",
+              title: "Permission Denied",
+              description: "You do not have permission to upload files. Please check Storage security rules."
+            });
+          } else {
+             toast({
+              variant: "destructive",
+              title: "Image Upload Failed",
+              description: "Could not upload the image. Please try again."
+            });
+          }
+          console.error("Storage Error:", error);
+          setIsSaving(false);
+          return; // Stop execution if image upload fails
+        }
       }
 
       const productData = {
@@ -129,6 +148,9 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             <Input type="file" {...imageFileRef} />
           </FormControl>
           <FormMessage />
+          <p className="text-xs text-muted-foreground pt-1">
+            Upload a product image. This will be stored in Firebase Storage.
+          </p>
         </FormItem>
 
         {product?.image && !form.watch("imageFile")?.[0] && (
@@ -216,7 +238,7 @@ export function ProductManagement() {
                             <p className="font-medium">{product.name}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" onClick={() => { setEditingProduct(product); setIsFormOpen(true);}}>
+                            <Button variant="outline" size="icon" onClick={() => { setEditingProduct(product as any); setIsFormOpen(true);}}>
                                 <Edit className="h-4 w-4" />
                             </Button>
                             <AlertDialog>
