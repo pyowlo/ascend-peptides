@@ -25,7 +25,7 @@ const productSchema = z.object({
   tagline: z.string().min(1, "Tagline is required"),
   subtitle: z.string().min(1, "Subtitle is required"),
   description_long: z.string().min(1, "Detailed description is required"),
-  image: z.string().optional(), // URL will be a string, but not from form directly
+  image: z.string().optional(), // URL will be a string, not from the form directly
   imageFile: z.any().optional(),
 });
 
@@ -84,8 +84,11 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         const uniqueFileName = `${Date.now()}-${imageFile.name}`;
         const storageRef = ref(storage, `products/${uniqueFileName}`);
         
-        await uploadBytes(storageRef, imageFile);
-        imageUrl = await getDownloadURL(storageRef);
+        // Step 1: Upload the file
+        const uploadResult = await uploadBytes(storageRef, imageFile);
+        
+        // Step 2: Get the public downloadable URL from the upload result
+        imageUrl = await getDownloadURL(uploadResult.ref);
         
         toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
       }
@@ -95,7 +98,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         tagline: data.tagline,
         subtitle: data.subtitle,
         description_long: data.description_long,
-        image: imageUrl,
+        image: imageUrl, // This is now the correct https://... URL
       };
       
       if (product) {
@@ -142,7 +145,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
           </FormControl>
           <FormMessage />
           <p className="text-xs text-muted-foreground pt-1">
-            Upload a product image (e.g., from your computer). This will be stored in Firebase Storage.
+            Upload a PNG or JPG file from your computer. This will be stored in Firebase Storage.
           </p>
         </FormItem>
 
@@ -268,5 +271,3 @@ export function ProductManagement() {
     </Card>
   );
 }
-
-    
