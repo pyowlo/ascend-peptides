@@ -17,12 +17,16 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 const transformationSchema = z.object({
   name: z.string().min(1, "Name is required"),
   story: z.string().min(1, "Story is required"),
-  beforeImageUrl: z.string().url("Must be a valid URL"),
-  afterImageUrl: z.string().url("Must be a valid URL"),
+  mediaType: z.enum(['image', 'video']),
+  beforeImageUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
+  afterImageUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
+  beforeVideoUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
+  afterVideoUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
 
 type TransformationFormValues = z.infer<typeof transformationSchema>;
@@ -35,8 +39,18 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
 
   const form = useForm<TransformationFormValues>({
     resolver: zodResolver(transformationSchema),
-    defaultValues: transformation || { name: "", story: "", beforeImageUrl: "", afterImageUrl: "" },
+    defaultValues: transformation || { 
+      name: "", 
+      story: "", 
+      mediaType: 'image', 
+      beforeImageUrl: "", 
+      afterImageUrl: "",
+      beforeVideoUrl: "",
+      afterVideoUrl: ""
+    },
   });
+
+  const mediaType = form.watch('mediaType');
 
   const onSubmit = async (data: TransformationFormValues) => {
     if (!firestore || !transformationsCollection) {
@@ -68,11 +82,46 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[80vh] overflow-y-auto p-1">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Client Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="story" render={({ field }) => (<FormItem><FormLabel>Story</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="beforeImageUrl" render={({ field }) => (<FormItem><FormLabel>Before Image URL</FormLabel><FormControl><Input placeholder="https://example.com/before.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="afterImageUrl" render={({ field }) => (<FormItem><FormLabel>After Image URL</FormLabel><FormControl><Input placeholder="https://example.com/after.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+        
+        <FormField
+          control={form.control}
+          name="mediaType"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Media Type</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select media type" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="image">Image</SelectItem>
+                  <SelectItem value="video">Video</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        
+        {mediaType === 'image' && (
+          <>
+            <FormField control={form.control} name="beforeImageUrl" render={({ field }) => (<FormItem><FormLabel>Before Image URL</FormLabel><FormControl><Input placeholder="https://example.com/before.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+            <FormField control={form.control} name="afterImageUrl" render={({ field }) => (<FormItem><FormLabel>After Image URL</FormLabel><FormControl><Input placeholder="https://example.com/after.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+          </>
+        )}
+
+        {mediaType === 'video' && (
+          <>
+            <FormField control={form.control} name="beforeVideoUrl" render={({ field }) => (<FormItem><FormLabel>Before Video URL</FormLabel><FormControl><Input placeholder="https://example.com/before.mp4" {...field} /></FormControl><FormMessage /></FormItem>)} />
+            <FormField control={form.control} name="afterVideoUrl" render={({ field }) => (<FormItem><FormLabel>After Video URL</FormLabel><FormControl><Input placeholder="https://example.com/after.mp4" {...field} /></FormControl><FormMessage /></FormItem>)} />
+          </>
+        )}
+
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Transformation"}
         </Button>
@@ -129,10 +178,17 @@ export function TransformationManagement() {
                 return (
                     <div key={t.id} className="flex items-center justify-between p-3 rounded-lg border">
                         <div className="flex items-center gap-4">
-                            <div className="flex -space-x-4">
-                              <Image src={t.beforeImageUrl} alt={t.name} width={50} height={50} className="rounded-md object-cover aspect-square border-2 border-background" />
-                              <Image src={t.afterImageUrl} alt={t.name} width={50} height={50} className="rounded-md object-cover aspect-square border-2 border-background" />
-                            </div>
+                            {t.mediaType === 'image' && t.beforeImageUrl && t.afterImageUrl && (
+                                <div className="flex -space-x-4">
+                                <Image src={t.beforeImageUrl} alt={t.name} width={50} height={50} className="rounded-md object-cover aspect-square border-2 border-background" />
+                                <Image src={t.afterImageUrl} alt={t.name} width={50} height={50} className="rounded-md object-cover aspect-square border-2 border-background" />
+                                </div>
+                            )}
+                            {t.mediaType === 'video' && (
+                                <div className="w-[50px] h-[50px] bg-secondary rounded-md flex items-center justify-center text-xs text-muted-foreground">
+                                    Video
+                                </div>
+                            )}
                             <p className="font-medium">{t.name}</p>
                         </div>
                         <div className="flex items-center gap-2">

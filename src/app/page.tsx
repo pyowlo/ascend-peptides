@@ -29,25 +29,53 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
   return (
     <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
       <div className="relative aspect-square overflow-hidden rounded-t-lg">
-        {/* Before Image (Always present) */}
-        <Image
-          src={testimonial.beforeImageUrl}
-          alt={`Before transformation for ${testimonial.name}`}
-          fill
-          className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-        {/* After Image (Fades in and out) */}
-        <Image
-          src={testimonial.afterImageUrl}
-          alt={`After transformation for ${testimonial.name}`}
-          fill
-          className={cn(
-            "object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
-            isAfter ? "opacity-100" : "opacity-0"
-          )}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
+        {testimonial.mediaType === 'image' && testimonial.beforeImageUrl && testimonial.afterImageUrl && (
+          <>
+            <Image
+              src={testimonial.beforeImageUrl}
+              alt={`Before transformation for ${testimonial.name}`}
+              fill
+              className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+            <Image
+              src={testimonial.afterImageUrl}
+              alt={`After transformation for ${testimonial.name}`}
+              fill
+              className={cn(
+                "object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
+                isAfter ? "opacity-100" : "opacity-0"
+              )}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </>
+        )}
+        {testimonial.mediaType === 'video' && testimonial.beforeVideoUrl && testimonial.afterVideoUrl && (
+          <>
+            <video
+              src={testimonial.beforeVideoUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className={cn(
+                "absolute top-0 left-0 w-full h-full object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
+                isAfter ? "opacity-0" : "opacity-100"
+              )}
+            />
+            <video
+              src={testimonial.afterVideoUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className={cn(
+                "absolute top-0 left-0 w-full h-full object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
+                isAfter ? "opacity-100" : "opacity-0"
+              )}
+            />
+          </>
+        )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
         <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
@@ -62,8 +90,11 @@ interface Transformation {
     id: string;
     name: string;
     story: string;
-    beforeImageUrl: string;
-    afterImageUrl: string;
+    mediaType: 'image' | 'video';
+    beforeImageUrl?: string;
+    afterImageUrl?: string;
+    beforeVideoUrl?: string;
+    afterVideoUrl?: string;
 }
 
 
