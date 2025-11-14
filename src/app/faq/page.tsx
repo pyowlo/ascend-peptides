@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Accordion,
@@ -11,50 +10,88 @@ import { useFirebase, useUser } from "@/firebase";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useEffect } from "react";
 import { CallToAction } from "@/components/call-to-action";
+import Link from 'next/link';
 
 const faqs = [
-    // Category: Our Process & Eligibility
-    {
-      id: "eligibility-1",
-      question: "Why can't I buy products directly from this website?",
-      answer: "Our platform is for educational and informational purposes only. We specialize in providing high-purity compounds to qualified researchers, medical clinics, and wellness partners. Our products are not available for direct-to-consumer online purchase."
-    },
-    {
-      id: "eligibility-2",
-      question: "What do you mean by \"for eligibility\"?",
-      answer: "\"Eligibility\" is the process we use to verify that interested parties are qualified to acquire our products. This typically includes, but is not limited to, licensed medical professionals, research institutions, and certified laboratories."
-    },
-    {
-      id: "eligibility-3",
-      question: "How do I start the process to acquire your products?",
-      answer: "The first step is to contact us via our Contact Page. Please fill out the inquiry form with your details, your professional affiliation, and your specific interest. A member of our team will review your submission and respond to discuss the next steps."
-    },
-    {
-      id: "eligibility-4",
-      question: "Who is eligible to partner with Ascend Peptides?",
-      answer: "We partner with a range of professionals, including research scientists, wellness clinics, and licensed healthcare providers who are conducting formal research or offering provider-supervised programs."
-    },
-    // Category: Product & Quality
+    // Category: Our Peptides & Quality
     {
       id: "quality-1",
-      question: "How do you guarantee the quality and purity of your peptides?",
-      answer: "Quality is our primary commitment. Every batch of our peptides (including Tirzepatide, Retatrutide, and Epitalon) undergoes rigorous third-party laboratory testing to verify its identity, purity (typically 99%+), and potency."
+      question: "What are peptides, anyway?",
+      answer: "Think of them as \"messengers.\" They are small chains of amino acids that tell your body's cells what to do. They're a key part of supporting your body's natural systems for wellness, energy, and vitality."
     },
     {
       id: "quality-2",
-      question: "Can I see the lab reports (Certificates of Analysis)?",
-      answer: "Absolutely. We believe in full transparency. Certificates of Analysis (CoAs) for our current batches are available to all qualified clients and partners. Please inquire through our contact form for access to this documentation."
+      question: "What are your different peptides for?",
+      answer: <>We offer several peptides, each for different wellness goals. Tirzepatide and Retatrutide are widely known for their role in metabolic wellness. Epitalon is studied for its connection to longevity and cellular health. We encourage you to read more on our <Link href="/products" className="underline hover:text-primary">Products Page</Link>.</>
     },
     {
       id: "quality-3",
-      question: "What is the proper way to store peptides?",
-      answer: "For maximum stability and longevity, all peptides should be stored in a cool, dark place. Lyophilized (freeze-dried) powder is stable at room temperature for short periods but is best stored long-term in a freezer. Once reconstituted (mixed with solution), the peptide should be kept refrigerated."
+      question: "How do I know your products are high-quality?",
+      answer: "Our clients' trust is our top priority. We source our peptides from top-tier facilities, and all products are guaranteed to have 99%+ purity. We are committed to providing safe and effective products for your wellness goals."
     },
-    // Category: Legal
     {
-      id: "legal-1",
-      question: "What does \"For Research Purposes Only\" mean?",
-      answer: "This is our most important guideline. All products and information provided by Ascend Peptides are intended strictly for in-vitro laboratory research and development. They are not intended for human consumption, therapeutic use, or as medical advice."
+      id: "quality-4",
+      question: "What is the proper way to store my peptides?",
+      answer: "This is very important. For maximum stability, your peptides should be stored in a cool, dark place. The lyophilized (freeze-dried) powder is stable at room temperature. However, once reconstituted (mixed), it must be kept refrigerated."
+    },
+    {
+      id: "quality-5",
+      question: "What is the shelf life of the peptides?",
+      answer: (
+        <>
+          <p>The shelf life depends on whether it is mixed or unmixed.</p>
+          <ul className="list-disc pl-5 mt-2 space-y-2">
+            <li><strong>Lyophilized (unmixed powder):</strong> The unmixed powder is stable and safe at room temperature. For long-term storage (12 months or more), we still recommend placing it in a refrigerator or freezer.</li>
+            <li><strong>Reconstituted (mixed liquid):</strong> Once you have mixed the peptide with a solution, it must be refrigerated. Our company protocol is that a reconstituted peptide should be used within 30 days to ensure full potency and safety.</li>
+          </ul>
+        </>
+      )
+    },
+    {
+      id: "quality-6",
+      question: "Is this right for my personal wellness?",
+      answer: "Our products are used by many clients to support their wellness goals. However, like any new supplement or regimen, we highly recommend you consult with your healthcare professional to see if our peptides are a good fit for you."
+    },
+    // Category: Ordering & Shipping
+    {
+      id: "ordering-1",
+      question: "How do I place an order?",
+      answer: (
+        <>
+          <p>It's easy! We provide personal service. You can place an order by:</p>
+          <ul className="list-disc pl-5 mt-2 space-y-2">
+            <li>Filling out our <Link href="/contact" className="underline hover:text-primary">Contact Page</Link> form.</li>
+            <li>Calling or texting us at +63 956 227 3044.</li>
+            <li>Sending us a direct message on our social media pages. Just let us know what you'd like, and our team will assist you!</li>
+          </ul>
+        </>
+      )
+    },
+    {
+      id: "ordering-2",
+      question: "What payment methods do you accept?",
+      answer: "We accept Gcash and Bank Transfers. We will provide the payment details to you when you confirm your order."
+    },
+    {
+      id: "ordering-3",
+      question: "Where do you ship?",
+      answer: "We currently ship to most major areas via LBC and J&T. We are expanding quickly, and full nationwide shipping is coming very soon!"
+    },
+    {
+      id: "ordering-4",
+      question: "How long does delivery take?",
+      answer: "Once your order is confirmed and shipped, you can typically expect it within 3-7 business days, depending on your location. We will send you a tracking number so you can follow your package."
+    },
+    // Category: For Resellers
+    {
+      id: "resellers-1",
+      question: "I want to become a reseller. How do I start?",
+      answer: <>We'd love to partner with you! Please <Link href="/contact" className="underline hover:text-primary">Contact Us</Link> directly (on our contact page, social media, or at +63 956 227 3044) so we can set up a meeting to discuss the exciting details.</>
+    },
+    {
+      id: "resellers-2",
+      question: "Is there a discount or minimum order for resellers?",
+      answer: "Yes, we offer special pricing and packages for our official resellers. We have a minimum order items to qualify, and we will provide all the details once we set the meeting."
     }
   ];
 
@@ -88,7 +125,7 @@ export default function FaqPage() {
                 {faqs?.map((faq, index) => (
                     <AccordionItem key={faq.id} value={`item-${index}`}>
                     <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-base text-muted-foreground">
+                    <AccordionContent className="text-base text-muted-foreground space-y-2">
                         {faq.answer}
                     </AccordionContent>
                     </AccordionItem>
@@ -99,7 +136,7 @@ export default function FaqPage() {
         <AnimateOnScroll>
             <CallToAction
                 title="Have More Questions?"
-                description="Our team is here to support you. Contact us today to learn more about our products or our partnership process."
+                description="Our team is here to support you. Contact us today to learn more about our products or to place your order!"
                 buttonText="Contact Us"
                 buttonLink="/contact"
             />
