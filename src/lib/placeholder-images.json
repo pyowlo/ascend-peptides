@@ -8,15 +8,15 @@
     },
     {
       "id": "why-us",
-      "description": "A clean, modern laboratory setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1739607448062-7d4accb12fe1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBsYWJvcmF0b3J5fGVufDB8fHx8MTc2MjcwNDc2NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern laboratory"
+      "description": "A clean, modern laboratory with scientific equipment.",
+      "imageUrl": "https://images.unsplash.com/photo-1581093581563-999333837c17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY2llbmNlJTIwbGFifGVufDB8fHx8MTc2NDA4MzMwNXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "science lab"
     },
     {
       "id": "science-research",
-      "description": "A scientist looking through a microscope in a lab.",
-      "imageUrl": "https://images.unsplash.com/photo-1576086213369-97a306d36557?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzY2llbnRpc3QlMjBsYWJ8ZW58MHx8fHwxNzY0MDgzMjYzfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "scientist lab"
+      "description": "A close-up shot of a researcher handling a petri dish in a lab.",
+      "imageUrl": "https://images.unsplash.com/photo-1554435493-93422e822011?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY2llbnRpc3QlMjBsYWJ8ZW58MHx8fHwxNzY0MDgzMjYzfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "research lab"
     },
     {
       "id": "about-us",
@@ -45,7 +45,7 @@
     {
       "id": "product-rejuvenate",
       "description": "A glowing, abstract representation of cellular wellness.",
-      "imageUrl": "https://images.unsplash.com/photo-1561266436-2a8f1b17fc76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aXRhbGl0eSUyMGFic3RyYWN0fGVufDB8fHx8MTc2Mjc4Mzk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1561266436-2a8f1b17fc76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoZWFsdGglMjBhYnN0cmFjdHxlbnwwfHx8fDE3NjM1NzE4MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wellness abstract"
     },
     {
