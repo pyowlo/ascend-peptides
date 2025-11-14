@@ -42,9 +42,10 @@ const sendContactEmailFlow = ai.defineFlow(
 
     try {
       await resend.emails.send({
-        from: 'Contact Form <onboarding@resend.dev>', // Must be a verified domain in Resend
+        from: 'peptides.ascend@gmail.com', // Using user-requested 'from' address
         to: 'peptides.ascend@gmail.com',
         subject: `New Inquiry from ${input.name}`,
+        reply_to: input.email, // Added for convenience
         html: `
           <div style="font-family: sans-serif; line-height: 1.6;">
             <h2>New Contact Form Submission</h2>
