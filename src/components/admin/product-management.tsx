@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, orderBy, query, deleteDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -75,35 +75,19 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     }
     
     setIsSaving(true);
+    let imageUrl = product?.image || '';
+
     try {
-      let imageUrl = product?.image || '';
       const imageFile = data.imageFile?.[0];
 
       if (imageFile) {
-        try {
-          const uniqueFileName = `${Date.now()}-${imageFile.name}`;
-          const storageRef = ref(storage, `products/${uniqueFileName}`);
-          const uploadResult = await uploadBytes(storageRef, imageFile);
-          imageUrl = await getDownloadURL(uploadResult.ref);
-          toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
-        } catch (error) {
-           if (error instanceof FirebaseError && error.code === 'storage/unauthorized') {
-            toast({
-              variant: "destructive",
-              title: "Permission Denied",
-              description: "You do not have permission to upload files. Please check Storage security rules."
-            });
-          } else {
-             toast({
-              variant: "destructive",
-              title: "Image Upload Failed",
-              description: "Could not upload the image. Please try again."
-            });
-          }
-          console.error("Storage Error:", error);
-          setIsSaving(false);
-          return; 
-        }
+        const uniqueFileName = `${Date.now()}-${imageFile.name}`;
+        const storageRef = ref(storage, `products/${uniqueFileName}`);
+        
+        await uploadBytes(storageRef, imageFile);
+        imageUrl = await getDownloadURL(storageRef);
+        
+        toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
       }
 
       const productData = {
@@ -125,10 +109,18 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
     } catch (error: any) {
         console.error("Failed to save product:", error);
+        let description = "Could not save the product.";
+        if (error instanceof FirebaseError) {
+          if (error.code === 'storage/unauthorized') {
+            description = "Permission denied. Check Storage security rules.";
+          } else if (error.code === 'permission-denied') {
+            description = "Permission denied. Check Firestore security rules.";
+          }
+        }
         toast({
             variant: "destructive",
             title: "Operation Failed",
-            description: error.message || "Could not save the product.",
+            description: description,
         });
     } finally {
       setIsSaving(false);
