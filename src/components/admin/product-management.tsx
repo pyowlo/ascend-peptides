@@ -69,7 +69,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
   const imageFileRef = form.register("imageFile");
 
   const onSubmit = async (data: ProductFormValues) => {
-    if (!firestore || !productsCollection || !storage) {
+    if (!firestore || !storage) {
       toast({ variant: "destructive", title: "Error", description: "Services not ready. Please try again." });
       return;
     }
@@ -101,8 +101,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
             });
           }
           console.error("Storage Error:", error);
-          setIsSaving(false);
-          return; // Stop execution if image upload fails
+          return; 
         }
       }
 
@@ -113,15 +112,18 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         description_long: data.description_long,
         image: imageUrl,
       };
-
-      if (product) {
-        await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
-        toast({ title: "Product Updated!" });
-      } else {
-        await addDocumentNonBlocking(productsCollection, productData);
-        toast({ title: "Product Added!" });
+      
+      if (productsCollection) {
+         if (product) {
+          await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
+          toast({ title: "Product Updated!" });
+        } else {
+          await addDocumentNonBlocking(productsCollection, productData);
+          toast({ title: "Product Added!" });
+        }
+        onSave();
       }
-      onSave();
+
     } catch (error: any) {
         console.error("Failed to save product:", error);
         toast({
@@ -149,7 +151,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
           </FormControl>
           <FormMessage />
           <p className="text-xs text-muted-foreground pt-1">
-            Upload a product image. This will be stored in Firebase Storage.
+            Upload a product image (e.g., from your computer). This will be stored in Firebase Storage.
           </p>
         </FormItem>
 
@@ -183,7 +185,11 @@ export function ProductManagement() {
       const addInitialProducts = async () => {
         toast({ title: "No products found", description: "Adding initial peptide products..." });
         for (const product of initialProducts) {
-          await addDocumentNonBlocking(productsCollection, product);
+          try {
+             await addDocumentNonBlocking(productsCollection, product);
+          } catch (e) {
+            console.error("Could not add initial product", e)
+          }
         }
         toast({ title: "Initial products added!", description: "Please update images and details."});
       };
