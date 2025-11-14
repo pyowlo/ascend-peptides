@@ -46,7 +46,7 @@ export default function ContactPage() {
                 <div className="flex items-center gap-4 mb-3">
                     <Facebook className="h-5 w-5" />
                     <Link href="https://www.facebook.com/people/AscendOfficial/61580270062079/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        Your Facebook Page
+                        AscendOfficial
                     </Link>
                 </div>
                 <div className="flex items-center gap-4">
