@@ -1,4 +1,3 @@
-
 'use client';
 import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
 import { doc } from "firebase/firestore";
@@ -7,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { Badge } from "@/components/ui/badge";
+import { use } from "react";
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
     const { firestore } = useFirebase();

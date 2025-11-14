@@ -11,7 +11,6 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
-import { useUserIsAdmin } from "@/hooks/use-user-is-admin";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { AscendLogo } from "../icons";
@@ -27,7 +26,6 @@ const navLinks = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const isAdmin = useUserIsAdmin();
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
 
@@ -64,11 +62,6 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-              {isAdmin && (
-                <Link href="/admin" className={getLinkClass("/admin")}>
-                  Admin
-                </Link>
-              )}
             </nav>
 
             <div className="md:hidden">
@@ -94,13 +87,6 @@ export function Header() {
                         </Link>
                       </SheetClose>
                     ))}
-                    {isAdmin && (
-                      <SheetClose asChild>
-                        <Link href="/admin" className={cn(getLinkClass("/admin"), "text-lg")}>
-                          Admin
-                        </Link>
-                      </SheetClose>
-                    )}
                   </nav>
                 </SheetContent>
               </Sheet>
