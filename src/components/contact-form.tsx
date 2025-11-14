@@ -102,7 +102,7 @@ export function ContactForm() {
               <FormLabel>Your Message*</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Hi, I'd like to order 2 Tirzepatide..."
+                  placeholder="Tell us how we can help..."
                   className="min-h-[150px]"
                   {...field}
                 />
