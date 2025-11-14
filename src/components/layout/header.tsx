@@ -36,7 +36,7 @@ export function Header() {
   }, []);
 
   const getLinkClass = (href: string) => {
-    const baseClass = "transition-colors hover:text-primary text-muted-foreground";
+    const baseClass = "transition-colors hover:text-primary text-foreground";
     // Only apply active styles on the client-side after mount
     if (!isClient) {
       return baseClass;
