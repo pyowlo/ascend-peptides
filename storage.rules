@@ -2,25 +2,26 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Match any file in the 'products' directory.
+    // This rule specifically targets the 'products' folder.
     match /products/{allPaths=**} {
-      // Allow anyone to read these files (e.g., product images).
+      // Allow anyone to read (view) the product images.
+      // This is necessary for them to appear on your public website.
       allow read: if true;
       
       // ONLY allow writes (uploads, updates, deletes) if the user is an admin.
-      // We check this by seeing if a document with the user's UID exists
-      // in the `roles_admin` collection in Firestore.
+      // This is checked by seeing if a document with the user's UID exists
+      // in the `roles_admin` collection in your Firestore database.
       allow write: if request.auth != null && exists(/databases/(default)/documents/roles_admin/$(request.auth.uid));
     }
 
-    // For any other path that is NOT the 'products' directory...
-    match /{allPaths=**} {
-      // Allow public read access if needed for other files, otherwise set to false.
-      // For this app, public read is safe.
-      allow read: if true;
-      
-      // Explicitly deny all writes to other paths. This is a security best practice.
-      allow write: if false;
+    // This is a fallback rule for all other paths in your storage bucket.
+    match /{path=**} {
+        // We need to explicitly allow reads if other public files might exist.
+        allow read: if true;
+        
+        // This is a critical security measure: explicitly deny writes to any other path.
+        // This prevents unauthorized files from being uploaded anywhere else.
+        allow write: if false;
     }
   }
 }
