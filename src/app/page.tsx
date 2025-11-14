@@ -126,12 +126,12 @@ export default function Home() {
         <div className="relative container z-10">
           <AnimateOnScroll>
             <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-              Rewrite Your Story of Wellness
+              Ascend to a New You
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
-              Harness the power of research-backed peptides to unlock your body's potential for renewal and wellness.
+              Harness the power of research-backed peptides to rewrite your story of health and wellness.
             </p>
           </AnimateOnScroll>
         </div>
