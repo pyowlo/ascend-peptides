@@ -21,7 +21,8 @@ import { VisuallyHidden } from '../ui/visually-hidden';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
-  description: z.string().min(1, "Short description is required"),
+  tagline: z.string().min(1, "Tagline is required"),
+  subtitle: z.string().min(1, "Subtitle is required"),
   description_long: z.string().min(1, "Detailed description is required"),
   image: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
@@ -31,20 +32,23 @@ type ProductFormValues = z.infer<typeof productSchema>;
 const initialProducts: ProductFormValues[] = [
   {
     name: "Retatrutide",
-    description: "A peptide researched for its potential effects on metabolism and weight management.",
-    description_long: "Retatrutide is an experimental triple agonist peptide that targets GCGR, GIPR, and GLP-1R, making it a subject of research for metabolic conditions.",
+    tagline: "A Triple-Agonist (GIP, GLP-1, Glucagon) Peptide",
+    subtitle: "A Triple-Agonist (GIP, GLP-1, Glucagon) Peptide",
+    description_long: "Retatrutide represents the next frontier in metabolic peptide research, advancing the science beyond dual-agonists. It is a novel triple-agonist compound that activates three distinct receptors: GIP, GLP-1, and the glucagon receptor. The inclusion of the glucagon receptor is a key differentiator, offering researchers a multi-faceted mechanism to study. This triple-agonist approach is the subject of intense scientific investigation for its potential to provide a more comprehensive influence on energy expenditure, metabolism, and appetite signaling pathways. Our Retatrutide is a high-purity compound intended strictly for in-vitro research and development.",
     image: "https://i.imgur.com/your-retatrutide-image.png"
   },
   {
     name: "Tirzepatide",
-    description: "A dual GIP and GLP-1 receptor agonist studied for its role in glycemic control and weight reduction.",
-    description_long: "Tirzepatide activates both GIP and GLP-1 pathways, which is being investigated for its comprehensive impact on metabolic health.",
+    tagline: "A Dual-Agonist GIP/GLP-1 Peptide",
+    subtitle: "A Dual GIP and GLP-1 Receptor Agonist",
+    description_long: "Tirzepatide is a cutting-edge synthetic peptide at the forefront of metabolic research. Its novel mechanism of action functions as a dual-agonist, activating both the GIP (glucose-dependent insulinotropic polypeptide) and GLP-1 (glucagon-like peptide-1) receptors. This dual action has made Tirzepatide a significant compound of interest in studies investigating glucose control, appetite regulation, and their complex relationship with metabolic function. As a research compound, it provides scientists with a powerful tool to explore these vital biological pathways. Ascend Peptides provides high-purity, third-party tested Tirzepatide for laboratory and research use.",
     image: "https://i.imgur.com/your-tirzepatide-image.png"
   },
   {
     name: "Epitalon",
-    description: "A synthetic peptide researched for its potential to influence telomerase and cellular longevity.",
-    description_long: "Epitalon is a tetrapeptide that has been studied for its potential effects on the pineal gland and its relationship with aging processes.",
+    tagline: "A Synthetic Tetrapeptide for Longevity Research",
+    subtitle: "A Synthetic Tetrapeptide Studied in Longevity Research",
+    description_long: "Shifting from metabolic study to the science of cellular aging, Epitalon is a synthetic tetrapeptide (a chain of four amino acids) developed to study the mechanisms of longevity. Its primary area of research involves its relationship with telomeres—the protective caps at the ends of our DNA. Epitalon has been studied for its potential to activate the telomerase enzyme, which is responsible for maintaining and lengthening telomeres. As telomere length is considered a key biomarker in cellular aging, Epitalon is a vital compound for researchers investigating the processes of cell senescence, rejuvenation, and the biology of aging.",
     image: "https://i.imgur.com/your-epitalon-image.png"
   }
 ];
@@ -57,7 +61,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: product || { name: "", description: "", description_long: "", image: "" },
+    defaultValues: product || { name: "", tagline: "", subtitle: "", description_long: "", image: "" },
   });
 
   const onSubmit = async (data: ProductFormValues) => {
@@ -90,10 +94,11 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[80vh] overflow-y-auto p-1">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Product Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="description" render={({ field }) => (<FormItem><FormLabel>Short Description (Home Page)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="description_long" render={({ field }) => (<FormItem><FormLabel>Detailed Description (Product Page)</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="tagline" render={({ field }) => (<FormItem><FormLabel>Tagline (for catalog page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="subtitle" render={({ field }) => (<FormItem><FormLabel>Scientific Subtitle (for detail page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="description_long" render={({ field }) => (<FormItem><FormLabel>Detailed Description</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input placeholder="https://example.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Product"}
@@ -149,7 +154,7 @@ export function ProductManagement() {
                     Add Product
                 </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
                     <DialogTitle>{editingProduct ? 'Edit Product' : 'Add New Product'}</DialogTitle>
                 </DialogHeader>

@@ -74,6 +74,41 @@
         "beforeImageUrl",
         "afterImageUrl"
       ]
+    },
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a research peptide product.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The common name of the peptide."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "A short, catchy phrase for the product catalog page."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "The scientific subtitle for the product detail page."
+        },
+        "description_long": {
+          "type": "string",
+          "description": "A detailed, professional description for research purposes."
+        },
+        "image": {
+          "type": "string",
+          "description": "URL for the product image (vial, box, etc.).",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "name",
+        "tagline",
+        "subtitle",
+        "description_long"
+      ]
     }
   },
   "auth": {
@@ -115,8 +150,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores research peptide product information.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "Unique identifier for the product."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "Given the requirements, the structure focuses on blog post management. A top-level collection `/blog_posts` is used. This structure prioritizes simplicity. Since there are no users defined or complex authorization requirements, we do not need to apply the more advanced patterns such as Authorization Independence via Denormalization. This structure is simple and secure because it relies only on path-based rules (e.g. only admins can create, update, or delete blog posts; that authorization check is not implemented in this response.). Future requirements might benefit from introducing a dedicated `/roles_admin/{uid}` collection to manage administrative privileges more explicitly, rather than relying on claims or client-side logic."
+    "reasoning": "Given the requirements, the structure focuses on blog post management and product catalog. Top-level collections for `/blog_posts`, `/transformations`, and `/products` are used. This structure prioritizes simplicity. Since there are no complex user-specific data requirements, we do not need to apply more advanced patterns such as subcollections per user. This structure is simple and secure because it relies on path-based rules where writes are restricted to admin users."
   }
 }

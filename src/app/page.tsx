@@ -79,7 +79,7 @@ export default function Home() {
 
   const ProductCard = ({ product }: { product: any }) => {
     return (
-      <Link href={`/products?id=${product.id}`} className="h-full flex">
+      <Link href={`/products/${product.id}`} className="h-full flex">
         <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
           {product.image ? (
             <div className="relative aspect-video overflow-hidden rounded-t-lg">
@@ -101,7 +101,7 @@ export default function Home() {
             </CardTitle>
           </CardHeader>
           <CardContent className="flex-grow flex flex-col">
-            <p className="text-muted-foreground flex-grow break-words">{product.description}</p>
+            <p className="text-muted-foreground flex-grow break-words">{product.tagline}</p>
           </CardContent>
         </Card>
       </Link>
