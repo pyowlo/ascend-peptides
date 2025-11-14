@@ -14,7 +14,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     const productRef = useMemoFirebase(() => {
         if (!firestore || !params.id) return null;
         return doc(firestore, 'products', params.id);
-    }, [firestore, params.id]);
+    }, [firestore, params]);
 
     const { data: product, isLoading } = useDoc(productRef);
 
