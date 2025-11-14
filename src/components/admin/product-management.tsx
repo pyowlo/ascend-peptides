@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, orderBy, query, addDoc, updateDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -16,7 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { deleteDocumentNonBlocking, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
 const productSchema = z.object({
@@ -25,7 +25,7 @@ const productSchema = z.object({
   subtitle: z.string().min(1, "Subtitle is required"),
   description_long: z.string().min(1, "Detailed description is required"),
   image: z.string().optional(), // URL will be a string, but not from form directly
-  imageFile: z.instanceof(FileList).optional(),
+  imageFile: z.any().optional(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -161,7 +161,7 @@ export function ProductManagement() {
       const addInitialProducts = async () => {
         toast({ title: "No products found", description: "Adding initial peptide products..." });
         for (const product of initialProducts) {
-          await addDocumentNonBlocking(productsCollection, product);
+          await addDoc(productsCollection, product);
         }
         toast({ title: "Initial products added!", description: "Please update images and details."});
       };
@@ -245,5 +245,3 @@ export function ProductManagement() {
     </Card>
   );
 }
-
-    
