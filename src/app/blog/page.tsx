@@ -28,37 +28,39 @@ export default function BlogPage() {
 
       {isLoading && <p className="text-center">Loading posts...</p>}
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="max-w-3xl mx-auto space-y-12">
         {posts?.map((post, index) => {
            const imageUrl = post.imageUrl;
            return (
             <AnimateOnScroll key={post.slug} delay={index * 100}>
-              <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
+              <Card className="flex flex-col md:flex-row hover:shadow-lg transition-shadow duration-300 group h-full">
                 {imageUrl && (
-                  <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                  <div className="relative md:w-1/3 aspect-video md:aspect-auto overflow-hidden rounded-t-lg md:rounded-l-lg md:rounded-t-none">
                     <Link href={`/blog/${post.slug}`}>
                       <Image 
                         src={imageUrl} 
                         alt={post.title}
                         fill
                         className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, 33vw"
                       />
                     </Link>
                   </div>
                 )}
-                <CardHeader>
-                  <CardTitle className="text-xl font-headline">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground pt-1">{format(new Date(post.date), 'MMMM d, yyyy')}</p>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col">
-                  <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
-                  <Button asChild variant="link" className="p-0 justify-start mt-4">
-                    <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
-                  </Button>
-                </CardContent>
+                <div className="flex flex-col flex-1">
+                  <CardHeader>
+                    <CardTitle className="text-xl font-headline">
+                      <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground pt-1">{format(new Date(post.date), 'MMMM d, yyyy')}</p>
+                  </CardHeader>
+                  <CardContent className="flex-grow flex flex-col">
+                    <p className="text-muted-foreground flex-grow">{post.excerpt}</p>
+                    <Button asChild variant="link" className="p-0 justify-start mt-4">
+                      <Link href={`/blog/${post.slug}`}>Read More &rarr;</Link>
+                    </Button>
+                  </CardContent>
+                </div>
               </Card>
             </AnimateOnScroll>
         )})}
