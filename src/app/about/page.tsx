@@ -35,20 +35,20 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 text-center mt-20">
           <AnimateOnScroll>
             <div className="flex flex-col items-center">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-primary-foreground mb-4">
+              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-brand-dark text-primary-foreground mb-4">
                   <Target className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
               </div>
               <h2 className="text-2xl font-headline font-semibold">Our Mission</h2>
-              <p className="text-muted-foreground mt-2">To provide the highest-purity, research-backed peptides to help individuals achieve their health, performance, and longevity goals.</p>
+              <p className="text-muted-foreground mt-2">Ascend Peptides is committed to providing high-quality, science-backed peptides with affordability. We prioritize building trust through transparency and delivering exceptional customer support, ensuring our clients receive safe, effective products to support their health and wellness goals.</p>
             </div>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <div className="flex flex-col items-center">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-primary-foreground mb-4">
+              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-brand-dark text-primary-foreground mb-4">
                   <TestTube className="h-8 w-8 transition-transform duration-300 ease-in-out hover:scale-110" />
               </div>
               <h2 className="text-2xl font-headline font-semibold">Our Vision</h2>
-              <p className="text-muted-foreground mt-2">To be a trusted leader in the wellness community, advancing the understanding and accessibility of peptide therapy through education and transparency.</p>
+              <p className="text-muted-foreground mt-2">To be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with trusted, high-quality products and outstanding service, fostering confidence in their journey to better health.</p>
             </div>
           </AnimateOnScroll>
         </div>
