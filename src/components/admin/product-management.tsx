@@ -96,7 +96,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
       };
 
       if (product) {
-        updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
+        await updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
         toast({ title: "Product Updated!" });
       } else {
         await addDocumentNonBlocking(productsCollection, productData);
@@ -131,7 +131,7 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
           <FormMessage />
         </FormItem>
 
-        {product?.image && (
+        {product?.image && !form.watch("imageFile")?.[0] && (
           <div className="mt-4">
             <p className="text-sm font-medium mb-2">Current Image:</p>
             <Image src={product.image} alt={product.name} width={100} height={100} className="rounded-md border object-cover" />
