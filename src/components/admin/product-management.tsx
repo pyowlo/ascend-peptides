@@ -32,23 +32,23 @@ type ProductFormValues = z.infer<typeof productSchema>;
 const initialProducts: ProductFormValues[] = [
   {
     name: "Retatrutide",
-    tagline: "A Triple-Agonist (GIP, GLP-1, Glucagon) Peptide",
-    subtitle: "A Triple-Agonist (GIP, GLP-1, Glucagon) Peptide",
-    description_long: "Retatrutide represents the next frontier in metabolic peptide research, advancing the science beyond dual-agonists. It is a novel triple-agonist compound that activates three distinct receptors: GIP, GLP-1, and the glucagon receptor. The inclusion of the glucagon receptor is a key differentiator, offering researchers a multi-faceted mechanism to study. This triple-agonist approach is the subject of intense scientific investigation for its potential to provide a more comprehensive influence on energy expenditure, metabolism, and appetite signaling pathways. Our Retatrutide is a high-purity compound intended strictly for in-vitro research and development.",
+    tagline: "A Triple-Agonist Peptide",
+    subtitle: "A Triple-Agonist GIP, GLP-1, and Glucagon Receptor Peptide",
+    description_long: "Retatrutide is an advanced triple-agonist peptide that activates three distinct receptors: GIP, GLP-1, and glucagon. This multi-pathway approach makes it a comprehensive choice for those with serious metabolic wellness goals. Our Retatrutide is a high-purity compound to support your journey.",
     image: "https://i.imgur.com/your-retatrutide-image.png"
   },
   {
     name: "Tirzepatide",
-    tagline: "A Dual-Agonist GIP/GLP-1 Peptide",
+    tagline: "A Dual-Agonist Peptide",
     subtitle: "A Dual GIP and GLP-1 Receptor Agonist",
-    description_long: "Tirzepatide is a cutting-edge synthetic peptide at the forefront of metabolic research. Its novel mechanism of action functions as a dual-agonist, activating both the GIP (glucose-dependent insulinotropic polypeptide) and GLP-1 (glucagon-like peptide-1) receptors. This dual action has made Tirzepatide a significant compound of interest in studies investigating glucose control, appetite regulation, and their complex relationship with metabolic function. As a research compound, it provides scientists with a powerful tool to explore these vital biological pathways. Ascend Peptides provides high-purity, third-party tested Tirzepatide for laboratory and research use.",
+    description_long: "Tirzepatide is a well-known dual-agonist peptide, activating both the GIP and GLP-1 receptors. It is a popular and sought-after choice for individuals focusing on their metabolic wellness and weight management goals. Ascend Peptides provides high-purity, 99%+ Tirzepatide to support your wellness journey.",
     image: "https://i.imgur.com/your-tirzepatide-image.png"
   },
   {
     name: "Epitalon",
-    tagline: "A Synthetic Tetrapeptide for Longevity Research",
-    subtitle: "A Synthetic Tetrapeptide Studied in Longevity Research",
-    description_long: "Shifting from metabolic study to the science of cellular aging, Epitalon is a synthetic tetrapeptide (a chain of four amino acids) developed to study the mechanisms of longevity. Its primary area of research involves its relationship with telomeres—the protective caps at the ends of our DNA. Epitalon has been studied for its potential to activate the telomerase enzyme, which is responsible for maintaining and lengthening telomeres. As telomere length is considered a key biomarker in cellular aging, Epitalon is a vital compound for researchers investigating the processes of cell senescence, rejuvenation, and the biology of aging.",
+    tagline: "A Tetrapeptide for Cellular Health",
+    subtitle: "A Synthetic Tetrapeptide for Longevity & Wellness",
+    description_long: "Epitalon is a synthetic tetrapeptide widely known for its role in longevity and cellular health. Its primary area of focus is its relationship with telomeres, which are key to cellular aging. This makes it a popular choice for individuals focused on long-term vitality and wellness.",
     image: "https://i.imgur.com/your-epitalon-image.png"
   }
 ];

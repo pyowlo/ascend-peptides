@@ -17,9 +17,9 @@ export default function ProductsPage() {
     <div className="container py-16 md:py-24">
       <AnimateOnScroll>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-headline font-bold">Explore Our Research Peptides</h1>
+          <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Explore Our Wellness Peptides</h1>
           <p className="text-muted-foreground text-lg mt-4">
-            We provide high-purity, third-party tested peptides for laboratory and research use. Our commitment is to quality, transparency, and supporting the future of scientific discovery. Below is our current catalog. Please contact our team to inquire about eligibility.
+            Find the perfect product for your personal wellness journey. We are committed to providing high-purity, 99%+ peptides to support your goals. Browse our catalog below or contact us with any questions.
           </p>
         </div>
       </AnimateOnScroll>
@@ -47,11 +47,11 @@ export default function ProductsPage() {
                   )}
                 </div>
                 <CardHeader className="flex-grow">
-                  <CardTitle className="text-2xl font-headline">{product.name}</CardTitle>
+                  <CardTitle className="text-2xl font-headline text-brand-dark">{product.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col">
                   <p className="text-muted-foreground mb-4 flex-grow">{product.tagline}</p>
-                  <Button asChild className="w-full">
+                  <Button asChild className="w-full" variant="secondary">
                     <Link href={`/products/${product.id}`}>View Details</Link>
                   </Button>
                 </CardContent>

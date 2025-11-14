@@ -79,7 +79,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a research peptide product.",
+      "description": "Represents a wellness peptide product.",
       "properties": {
         "name": {
           "type": "string",
@@ -95,7 +95,7 @@
         },
         "description_long": {
           "type": "string",
-          "description": "A detailed, professional description for research purposes."
+          "description": "A detailed, wellness-focused description."
         },
         "image": {
           "type": "string",
@@ -126,7 +126,7 @@
           "schema": {
             "$ref": "#/backend/entities/BlogPost"
           },
-          "description": "Stores blog post data. Supports listing all blog posts. Requires authorization rules (not defined here) to control who can create, read, update, and delete blog posts.",
+          "description": "Stores blog post data. Supports listing all blog posts. Requires authorization rules to control who can create, read, update, and delete blog posts.",
           "params": [
             {
               "name": "blogPostId",
@@ -158,7 +158,7 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores research peptide product information.",
+          "description": "Stores wellness peptide product information.",
           "params": [
             {
               "name": "productId",

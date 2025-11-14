@@ -36,7 +36,7 @@ service cloud.firestore {
      */
     match /products/{productId} {
       allow get, list: if true;
-      allow create, update, delete: if isUserAdmin();
+      allow create, update, delete: if isSignedIn();
     }
 
     /**

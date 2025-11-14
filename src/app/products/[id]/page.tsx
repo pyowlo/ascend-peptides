@@ -45,10 +45,10 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
                     {/* Right Column: Details */}
                     <div className="space-y-6">
-                        <h1 className="text-4xl md:text-5xl font-headline font-bold">{product.name}</h1>
-                        <h3 className="text-xl text-muted-foreground font-semibold">{product.subtitle}</h3>
+                        <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">{product.name}</h1>
+                        <h3 className="text-xl text-black font-semibold">{product.subtitle}</h3>
                         
-                        <div className="prose dark:prose-invert lg:prose-lg max-w-none">
+                        <div className="prose dark:prose-invert lg:prose-lg max-w-none text-black">
                             <p>{product.description_long}</p>
                         </div>
                         
@@ -57,23 +57,22 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                             <ul className="space-y-2 text-muted-foreground">
                                 <li className="flex items-center gap-2"><Badge variant="outline">Purity:</Badge> 99%+ (Guaranteed)</li>
                                 <li className="flex items-center gap-2"><Badge variant="outline">Format:</Badge> Lyophilized (Freeze-Dried) Powder</li>
-                                <li className="flex items-center gap-2"><Badge variant="outline">Verification:</Badge> Third-Party Lab Tested</li>
-                                <li className="flex items-center gap-2"><Badge variant="outline">Storage:</Badge> Store in a cool, dark, dry place. (See FAQ for details).</li>
+                                <li className="flex items-center gap-2"><Badge variant="outline">Storage:</Badge> Store in a freezer for long-term use. (See FAQ for details).</li>
                             </ul>
                         </div>
 
                         <div className="bg-secondary p-6 rounded-lg shadow-inner mt-8">
-                            <h4 className="text-2xl font-headline font-semibold mb-2">Inquire for Eligibility</h4>
-                            <p className="text-muted-foreground mb-4">
-                                Our products are available exclusively for verified medical, wellness, and research partners. To learn more or to begin the eligibility process, please contact our team.
+                            <h4 className="text-2xl font-headline font-semibold mb-2 text-brand-dark">Ready to Order?</h4>
+                            <p className="text-black mb-4">
+                                It's easy. Simply contact us with your desired items, and our team will get back to you with payment and shipping details.
                             </p>
-                            <Button asChild size="lg">
-                                <Link href="/contact">Contact Us</Link>
+                            <Button asChild size="lg" className="bg-brand-dark text-white">
+                                <Link href="/contact">Place Your Order</Link>
                             </Button>
                         </div>
                         
-                        <div className="text-xs text-muted-foreground italic pt-4">
-                            <p><strong>Legal Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. It is not intended to diagnose, treat, cure, or prevent any disease.</p>
+                        <div className="text-xs text-black italic pt-4">
+                            <p>This product is for personal wellness use. As with any supplement, please consult with your healthcare professional to see if this product is right for you.</p>
                         </div>
                     </div>
                 </div>
