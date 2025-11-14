@@ -75,14 +75,9 @@
           "description": "URL for the 'after' image.",
           "format": "uri"
         },
-        "beforeVideoUrl": {
+        "videoUrl": {
           "type": "string",
-          "description": "URL for the 'before' video.",
-          "format": "uri"
-        },
-        "afterVideoUrl": {
-          "type": "string",
-          "description": "URL for the 'after' video.",
+          "description": "URL for the transformation video.",
           "format": "uri"
         }
       },

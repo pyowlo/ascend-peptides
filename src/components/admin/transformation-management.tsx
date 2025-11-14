@@ -25,8 +25,7 @@ const transformationSchema = z.object({
   mediaType: z.enum(['image', 'video']),
   beforeImageUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
   afterImageUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
-  beforeVideoUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
-  afterVideoUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
+  videoUrl: z.string().url("Must be a valid URL").optional().or(z.literal('')),
 });
 
 type TransformationFormValues = z.infer<typeof transformationSchema>;
@@ -45,8 +44,7 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
       mediaType: 'image', 
       beforeImageUrl: "", 
       afterImageUrl: "",
-      beforeVideoUrl: "",
-      afterVideoUrl: ""
+      videoUrl: ""
     },
   });
 
@@ -116,10 +114,7 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
         )}
 
         {mediaType === 'video' && (
-          <>
-            <FormField control={form.control} name="beforeVideoUrl" render={({ field }) => (<FormItem><FormLabel>Before Video URL</FormLabel><FormControl><Input placeholder="https://example.com/before.mp4" {...field} /></FormControl><FormMessage /></FormItem>)} />
-            <FormField control={form.control} name="afterVideoUrl" render={({ field }) => (<FormItem><FormLabel>After Video URL</FormLabel><FormControl><Input placeholder="https://example.com/after.mp4" {...field} /></FormControl><FormMessage /></FormItem>)} />
-          </>
+          <FormField control={form.control} name="videoUrl" render={({ field }) => (<FormItem><FormLabel>Video URL</FormLabel><FormControl><Input placeholder="https://example.com/transformation.mp4" {...field} /></FormControl><FormMessage /></FormItem>)} />
         )}
 
         <Button type="submit" disabled={isSaving}>

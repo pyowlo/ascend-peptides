@@ -19,12 +19,14 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
   const [isAfter, setIsAfter] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAfter(prev => !prev);
-    }, 3000); // Swap every 3 seconds
+    if (testimonial.mediaType === 'image') {
+      const interval = setInterval(() => {
+        setIsAfter(prev => !prev);
+      }, 3000); // Swap every 3 seconds
 
-    return () => clearInterval(interval);
-  }, []);
+      return () => clearInterval(interval);
+    }
+  }, [testimonial.mediaType]);
 
   return (
     <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
@@ -50,31 +52,15 @@ const TransformationCard = ({ testimonial }: { testimonial: Transformation }) =>
             />
           </>
         )}
-        {testimonial.mediaType === 'video' && testimonial.beforeVideoUrl && testimonial.afterVideoUrl && (
-          <>
-            <video
-              src={testimonial.beforeVideoUrl}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className={cn(
-                "absolute top-0 left-0 w-full h-full object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
-                isAfter ? "opacity-0" : "opacity-100"
-              )}
-            />
-            <video
-              src={testimonial.afterVideoUrl}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className={cn(
-                "absolute top-0 left-0 w-full h-full object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
-                isAfter ? "opacity-100" : "opacity-0"
-              )}
-            />
-          </>
+        {testimonial.mediaType === 'video' && testimonial.videoUrl && (
+          <video
+            src={testimonial.videoUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute top-0 left-0 w-full h-full object-cover rounded-t-lg"
+          />
         )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
@@ -93,8 +79,7 @@ interface Transformation {
     mediaType: 'image' | 'video';
     beforeImageUrl?: string;
     afterImageUrl?: string;
-    beforeVideoUrl?: string;
-    afterVideoUrl?: string;
+    videoUrl?: string;
 }
 
 
