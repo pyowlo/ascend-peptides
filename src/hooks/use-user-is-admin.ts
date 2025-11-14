@@ -15,7 +15,7 @@ export function useUserIsAdmin(): boolean {
   // This is memoized to prevent re-creating the reference on every render,
   // which would cause an infinite loop in the useDoc hook.
   const adminRoleRef = useMemoFirebase(
-    () => (user ? doc(firestore, 'roles_admin', user.uid) : null),
+    () => (user && firestore ? doc(firestore, 'roles_admin', user.uid) : null),
     [firestore, user]
   );
 

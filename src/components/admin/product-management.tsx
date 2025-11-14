@@ -1,6 +1,6 @@
 
 'use client';
-import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirebase, useMemoFirebase, useStorage } from '@/firebase';
 import { collection, doc, orderBy, query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,19 +17,20 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { VisuallyHidden } from '../ui/visually-hidden';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
   tagline: z.string().min(1, "Tagline is required"),
   subtitle: z.string().min(1, "Subtitle is required"),
   description_long: z.string().min(1, "Detailed description is required"),
-  image: z.string().url("Must be a valid URL").optional().or(z.literal('')),
+  image: z.string().optional(), // URL will be a string, but not from form directly
+  imageFile: z.instanceof(FileList).optional(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
-const initialProducts: ProductFormValues[] = [
+const initialProducts: Omit<ProductFormValues, 'imageFile'>[] = [
   {
     name: "Retatrutide",
     tagline: "A Triple-Agonist Peptide",
@@ -55,6 +56,7 @@ const initialProducts: ProductFormValues[] = [
 
 function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
   const { firestore } = useFirebase();
+  const storage = useStorage();
   const { toast } = useToast();
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const [isSaving, setIsSaving] = useState(false);
@@ -64,19 +66,41 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
     defaultValues: product || { name: "", tagline: "", subtitle: "", description_long: "", image: "" },
   });
 
+  const imageFileRef = form.register("imageFile");
+
   const onSubmit = async (data: ProductFormValues) => {
-    if (!firestore || !productsCollection) {
-      toast({ variant: "destructive", title: "Error", description: "Database not ready. Please try again." });
+    if (!firestore || !productsCollection || !storage) {
+      toast({ variant: "destructive", title: "Error", description: "Services not ready. Please try again." });
       return;
     }
     
     setIsSaving(true);
     try {
+      let imageUrl = product?.image || ''; // Keep existing image if no new one is uploaded
+      const imageFile = data.imageFile?.[0];
+
+      if (imageFile) {
+        // Upload new image
+        const uniqueFileName = `${Date.now()}-${imageFile.name}`;
+        const storageRef = ref(storage, `products/${uniqueFileName}`);
+        const uploadResult = await uploadBytes(storageRef, imageFile);
+        imageUrl = await getDownloadURL(uploadResult.ref);
+        toast({ title: "Image Uploaded", description: "New image has been saved to storage." });
+      }
+
+      const productData = {
+        name: data.name,
+        tagline: data.tagline,
+        subtitle: data.subtitle,
+        description_long: data.description_long,
+        image: imageUrl,
+      };
+
       if (product) {
-        updateDocumentNonBlocking(doc(firestore, 'products', product.id), data);
+        updateDocumentNonBlocking(doc(firestore, 'products', product.id), productData);
         toast({ title: "Product Updated!" });
       } else {
-        await addDocumentNonBlocking(productsCollection, data);
+        await addDocumentNonBlocking(productsCollection, productData);
         toast({ title: "Product Added!" });
       }
       onSave();
@@ -99,7 +123,22 @@ function ProductForm({ product, onSave }: { product?: { id: string } & ProductFo
         <FormField control={form.control} name="tagline" render={({ field }) => (<FormItem><FormLabel>Tagline (for catalog page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="subtitle" render={({ field }) => (<FormItem><FormLabel>Scientific Subtitle (for detail page)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="description_long" render={({ field }) => (<FormItem><FormLabel>Detailed Description</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="image" render={({ field }) => (<FormItem><FormLabel>Image URL (e.g. from Imgur)</FormLabel><FormControl><Input placeholder="https://i.imgur.com/image.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+        
+        <FormItem>
+          <FormLabel>Product Image</FormLabel>
+          <FormControl>
+            <Input type="file" {...imageFileRef} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+
+        {product?.image && (
+          <div className="mt-4">
+            <p className="text-sm font-medium mb-2">Current Image:</p>
+            <Image src={product.image} alt={product.name} width={100} height={100} className="rounded-md border object-cover" />
+          </div>
+        )}
+
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Product"}
         </Button>
