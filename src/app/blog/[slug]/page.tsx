@@ -46,10 +46,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <AnimateOnScroll>
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">{post.title}</h1>
-          <div className="text-muted-foreground text-lg mt-4 space-y-1">
-            {post.author && <p>Written by {post.author}</p>}
-            <p>Published on {format(new Date(post.date), 'MMMM d, yyyy')}</p>
-          </div>
         </div>
       </AnimateOnScroll>
 
@@ -64,6 +60,18 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               data-ai-hint={postImage?.imageHint}
               priority
             />
+            <div className="absolute bottom-4 right-4 bg-black/50 text-white p-4 rounded-lg text-sm">
+                {post.author && (
+                    <div className="mb-2">
+                        <p className="font-semibold">Written by</p>
+                        <p>{post.author}</p>
+                    </div>
+                )}
+                <div>
+                    <p className="font-semibold">Published on</p>
+                    <p>{format(new Date(post.date), 'MMMM d, yyyy')}</p>
+                </div>
+            </div>
           </div>
         </AnimateOnScroll>
       )}
