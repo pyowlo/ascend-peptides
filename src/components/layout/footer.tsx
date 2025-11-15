@@ -1,48 +1,48 @@
 
 import Link from "next/link";
-import { Facebook, Instagram, Twitter } from "lucide-react";
-import { AscendLogo, TikTok, WhatsApp } from "@/components/icons";
+import { Facebook, Instagram } from "lucide-react";
+import { AscendLogo, TikTok } from "@/components/icons";
 
 export function Footer() {
   const socialLinks = [
     { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/people/AscendOfficial/61580270062079/" },
-    { name: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" },
     { name: "Instagram", icon: Instagram, href: "#" },
-    { name: "WhatsApp", icon: WhatsApp, href: "#" },
+    { name: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" },
   ];
 
-  const quickLinks = [
-    { href: "/", label: "Home" },
+  const pagesLinks = [
     { href: "/about", label: "About Us" },
     { href: "/products", label: "Products" },
+    { href: "/blog", label: "Blogs" },
+    { href: "/faq", label: "FAQs" },
   ];
 
-  const resourceLinks = [
-    { href: "/blog", label: "Blog" },
-    { href: "/faq", label: "FAQs" },
-    { href: "/contact", label: "Contact Us" },
+  const learnLinks = [
+    { href: "/about", label: "Our Quality Promise" },
+    { href: "/faq", label: "How to Store Peptides" },
+    { href: "/faq", label: "Reseller Program" },
   ];
 
   return (
     <footer className="bg-brand-dark text-white">
-      <div className="container py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          
-          {/* Column 1: Logo and About */}
-          <div className="md:col-span-1 space-y-4">
-            <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-              <AscendLogo width={200} height={70} />
-            </Link>
-            <p className="text-sm text-gray-300">
-              Unlock your potential with premium, science-backed peptides for health and wellness.
-            </p>
-          </div>
+      <div className="container py-12 md:py-16 space-y-10">
+        {/* Row 1: Brand Header */}
+        <div className="flex justify-between items-center">
+          <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+            <AscendLogo width={200} height={70} />
+          </Link>
+          <p className="hidden md:block text-lg font-light tracking-wide">
+            Elevate Your Wellness.
+          </p>
+        </div>
 
-          {/* Column 2: Quick Links */}
+        {/* Row 2: Main Information Links */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {/* Column 1: Pages */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
+            <h3 className="font-semibold text-lg mb-4">Pages</h3>
             <ul className="space-y-2">
-              {quickLinks.map((link) => (
+              {pagesLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-gray-300 hover:text-white transition-colors">
                     {link.label}
@@ -52,11 +52,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Resources */}
+          {/* Column 2: Learn */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Resources</h3>
+            <h3 className="font-semibold text-lg mb-4">Learn</h3>
             <ul className="space-y-2">
-              {resourceLinks.map((link) => (
+              {learnLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-gray-300 hover:text-white transition-colors">
                     {link.label}
@@ -66,7 +66,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Social Media */}
+          {/* Column 3: Contact Us */}
+          <div>
+            <h3 className="font-semibold text-lg mb-4">Contact Us</h3>
+            <ul className="space-y-2">
+              <li>
+                <a href="mailto:peptides.ascend@gmail.com" className="text-gray-300 hover:text-white transition-colors break-all">
+                  peptides.ascend@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+639562273044" className="text-gray-300 hover:text-white transition-colors">
+                  +63 956 227 3044
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Follow Us */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
             <div className="flex gap-4">
@@ -79,9 +96,19 @@ export function Footer() {
           </div>
         </div>
         
-        {/* Bottom Bar */}
-        <div className="mt-12 text-center text-sm text-gray-400 border-t border-gray-700 pt-8">
-          &copy; {new Date().getFullYear()} Ascend Peptides. All rights reserved.
+        <div className="border-t border-white/20" />
+
+        {/* Row 3: Copyright */}
+        <div className="text-center text-sm text-gray-400">
+          © {new Date().getFullYear() + 1} Ascend Peptides. All Rights Reserved.
+        </div>
+
+        {/* Row 4: Final Disclaimer */}
+        <div className="text-center text-xs text-gray-500 max-w-4xl mx-auto">
+          <p className="font-semibold">A Note on Wellness:</p>
+          <p>
+            All products are for personal wellness use. As with any supplement, we recommend you consult with your healthcare professional to see if our products are a good fit for you.
+          </p>
         </div>
       </div>
     </footer>
