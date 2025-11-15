@@ -22,6 +22,15 @@ service firebase.storage {
       allow write: if request.auth != null;
     }
 
+    // Rule for the 'blog_posts' folder
+    match /blog_posts/{allPaths=**} {
+      // Allow anyone to read (view) blog post images
+      allow read: if true;
+      
+      // Allow any signed-in user to write, secured by the admin panel UI.
+      allow write: if request.auth != null;
+    }
+
     // Rule for all other paths in your storage
     match /{path=**} {
         // Allow public reads for any other files.
