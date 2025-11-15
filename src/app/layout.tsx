@@ -6,9 +6,6 @@ import { FirebaseClientProvider } from '@/firebase';
 export const metadata: Metadata = {
   title: 'Ascend Peptides',
   description: 'Unlock your potential with Ascend Peptides. Premium health and wellness solutions.',
-  icons: {
-    icon: 'https://i.imgur.com/4O0snwm.png',
-  },
 };
 
 export default function RootLayout({
