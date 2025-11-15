@@ -53,9 +53,10 @@ service cloud.firestore {
      * @description Controls access to admin role documents.
      * Users can read their own admin status, but cannot write to it.
      * Writes should be done via a trusted server or the Firebase Console.
+     * The `get` rule is `if isSignedIn()` to allow cross-service security rules (like Storage rules) to check for admin status.
      */
     match /roles_admin/{uid} {
-      allow get: if isSignedIn() && isOwner(uid);
+      allow get: if isSignedIn();
       allow list, create, update, delete: if false;
     }
 
