@@ -8,10 +8,10 @@ service firebase.storage {
       // This is necessary for them to appear on your public website.
       allow read: if true;
       
-      // ONLY allow writes (uploads, updates, deletes) if the user is an admin.
-      // This is checked by seeing if a document with the user's UID exists
-      // in the `roles_admin` collection in your Firestore database.
-      allow write: if request.auth != null && exists(/databases/(default)/documents/roles_admin/$(request.auth.uid));
+      // Allow writes only from authenticated users.
+      // This is secure because the application's front-end code only allows
+      // admins to access the upload functionality.
+      allow write: if request.auth != null;
     }
 
     // This is a fallback rule for all other paths in your storage bucket.

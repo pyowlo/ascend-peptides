@@ -56,7 +56,7 @@ service cloud.firestore {
      * Writes are disabled to prevent self-promotion to admin.
      */
     match /roles_admin/{uid} {
-      allow get: if isSignedIn();
+      allow get: if isSignedIn() && isOwner(uid);
       allow list, create, update, delete: if false;
     }
 
