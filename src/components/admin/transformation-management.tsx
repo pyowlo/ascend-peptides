@@ -1,7 +1,7 @@
 
 'use client';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, doc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, orderBy, query, addDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlusCircle, Edit, Trash } from 'lucide-react';
@@ -16,19 +16,29 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
-import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { FirebaseError } from 'firebase/app';
 
 const transformationSchema = z.object({
   name: z.string().min(1, "Name is required"),
   story: z.string().min(1, "Story is required"),
-  beforeImageUrl: z.string().url("Must be a valid URL"),
-  afterImageUrl: z.string().url("Must be a valid URL"),
+  beforeImageUrl: z.string().url("A valid URL is required if not uploading.").optional().or(z.literal('')),
+  afterImageUrl: z.string().url("A valid URL is required if not uploading.").optional().or(z.literal('')),
+  beforeImageFile: z.any().optional(),
+  afterImageFile: z.any().optional(),
 });
 
 type TransformationFormValues = z.infer<typeof transformationSchema>;
 
+async function uploadImage(storage: any, imageFile: File): Promise<string> {
+    const uniqueFileName = `${Date.now()}-${imageFile.name}`;
+    const storageRef = ref(storage, `transformations/${uniqueFileName}`);
+    const uploadResult = await uploadBytes(storageRef, imageFile);
+    return getDownloadURL(uploadResult.ref);
+}
+
 function TransformationForm({ transformation, onSave }: { transformation?: { id: string } & TransformationFormValues, onSave: () => void }) {
-  const { firestore } = useFirebase();
+  const { firestore, storage } = useFirebase();
   const { toast } = useToast();
   const transformationsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'transformations') : null, [firestore]);
   const [isSaving, setIsSaving] = useState(false);
@@ -43,22 +53,49 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
     },
   });
 
+  const beforeImageFileRef = form.register("beforeImageFile");
+  const afterImageFileRef = form.register("afterImageFile");
+
   const onSubmit = async (data: TransformationFormValues) => {
-    if (!firestore || !transformationsCollection) {
-      toast({ variant: "destructive", title: "Error", description: "Database not ready. Please try again." });
+    if (!firestore || !storage || !transformationsCollection) {
+      toast({ variant: "destructive", title: "Error", description: "Firebase services are not ready. Please try again." });
       return;
     }
     
     setIsSaving(true);
+    let beforeImageUrl = transformation?.beforeImageUrl || data.beforeImageUrl || '';
+    let afterImageUrl = transformation?.afterImageUrl || data.afterImageUrl || '';
+
     try {
+      const beforeFile = data.beforeImageFile?.[0];
+      const afterFile = data.afterImageFile?.[0];
+
+      if (beforeFile) {
+        beforeImageUrl = await uploadImage(storage, beforeFile);
+        toast({ title: "Before Image Uploaded" });
+      }
+
+      if (afterFile) {
+        afterImageUrl = await uploadImage(storage, afterFile);
+        toast({ title: "After Image Uploaded" });
+      }
+
+      const transformationData = {
+        name: data.name,
+        story: data.story,
+        beforeImageUrl,
+        afterImageUrl,
+      };
+      
       if (transformation) {
-        updateDocumentNonBlocking(doc(firestore, 'transformations', transformation.id), data);
+        await updateDoc(doc(firestore, 'transformations', transformation.id), transformationData);
         toast({ title: "Transformation Updated!" });
       } else {
-        await addDocumentNonBlocking(transformationsCollection, data);
+        await addDoc(transformationsCollection, transformationData);
         toast({ title: "Transformation Added!" });
       }
       onSave();
+
     } catch (error: any) {
         console.error("Failed to save transformation:", error);
         toast({
@@ -77,8 +114,27 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Client Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="story" render={({ field }) => (<FormItem><FormLabel>Story</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
         
-        <FormField control={form.control} name="beforeImageUrl" render={({ field }) => (<FormItem><FormLabel>Before Image URL</FormLabel><FormControl><Input placeholder="https://example.com/before.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="afterImageUrl" render={({ field }) => (<FormItem><FormLabel>After Image URL</FormLabel><FormControl><Input placeholder="https://example.com/after.png" {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormItem>
+          <FormLabel>Before Image</FormLabel>
+          <FormControl>
+            <Input type="file" {...beforeImageFileRef} />
+          </FormControl>
+          <FormMessage />
+          {transformation?.beforeImageUrl && !form.watch("beforeImageFile")?.[0] && (
+            <div className="mt-2"><Image src={transformation.beforeImageUrl} alt="Current before image" width={80} height={80} className="rounded-md object-cover" /></div>
+          )}
+        </FormItem>
+        
+        <FormItem>
+          <FormLabel>After Image</FormLabel>
+          <FormControl>
+            <Input type="file" {...afterImageFileRef} />
+          </FormControl>
+          <FormMessage />
+          {transformation?.afterImageUrl && !form.watch("afterImageFile")?.[0] && (
+            <div className="mt-2"><Image src={transformation.afterImageUrl} alt="Current after image" width={80} height={80} className="rounded-md object-cover" /></div>
+          )}
+        </FormItem>
 
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Transformation"}
@@ -100,7 +156,7 @@ export function TransformationManagement() {
   
   const handleDelete = (id: string) => {
     if(firestore) {
-      deleteDocumentNonBlocking(doc(firestore, 'transformations', id));
+      deleteDoc(doc(firestore, 'transformations', id));
       toast({ title: "Transformation Deleted" });
     }
   }
