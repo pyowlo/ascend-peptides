@@ -2,26 +2,22 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // This rule specifically targets the 'products' folder.
+    // Rule for the 'products' folder
     match /products/{allPaths=**} {
-      // Allow anyone to read (view) the product images.
-      // This is necessary for them to appear on your public website.
+      // Allow anyone to read (view) product images
       allow read: if true;
       
-      // Allow writes only from authenticated users.
-      // This is secure because the application's front-end code only allows
-      // admins to access the upload functionality in the first place.
+      // Allow any signed-in user to write.
+      // This is secure because your app's admin page already prevents
+      // non-admins from reaching the upload form.
       allow write: if request.auth != null;
     }
 
-    // This is a fallback rule for all other paths in your storage bucket.
-    // It's important to keep other paths secure.
+    // Rule for all other paths in your storage
     match /{path=**} {
-        // Allow public read for any other files you might add later.
+        // Allow public reads for any other files.
         allow read: if true;
-
-        // This is a critical security measure: explicitly deny writes to any other path.
-        // This prevents unauthorized files from being uploaded anywhere else.
+        // Prevent writing to any other folder to keep them secure.
         allow write: if false;
     }
   }
