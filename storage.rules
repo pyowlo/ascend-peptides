@@ -10,7 +10,7 @@ service firebase.storage {
       
       // Allow writes only from authenticated users.
       // This is secure because the application's front-end code only allows
-      // admins to access the upload functionality.
+      // admins to access the upload functionality in the first place.
       allow write: if request.auth != null;
     }
 
