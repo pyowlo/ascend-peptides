@@ -22,8 +22,8 @@ import { FirebaseError } from 'firebase/app';
 const transformationSchema = z.object({
   name: z.string().min(1, "Name is required"),
   story: z.string().min(1, "Story is required"),
-  beforeImageUrl: z.string().url("A valid URL is required if not uploading.").optional().or(z.literal('')),
-  afterImageUrl: z.string().url("A valid URL is required if not uploading.").optional().or(z.literal('')),
+  beforeImageUrl: z.string().url("Please enter a valid URL.").optional().or(z.literal('')),
+  afterImageUrl: z.string().url("Please enter a valid URL.").optional().or(z.literal('')),
   beforeImageFile: z.any().optional(),
   afterImageFile: z.any().optional(),
 });
@@ -70,14 +70,25 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
       const beforeFile = data.beforeImageFile?.[0];
       const afterFile = data.afterImageFile?.[0];
 
+      // Prioritize file upload over URL input
       if (beforeFile) {
         beforeImageUrl = await uploadImage(storage, beforeFile);
         toast({ title: "Before Image Uploaded" });
+      } else if (data.beforeImageUrl) {
+        beforeImageUrl = data.beforeImageUrl;
       }
 
       if (afterFile) {
         afterImageUrl = await uploadImage(storage, afterFile);
         toast({ title: "After Image Uploaded" });
+      } else if (data.afterImageUrl) {
+        afterImageUrl = data.afterImageUrl;
+      }
+
+      if (!beforeImageUrl || !afterImageUrl) {
+        toast({ variant: "destructive", title: "Missing Images", description: "Please provide both a 'before' and 'after' image via upload or URL." });
+        setIsSaving(false);
+        return;
       }
 
       const transformationData = {
@@ -114,27 +125,38 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Client Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         <FormField control={form.control} name="story" render={({ field }) => (<FormItem><FormLabel>Story</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
         
-        <FormItem>
-          <FormLabel>Before Image</FormLabel>
-          <FormControl>
-            <Input type="file" {...beforeImageFileRef} />
-          </FormControl>
-          <FormMessage />
-          {transformation?.beforeImageUrl && !form.watch("beforeImageFile")?.[0] && (
-            <div className="mt-2"><Image src={transformation.beforeImageUrl} alt="Current before image" width={80} height={80} className="rounded-md object-cover" /></div>
-          )}
-        </FormItem>
+        <div className="space-y-2 p-3 border rounded-md">
+            <h4 className="text-sm font-medium">Before Image</h4>
+            <FormField control={form.control} name="beforeImageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} placeholder="https://example.com/before.jpg" /></FormControl><FormMessage /></FormItem>)} />
+            <p className="text-xs text-center text-muted-foreground">OR</p>
+            <FormItem>
+              <FormLabel>Upload File</FormLabel>
+              <FormControl>
+                <Input type="file" {...beforeImageFileRef} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+             {transformation?.beforeImageUrl && !form.watch("beforeImageFile")?.[0] && (
+                <div className="mt-2"><p className="text-xs mb-1">Current:</p><Image src={transformation.beforeImageUrl} alt="Current before image" width={80} height={80} className="rounded-md object-cover" /></div>
+            )}
+        </div>
         
-        <FormItem>
-          <FormLabel>After Image</FormLabel>
-          <FormControl>
-            <Input type="file" {...afterImageFileRef} />
-          </FormControl>
-          <FormMessage />
-          {transformation?.afterImageUrl && !form.watch("afterImageFile")?.[0] && (
-            <div className="mt-2"><Image src={transformation.afterImageUrl} alt="Current after image" width={80} height={80} className="rounded-md object-cover" /></div>
-          )}
-        </FormItem>
+        <div className="space-y-2 p-3 border rounded-md">
+            <h4 className="text-sm font-medium">After Image</h4>
+            <FormField control={form.control} name="afterImageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} placeholder="https://example.com/after.jpg" /></FormControl><FormMessage /></FormItem>)} />
+            <p className="text-xs text-center text-muted-foreground">OR</p>
+            <FormItem>
+              <FormLabel>Upload File</FormLabel>
+              <FormControl>
+                <Input type="file" {...afterImageFileRef} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+            {transformation?.afterImageUrl && !form.watch("afterImageFile")?.[0] && (
+                <div className="mt-2"><p className="text-xs mb-1">Current:</p><Image src={transformation.afterImageUrl} alt="Current after image" width={80} height={80} className="rounded-md object-cover" /></div>
+            )}
+        </div>
+
 
         <Button type="submit" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save Transformation"}
@@ -230,3 +252,5 @@ export function TransformationManagement() {
     </Card>
   );
 }
+
+    
