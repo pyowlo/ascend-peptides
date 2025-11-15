@@ -15,10 +15,11 @@ service firebase.storage {
     }
 
     // This is a fallback rule for all other paths in your storage bucket.
+    // It's important to keep other paths secure.
     match /{path=**} {
-        // We need to explicitly allow reads if other public files might exist.
+        // Allow public read for any other files you might add later.
         allow read: if true;
-        
+
         // This is a critical security measure: explicitly deny writes to any other path.
         // This prevents unauthorized files from being uploaded anywhere else.
         allow write: if false;
