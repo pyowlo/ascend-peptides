@@ -37,7 +37,7 @@ export function Footer() {
         </div>
 
         {/* Row 2: Main Information Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="flex flex-wrap justify-center md:justify-between items-start gap-12 md:gap-16">
           {/* Column 1: Pages */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Pages</h3>
@@ -100,7 +100,7 @@ export function Footer() {
 
         {/* Row 3: Copyright */}
         <div className="text-center text-sm text-gray-400">
-          © {new Date().getFullYear() + 1} Ascend Peptides. All Rights Reserved.
+          © {new Date().getFullYear()} Ascend Peptides. All Rights Reserved.
         </div>
 
         {/* Row 4: Final Disclaimer */}
