@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
-import { AscendLogo, TikTok } from "@/components/icons";
+import { AscendFooterLogo, TikTok } from "@/components/icons";
 
 export function Footer() {
   const socialLinks = [
@@ -29,7 +29,7 @@ export function Footer() {
         {/* Row 1: Brand Header */}
         <div className="flex justify-between items-center">
           <Link href="/" className="flex items-center font-bold text-lg -ml-4">
-            <AscendLogo width={200} height={70} />
+            <AscendFooterLogo width={200} height={70} />
           </Link>
           <p className="hidden md:block text-lg font-light tracking-wide">
             Elevate Your Wellness.

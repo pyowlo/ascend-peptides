@@ -8,6 +8,21 @@ export function AscendLogo(props: SVGProps<SVGSVGElement> & { width?: number; he
   return (
     <div style={{ width, height }} className={cn("relative", className)} {...rest}>
       <Image
+        src="https://i.imgur.com/4O0snwm.png"
+        alt="Ascend Peptides Logo"
+        fill
+        sizes={`${width}px`}
+        className="object-contain"
+      />
+    </div>
+  );
+}
+
+export function AscendFooterLogo(props: SVGProps<SVGSVGElement> & { width?: number; height?: number; }) {
+  const { width = 24, height = 24, className, ...rest } = props;
+  return (
+    <div style={{ width, height }} className={cn("relative", className)} {...rest}>
+      <Image
         src="https://i.imgur.com/34iIo1p.png"
         alt="Ascend Peptides Logo"
         fill
