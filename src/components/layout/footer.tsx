@@ -25,10 +25,10 @@ export function Footer() {
 
   return (
     <footer className="bg-brand-dark text-white">
-      <div className="container py-12 md:py-16 space-y-10">
+      <div className="py-12 md:py-16 space-y-10 px-4 sm:px-6 lg:px-8">
         {/* Row 1: Brand Header */}
         <div className="flex justify-between items-center">
-          <Link href="/" className="flex items-center font-bold text-lg">
+          <Link href="/" className="flex items-center font-bold text-lg -ml-4">
             <AscendLogo width={200} height={70} />
           </Link>
           <p className="hidden md:block text-lg font-light tracking-wide">
