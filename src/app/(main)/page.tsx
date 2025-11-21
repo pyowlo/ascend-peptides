@@ -81,12 +81,12 @@ export default function Home() {
       <Link href={`/products/${product.id}`} className="h-full flex">
         <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
           {product.image ? (
-            <div className="relative aspect-video overflow-hidden rounded-t-lg">
+            <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary p-4">
                 <Image 
                   src={product.image} 
                   alt={product.name}
                   fill
-                  className="object-cover rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
+                  className="object-contain rounded-t-lg transition-transform duration-500 ease-in-out group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
             </div>
@@ -239,12 +239,12 @@ export default function Home() {
       </section>
 
       {/* Featured Products Section */}
-      <section className="py-16 md:py-24 bg-secondary">
+      <section className="py-16 md:py-24 bg-brand-dark text-white ">
         <div className="container">
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Featured Peptides</h2>
-              <p className="text-muted-foreground text-lg mt-4">
+              <p className="text-muted-foreground text-lg mt-4 text-white ">
                 Targeted formulations to help you achieve your specific wellness goals.
               </p>
             </div>
