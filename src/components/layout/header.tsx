@@ -47,7 +47,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-md">
       <div className="flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <AscendLogo width={200} height={70} />
+          <AscendLogo width={100} height={40} />
         </Link>
         
         {isClient && (

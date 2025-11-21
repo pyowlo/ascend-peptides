@@ -85,7 +85,7 @@ export function Footer() {
 
           {/* Column 4: Follow Us */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
+            <h3 className="font-semibold text-lg mb-4 justify-center "> Follow Us</h3>
             <div className="flex gap-4">
               {socialLinks.map((social) => (
                 <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
