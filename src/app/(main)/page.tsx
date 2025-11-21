@@ -239,12 +239,12 @@ export default function Home() {
       </section>
 
       {/* Featured Products Section */}
-      <section className="py-16 md:py-24 bg-brand-dark text-white ">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="container">
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Featured Peptides</h2>
-              <p className="text-muted-foreground text-lg mt-4 text-white ">
+              <p className="text-muted-foreground text-lg mt-4">
                 Targeted formulations to help you achieve your specific wellness goals.
               </p>
             </div>
