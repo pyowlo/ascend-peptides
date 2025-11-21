@@ -25,7 +25,7 @@ export function Footer() {
 
   return (
     <footer className="bg-brand-dark text-white">
-      <div className="py-12 md:py-16 space-y-10 px-4 sm:px-6 lg:px-8">
+      <div className="container py-12 md:py-16 space-y-10">
         {/* Row 1: Brand Header */}
         <div className="flex justify-between items-center">
           <Link href="/" className="flex items-center font-bold text-lg -ml-4">
