@@ -28,7 +28,7 @@ export function Footer() {
       <div className="container py-12 md:py-16 space-y-10">
         {/* Row 1: Brand Header */}
         <div className="flex justify-between items-center">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+          <Link href="/" className="flex items-center font-bold text-lg">
             <AscendLogo width={200} height={70} />
           </Link>
           <p className="hidden md:block text-lg font-light tracking-wide">

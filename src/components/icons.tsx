@@ -12,7 +12,7 @@ export function AscendLogo(props: SVGProps<SVGSVGElement> & { width?: number; he
         alt="Ascend Peptides Logo"
         fill
         sizes={`${width}px`}
-        className="object-contain"
+        className="object-cover object-left"
       />
     </div>
   );
