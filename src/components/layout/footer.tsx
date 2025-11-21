@@ -37,7 +37,7 @@ export function Footer() {
         </div>
 
         {/* Row 2: Main Information Links */}
-        <div className="flex flex-wrap justify-center md:justify-between items-start gap-12 md:gap-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {/* Column 1: Pages */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Pages</h3>
@@ -84,9 +84,9 @@ export function Footer() {
           </div>
 
           {/* Column 4: Follow Us */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4 justify-center "> Follow Us</h3>
-            <div className="flex gap-4">
+          <div className="flex flex-col items-center">
+            <h3 className="font-semibold text-lg mb-4"> Follow Us</h3>
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
                   <social.icon className="h-6 w-6 text-gray-400 hover:text-white transition-colors hover:scale-110 hover:-rotate-12 duration-300 ease-in-out" />
