@@ -79,6 +79,7 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        '4xl': '2.5rem', // 40px
       },
       keyframes: {
         'accordion-down': {

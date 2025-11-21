@@ -6,7 +6,7 @@ import { AscendLogo, TikTok } from "@/components/icons";
 export function Footer() {
   const socialLinks = [
     { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/people/AscendOfficial/61580270062079/" },
-    { name: "Instagram", icon: Instagram, href: "#" },
+    { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/_ascendofficial/" },
     { name: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" },
   ];
 
@@ -24,8 +24,8 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-brand-dark text-white">
-      <div className="container py-12 md:py-16 space-y-10">
+    <footer className="bg-brand-dark text-white rounded-t-4xl">
+      <div className="container py-12 md:py-16 space-y-10 ">
         {/* Row 1: Brand Header */}
         <div className="flex justify-between items-center">
           <Link href="/" className="flex items-center font-bold text-lg -ml-4">
