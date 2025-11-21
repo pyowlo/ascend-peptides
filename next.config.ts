@@ -61,7 +61,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https--i.imgur.com',
         hostname: 'scontent.cdninstagram.com',
         port: '',
         pathname: '/**',
