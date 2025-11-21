@@ -31,11 +31,7 @@ env:
   - variable: FIREBASE_API_KEY
     value: AIzaSyBWEcxOpb42PBxtWxUNnZ9GiBDcnPA9Dak
   - variable: RESEND_API_KEY
-    value: ''
-    availability:
-      - BUILD
-      - RUNTIME
-    secret: true
+    secret: RESEND_API_KEY
 # The minimum number of instances to run.
 minInstances: 0
 # The maximum number of instances to run.
