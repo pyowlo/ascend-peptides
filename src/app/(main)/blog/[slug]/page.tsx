@@ -1,3 +1,4 @@
+
 'use client';
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -76,7 +77,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         
         <AnimateOnScroll delay={200}>
           <div
-            className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto prose-p:text-justify"
+            className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto text-justify"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </AnimateOnScroll>

@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
@@ -44,7 +45,7 @@ export default function AboutPage() {
           </AnimateOnScroll>
         )}
 
-        <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8 prose-p:text-justify">
+        <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
             <section>
                 <div className="flex items-center gap-4 mb-4">
                     <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
