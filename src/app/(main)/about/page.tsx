@@ -131,7 +131,7 @@ export default function AboutPage() {
             </AnimateOnScroll>
         </div>
       </div>
-      <div className="container py-27 md:py-27 max-w-4xl mx-auto">
+      <div className="container py-30 md:py-30 max-w-4xl mx-auto">
         <AnimateOnScroll>
              <section className="text-center pt-12">
                 <h2 className="text-3xl font-headline font-semibold">Begin Your Journey</h2>
