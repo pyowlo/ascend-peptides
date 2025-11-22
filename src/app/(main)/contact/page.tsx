@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact-form";
 import { Mail, Phone, Clock, FileText, Facebook, Instagram } from "lucide-react";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import Link from "next/link";
+import { TikTok } from "@/components/icons";
 
 export default function ContactPage() {
   return (
@@ -43,10 +44,16 @@ export default function ContactPage() {
                         AscendOfficial
                     </Link>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 mb-3">
                     <Instagram className="h-5 w-5" />
                      <Link href="https://www.instagram.com/_ascendofficial/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                         @_ascendofficial
+                    </Link>
+                </div>
+                <div className="flex items-center gap-4">
+                    <TikTok className="h-5 w-5" />
+                     <Link href="https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        @ascendofficialph
                     </Link>
                 </div>
               </div>
