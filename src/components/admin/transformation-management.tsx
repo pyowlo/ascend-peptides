@@ -21,7 +21,8 @@ import { FirebaseError } from 'firebase/app';
 
 const transformationSchema = z.object({
   name: z.string().min(1, "Name is required"),
-  story: z.string().min(1, "Story is required"),
+  story_short: z.string().min(1, "Short story is required for the homepage."),
+  story_long: z.string().min(1, "Long story is required for the detail page."),
   beforeImageUrl: z.string().url("Please enter a valid URL.").optional().or(z.literal('')),
   afterImageUrl: z.string().url("Please enter a valid URL.").optional().or(z.literal('')),
   beforeImageFile: z.any().optional(),
@@ -46,7 +47,8 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
     resolver: zodResolver(transformationSchema),
     defaultValues: transformation || { 
       name: "", 
-      story: "", 
+      story_short: "",
+      story_long: "",
       beforeImageUrl: "", 
       afterImageUrl: "",
     },
@@ -87,7 +89,8 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
 
       const transformationData = {
         name: data.name,
-        story: data.story,
+        story_short: data.story_short,
+        story_long: data.story_long,
         beforeImageUrl,
         afterImageUrl,
       };
@@ -131,7 +134,8 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[80vh] overflow-y-auto p-1">
         <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Client Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-        <FormField control={form.control} name="story" render={({ field }) => (<FormItem><FormLabel>Story</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="story_short" render={({ field }) => (<FormItem><FormLabel>Short Story (for homepage)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+        <FormField control={form.control} name="story_long" render={({ field }) => (<FormItem><FormLabel>Long Story (for detail page)</FormLabel><FormControl><Textarea {...field} className="min-h-[150px]" /></FormControl><FormMessage /></FormItem>)} />
         
         <div className="space-y-2 p-3 border rounded-md">
             <h4 className="text-sm font-medium">Before Image</h4>

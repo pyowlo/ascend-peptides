@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "BlogPost": {
@@ -53,9 +54,13 @@
           "type": "string",
           "description": "Name of the client."
         },
-        "story": {
+        "story_short": {
           "type": "string",
-          "description": "The client's transformation story."
+          "description": "A short summary of the story for homepage previews."
+        },
+        "story_long": {
+          "type": "string",
+          "description": "The full, detailed transformation story for the detail page."
         },
         "beforeImageUrl": {
           "type": "string",
@@ -70,7 +75,8 @@
       },
       "required": [
         "name",
-        "story",
+        "story_short",
+        "story_long",
         "beforeImageUrl",
         "afterImageUrl"
       ]

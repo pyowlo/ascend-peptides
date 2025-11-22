@@ -268,7 +268,7 @@ export default function Home() {
                 {transformations.slice(0, 3).map((testimonial) => (
                   <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
-                      <TransformationCard testimonial={testimonial} />
+                      <TransformationCard testimonial={testimonial} isHomePage={true} />
                     </div>
                   </CarouselItem>
                 ))}

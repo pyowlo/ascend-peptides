@@ -1,10 +1,13 @@
+
 'use client';
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { Button } from "./ui/button";
+import Link from "next/link";
 
-export const TransformationCard = ({ testimonial }: { testimonial: any }) => {
+export const TransformationCard = ({ testimonial, isHomePage = false }: { testimonial: any, isHomePage?: boolean }) => {
   const [isAfter, setIsAfter] = useState(false);
 
   useEffect(() => {
@@ -41,8 +44,15 @@ export const TransformationCard = ({ testimonial }: { testimonial: any }) => {
         )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
-        <p className="text-muted-foreground flex-grow mb-4 text-justify break-words">{testimonial.story}</p>
-        <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
+        <p className="font-bold text-lg text-foreground mb-2">{testimonial.name}</p>
+        <p className="text-muted-foreground flex-grow mb-4 text-justify break-words">
+          {isHomePage ? testimonial.story_short : testimonial.story_long}
+        </p>
+        {isHomePage && (
+          <Button asChild variant="outline" className="mt-auto">
+             <Link href={`/transformations/${testimonial.id}`}>View Transformation</Link>
+          </Button>
+        )}
       </CardContent>
     </Card>
   );
