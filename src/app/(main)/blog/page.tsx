@@ -32,7 +32,7 @@ export default function BlogPage() {
            const imageUrl = post.imageUrl;
            return (
             <AnimateOnScroll key={post.slug} delay={index * 100}>
-              <Card className="flex flex-col md:flex-row hover:shadow-lg transition-shadow duration-300 group h-full">
+              <Card className="flex flex-col md:flex-row shadow-subtle hover:shadow-subtle-hover transition-shadow duration-300 group h-full">
                 {imageUrl && (
                   <div className="relative md:w-1/3 aspect-video md:aspect-auto overflow-hidden rounded-t-lg md:rounded-l-lg md:rounded-t-none">
                     <Link href={`/blog/${post.slug}`}>

@@ -18,7 +18,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
+        body: ['Open Sans', 'sans-serif'],
         headline: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
@@ -108,6 +108,10 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'kenburns': 'kenburns 15s ease-out infinite alternate both',
       },
+      boxShadow: {
+        'subtle': '0 4px 12px 0 rgba(0, 0, 0, 0.05)',
+        'subtle-hover': '0 6px 16px 0 rgba(0, 0, 0, 0.08)',
+      }
     },
   },
   plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],

@@ -31,7 +31,7 @@ export default function ProductsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => (
             <AnimateOnScroll key={product.id} delay={index * 100}>
-              <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
+              <Card className="flex flex-col shadow-subtle hover:shadow-subtle-hover transition-shadow duration-300 group h-full">
                 <div className="relative aspect-square overflow-hidden rounded-t-lg bg-brand-dark flex items-center justify-center p-4">
                   {product.image ? (
                       <Image 
