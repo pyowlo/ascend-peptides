@@ -173,7 +173,7 @@ export default function Home() {
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
               
                   <Image
-                      src="/image/boy about us.png"
+                      src="https://i.imgur.com/02xUwfl.jpeg"
                       alt="A clean, modern laboratory with scientific equipment."
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
@@ -193,7 +193,7 @@ export default function Home() {
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
               
                   <Image
-                      src="https://i.imgur.com/L3TOqYD.jpeg"
+                      src="https://i.imgur.com/cOi2gvp.jpeg"
                       alt="A close-up shot of a researcher handling a petri dish in a lab."
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
