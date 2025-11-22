@@ -40,9 +40,9 @@ export function Footer() {
         <div className="border-t border-white/20" />
         
         {/* Middle Section: Links */}
-        <div className="grid grid-cols-1 md:grid-cols-10 gap-8 py-8">
+        <div className="flex justify-between items-start py-8">
             {/* Pages & Learn Links */}
-            <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
                 <div>
                     <h3 className="font-semibold text-sm text-gray-400 mb-4">Pages</h3>
                     <ul className="space-y-3">
@@ -70,7 +70,7 @@ export function Footer() {
             </div>
 
             {/* Contact Info */}
-            <div className="md:col-span-3">
+            <div>
                 <h3 className="font-semibold text-sm text-gray-400 mb-4">Contact Us</h3>
                 <ul className="space-y-3">
                     <li>
