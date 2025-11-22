@@ -130,7 +130,7 @@ export default function Home() {
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
-            <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto text-justify">
+            <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
               Harness the power of research-backed peptides to rewrite your story of health and wellness.
             </p>
           </AnimateOnScroll>
