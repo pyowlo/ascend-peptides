@@ -162,8 +162,7 @@ export default function Home() {
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">What Do Peptides Do To Your Body?</h2>
               <p className="text-black text-lg text-justify">
-                Peptides are small proteins that act as powerful messengers, telling your cells what to do. They can signal your body to accelerate healing, burn fat, build muscle, and even rejuvenate your skin. Our peptides help optimize these crucial conversations within your body.
-              </p>
+                Peptides are small proteins that act as powerful messengers, telling your cells what to do. They can signal your body to accelerate healing, burn fat, build muscle, and even trigger cellular repair for reverse aging. Our peptides help optimize these crucial conversations within your body, promoting longevity and sustained youthful vitality.              </p>
               <ul className="space-y-4">
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
