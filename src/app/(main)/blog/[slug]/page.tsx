@@ -76,7 +76,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         
         <AnimateOnScroll delay={200}>
           <div
-            className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto"
+            className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto prose-p:text-justify"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </AnimateOnScroll>

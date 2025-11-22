@@ -49,7 +49,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                         <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">{product.name}</h1>
                         <h3 className="text-xl text-black font-semibold">{product.subtitle}</h3>
                         
-                        <div className="prose dark:prose-invert lg:prose-lg max-w-none text-black">
+                        <div className="prose dark:prose-invert lg:prose-lg max-w-none text-black prose-p:text-justify">
                             <p>{product.description_long}</p>
                         </div>
                         
