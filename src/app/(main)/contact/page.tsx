@@ -41,19 +41,19 @@ export default function ContactPage() {
                 <div className="flex items-center gap-4 mb-3">
                     <Facebook className="h-5 w-5" />
                     <Link href="https://www.facebook.com/people/AscendOfficial/61580270062079/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        AscendOfficial
+                        Ascend Official
                     </Link>
                 </div>
                 <div className="flex items-center gap-4 mb-3">
                     <Instagram className="h-5 w-5" />
                      <Link href="https://www.instagram.com/_ascendofficial/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        @_ascendofficial
+                      Ascend Official
                     </Link>
                 </div>
                 <div className="flex items-center gap-4">
                     <TikTok className="h-5 w-5" />
                      <Link href="https://www.tiktok.com/@ascendofficialph?_r=1&_t=ZS-91IBCDG5M81" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        @ascendofficialph
+                      Ascend Official
                     </Link>
                 </div>
               </div>
