@@ -51,8 +51,8 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-4">
                     <Instagram className="h-5 w-5" />
-                     <Link href="#" className="hover:underline">
-                        @YourInstagramHandle
+                     <Link href="https://www.instagram.com/_ascendofficial/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        @_ascendofficial
                     </Link>
                 </div>
               </div>
