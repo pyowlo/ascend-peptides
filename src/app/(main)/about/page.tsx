@@ -87,7 +87,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-                <h2 className="text-3xl font-headline font-semibold">Our Unwavering Promise to You</h2>
+                <h2 className="text-3xl font-headline font-semibold text-left">Our Unwavering Promise to You</h2>
                 <p>
                 In an industry where quality is everything, our promise is our foundation. It is a three-part commitment to you.
                 </p>
