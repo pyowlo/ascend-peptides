@@ -40,7 +40,7 @@ export function Footer() {
         <div className="border-t border-white/20" />
         
         {/* Middle Section: Links */}
-        <div className="flex flex-col md:flex-row md:justify-between items-start py-8 gap-10 md:gap-4">
+        <div className="flex flex-col md:flex-row md:justify-between items-start py-8 gap-10">
             {/* Wrapper for Pages & Learn Links */}
             <div className="grid grid-cols-2 gap-8 md:flex md:gap-16">
                 <div>
@@ -106,7 +106,7 @@ export function Footer() {
         {/* Final Disclaimer */}
         <div className="text-center text-xs text-gray-500 max-w-4xl mx-auto pt-8">
           <p className="font-semibold">A Note on Wellness:</p>
-          <p>
+          <p className="text-justify">
             All products are for personal wellness use. As with any supplement, we recommend you consult with your healthcare professional to see if our products are a good fit for you.
           </p>
         </div>
