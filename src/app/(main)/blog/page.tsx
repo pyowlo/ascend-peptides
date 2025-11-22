@@ -19,7 +19,7 @@ export default function BlogPage() {
       <AnimateOnScroll>
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">The Ascend Blog</h1>
-          <p className="text-muted-foreground text-lg mt-4">
+          <p className="text-black text-lg mt-4">
             Insights, research, and news from the world of peptide science and wellness.
           </p>
         </div>
