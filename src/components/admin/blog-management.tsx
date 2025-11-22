@@ -63,19 +63,16 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
     try {
         const imageFile = data.imageFile?.[0];
         
-        // Prioritize file upload over URL
         if (imageFile) {
             const uniqueFileName = `${Date.now()}-${imageFile.name}`;
             const storageRef = ref(storage, `blog_posts/${uniqueFileName}`);
             const uploadResult = await uploadBytes(storageRef, imageFile);
             imageUrl = await getDownloadURL(uploadResult.ref);
             toast({ title: "Image Uploaded", description: "Blog post image saved to Storage." });
-        } else if (data.imageUrl) {
-            imageUrl = data.imageUrl;
         }
 
         const postData = { ...data, imageUrl };
-        delete postData.imageFile; // Don't save the file object to Firestore
+        delete postData.imageFile; 
 
         if (post) {
             await updateDoc(doc(firestore, 'blog_posts', post.id), postData);
@@ -123,7 +120,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
         
         <div className="space-y-2 p-3 border rounded-md">
             <h4 className="text-sm font-medium">Post Image</h4>
-            <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} placeholder="https://example.com/image.jpg" /></FormControl><FormMessage /></FormItem>)} />
+            <FormField control={form.control} name="imageUrl" render={({ field }) => (<FormItem><FormLabel>Image URL (optional)</FormLabel><FormControl><Input {...field} placeholder="https://example.com/image.jpg" /></FormControl><FormMessage /></FormItem>)} />
             <p className="text-xs text-center text-muted-foreground">OR</p>
             <FormItem>
               <FormLabel>Upload File</FormLabel>
@@ -223,3 +220,5 @@ export function BlogManagement() {
     </Card>
   );
 }
+
+    
