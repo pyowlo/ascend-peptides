@@ -7,7 +7,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { Badge } from "@/components/ui/badge";
-import { use } from "react";
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
     const { firestore } = useFirebase();
@@ -15,7 +14,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     const productRef = useMemoFirebase(() => {
         if (!firestore || !params.id) return null;
         return doc(firestore, 'products', params.id);
-    }, [firestore, params]);
+    }, [firestore, params.id]);
 
     const { data: product, isLoading } = useDoc(productRef);
 

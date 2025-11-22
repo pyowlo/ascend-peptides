@@ -40,9 +40,9 @@ export function Footer() {
         <div className="border-t border-white/20" />
         
         {/* Middle Section: Links */}
-        <div className="flex flex-col md:flex-row justify-between items-start py-8 gap-10 md:gap-4">
-            {/* Pages & Learn Links */}
-            <div className="grid grid-cols-2 gap-8 w-full md:w-auto">
+        <div className="flex flex-col md:flex-row md:justify-between items-start py-8 gap-10 md:gap-4">
+            {/* Wrapper for Pages & Learn Links */}
+            <div className="grid grid-cols-2 gap-8 md:flex md:gap-16">
                 <div>
                     <h3 className="font-semibold text-sm text-gray-400 mb-4">Pages</h3>
                     <ul className="space-y-3">
