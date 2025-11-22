@@ -52,7 +52,7 @@ const TransformationCard = ({ testimonial }: { testimonial: any }) => {
         )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
-        <p className="text-muted-foreground flex-grow mb-4 text-justify">{testimonial.story}</p>
+        <p className="text-muted-foreground flex-grow mb-4 text-justify break-words">{testimonial.story}</p>
         <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
       </CardContent>
     </Card>
