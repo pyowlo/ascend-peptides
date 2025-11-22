@@ -11,53 +11,9 @@ import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import React, { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
+import React from "react";
 import Autoplay from "embla-carousel-autoplay";
-
-const TransformationCard = ({ testimonial }: { testimonial: any }) => {
-  const [isAfter, setIsAfter] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAfter(prev => !prev);
-    }, 3000); // Swap every 3 seconds
-
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <Card className="flex flex-col shadow-subtle hover:shadow-subtle-hover transition-shadow duration-300 group h-full">
-      <div className="relative aspect-square overflow-hidden rounded-t-lg">
-        {testimonial.beforeImageUrl && testimonial.afterImageUrl && (
-          <>
-            <Image
-              src={testimonial.beforeImageUrl}
-              alt={`Before transformation for ${testimonial.name}`}
-              fill
-              className="object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-            <Image
-              src={testimonial.afterImageUrl}
-              alt={`After transformation for ${testimonial.name}`}
-              fill
-              className={cn(
-                "object-cover rounded-t-lg transition-opacity duration-1000 ease-in-out",
-                isAfter ? "opacity-100" : "opacity-0"
-              )}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-          </>
-        )}
-      </div>
-      <CardContent className="flex-grow flex flex-col p-6">
-        <p className="text-muted-foreground flex-grow mb-4 text-justify break-words">{testimonial.story}</p>
-        <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
-      </CardContent>
-    </Card>
-  );
-};
+import { TransformationCard } from "@/components/transformation-card";
 
 
 export default function Home() {
@@ -309,7 +265,7 @@ export default function Home() {
               className="w-full"
             >
               <CarouselContent>
-                {transformations.map((testimonial) => (
+                {transformations.slice(0, 3).map((testimonial) => (
                   <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
                       <TransformationCard testimonial={testimonial} />
@@ -321,6 +277,11 @@ export default function Home() {
               <CarouselNext />
             </Carousel>
           )}
+          <div className="text-center mt-12">
+              <Button asChild size="lg">
+                  <Link href="/transformations">View All Transformations</Link>
+              </Button>
+          </div>
         </div>
       </section>
     </div>
