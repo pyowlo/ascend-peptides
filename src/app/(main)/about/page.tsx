@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <div className="bg-background">
       <div className="bg-brand-dark text-primary-foreground">
-        <div className="container py-4 md:py-2 max-w-4xl mx-auto">
+        <div className="container py-10 md:py-10 max-w-4xl mx-auto">
           <AnimateOnScroll>
             <div className="text-center mb-12">
               <h1 className="text-4xl md:text-5xl font-headline font-bold">
