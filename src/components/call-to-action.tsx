@@ -21,7 +21,7 @@ export function CallToAction({
         <h2 className="text-3xl md:text-4xl font-headline font-bold">
           {title}
         </h2>
-        <p className="text-muted-foreground text-lg mt-4">
+        <p className="text-black text-lg mt-4">
           {description}
         </p>
         <div className="mt-8">
