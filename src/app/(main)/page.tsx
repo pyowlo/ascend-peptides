@@ -245,7 +245,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Featured Peptides</h2>
-              <p className="text-muted-foreground text-lg mt-4 text-justify">
+              <p className="text-muted-foreground text-lg mt-4 text-center">
                 Targeted formulations to help you achieve your specific wellness goals.
               </p>
             </div>
@@ -295,7 +295,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Client Transformations</h2>
-              <p className="text-muted-foreground text-lg mt-4 text-justify">
+              <p className="text-muted-foreground text-lg mt-4 text-center">
                 See the real-world impact of our peptides on health and wellness.
               </p>
             </div>
