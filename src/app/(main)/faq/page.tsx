@@ -110,11 +110,12 @@ export default function FaqPage() {
 
   return (
     <>
+      <div className="bg-brand-dark text-white">
         <div className="container max-w-4xl py-16 md:py-24">
             <AnimateOnScroll>
                 <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-headline font-bold">Frequently Asked Questions</h1>
-                <p className="text-muted-foreground text-lg mt-4">
+                <p className="text-slate-300 text-lg mt-4">
                     Find answers to our most common questions below. If your question is not answered here, please feel free to contact us directly.
                 </p>
                 </div>
@@ -124,9 +125,9 @@ export default function FaqPage() {
             <AnimateOnScroll delay={100}>
                 <Accordion type="single" collapsible className="w-full">
                 {faqs?.map((faq, index) => (
-                    <AccordionItem key={faq.id} value={`item-${index}`}>
-                    <AccordionTrigger className="text-lg text-left">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-base text-muted-foreground space-y-2 text-justify">
+                    <AccordionItem key={faq.id} value={`item-${index}`} className="border-white/20">
+                    <AccordionTrigger className="text-lg text-left hover:no-underline">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-base text-slate-300 space-y-2 text-justify">
                         {faq.answer}
                     </AccordionContent>
                     </AccordionItem>
@@ -134,14 +135,15 @@ export default function FaqPage() {
                 </Accordion>
             </AnimateOnScroll>
         </div>
-        <AnimateOnScroll>
-            <CallToAction
-                title="Have More Questions?"
-                description="Our team is here to support you. Contact us today to learn more about our products or to place your order!"
-                buttonText="Contact Us"
-                buttonLink="/contact"
-            />
-        </AnimateOnScroll>
+      </div>
+      <AnimateOnScroll>
+          <CallToAction
+              title="Have More Questions?"
+              description="Our team is here to support you. Contact us today to learn more about our products or to place your order!"
+              buttonText="Contact Us"
+              buttonLink="/contact"
+          />
+      </AnimateOnScroll>
     </>
   );
 }
