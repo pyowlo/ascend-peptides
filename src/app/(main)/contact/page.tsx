@@ -15,7 +15,7 @@ export default function ContactPage() {
               <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Get in Touch</h1>
               <h3 className="text-xl font-semibold mt-4">We'd love to hear from you.</h3>
               <p className="text-black text-lg mt-2 mb-8 text-justify">
-                Ready to place an order? Have a question about our products or our reseller program? Fill out the form, or contact us directly at +63 956 227 3044 or by messaging us on our social media pages. Our team will get back to you!
+                Ready to place an order? Have a question about our products or our reseller program? Fill out the form, or contact us directly by messaging us on our social media pages. Our team will get back to you!
               </p>
               <ContactForm />
             </div>
@@ -32,12 +32,6 @@ export default function ContactPage() {
                   <Mail className="h-5 w-5" />
                   <a href="mailto:peptides.ascend@gmail.com" className="hover:underline">
                     peptides.ascend@gmail.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-4">
-                  <Phone className="h-5 w-5" />
-                  <a href="tel:+639562273044" className="hover:underline">
-                    +63 956 227 3044
                   </a>
                 </div>
               </div>

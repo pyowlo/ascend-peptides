@@ -76,11 +76,6 @@ export function Footer() {
                         peptides.ascend@gmail.com
                         </a>
                     </li>
-                    <li>
-                        <a href="tel:+639562273044" className="text-gray-200 hover:text-white transition-colors">
-                        +63 956 227 3044
-                        </a>
-                    </li>
                 </ul>
             </div>
         </div>

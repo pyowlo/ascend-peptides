@@ -62,7 +62,6 @@ const faqs = [
           <p>It's easy! We provide personal service. You can place an order by:</p>
           <ul className="list-disc pl-5 mt-2 space-y-2">
             <li>Filling out our <Link href="/contact" className="underline hover:text-primary">Contact Page</Link> form.</li>
-            <li>Calling or texting us at +63 956 227 3044.</li>
             <li>Sending us a direct message on our social media pages. Just let us know what you'd like, and our team will assist you!</li>
           </ul>
         </>
@@ -87,7 +86,7 @@ const faqs = [
     {
       id: "resellers-1",
       question: "I want to become a reseller. How do I start?",
-      answer: <>We'd love to partner with you! Please <Link href="/contact" className="underline hover:text-primary">Contact Us</Link> directly (on our contact page, social media, or at +63 956 227 3044) so we can set up a meeting to discuss the exciting details.</>
+      answer: <>We'd love to partner with you! Please <Link href="/contact" className="underline hover:text-primary">Contact Us</Link> directly (on our contact page or social media) so we can set up a meeting to discuss the exciting details.</>
     },
     {
       id: "resellers-2",
