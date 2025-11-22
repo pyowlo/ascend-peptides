@@ -1,3 +1,4 @@
+
 'use client';
 import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
 import { doc } from "firebase/firestore";
@@ -31,7 +32,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             <AnimateOnScroll>
                 <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
                     {/* Left Column: Image */}
-                    <div className="relative aspect-square bg-secondary rounded-lg shadow-lg flex items-center justify-center p-8 group">
+                    <div className="relative aspect-square bg-brand-dark rounded-lg shadow-lg flex items-center justify-center p-8 group">
                         {product.image && (
                             <Image
                                 src={product.image}

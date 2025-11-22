@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -81,7 +82,7 @@ export default function Home() {
       <Link href={`/products/${product.id}`} className="h-full flex">
         <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group w-full">
           {product.image ? (
-            <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary p-4">
+            <div className="relative aspect-video overflow-hidden rounded-t-lg bg-brand-dark p-4">
                 <Image 
                   src={product.image} 
                   alt={product.name}
@@ -91,7 +92,7 @@ export default function Home() {
                 />
             </div>
           ) : (
-              <div className="relative aspect-video overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center">
+              <div className="relative aspect-video overflow-hidden rounded-t-lg bg-brand-dark flex items-center justify-center">
               </div>
           )}
           <CardHeader>

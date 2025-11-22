@@ -1,3 +1,4 @@
+
 'use client';
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function ProductsPage() {
           {products.map((product, index) => (
             <AnimateOnScroll key={product.id} delay={index * 100}>
               <Card className="flex flex-col hover:shadow-lg transition-shadow duration-300 group h-full">
-                <div className="relative aspect-square overflow-hidden rounded-t-lg bg-secondary flex items-center justify-center p-4">
+                <div className="relative aspect-square overflow-hidden rounded-t-lg bg-brand-dark flex items-center justify-center p-4">
                   {product.image ? (
                       <Image 
                         src={product.image} 
@@ -41,7 +42,7 @@ export default function ProductsPage() {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                   ) : (
-                    <div className="bg-secondary flex items-center justify-center h-full w-full">
+                    <div className="bg-brand-dark flex items-center justify-center h-full w-full">
                       {/* Placeholder */}
                     </div>
                   )}
