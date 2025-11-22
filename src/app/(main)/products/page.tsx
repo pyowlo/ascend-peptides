@@ -52,7 +52,7 @@ export default function ProductsPage() {
                 </CardHeader>
                 <CardContent className="flex flex-col">
                   <p className="text-muted-foreground mb-4 flex-grow">{product.tagline}</p>
-                  <Button asChild className="w-full" variant="secondary">
+                  <Button asChild className="w-full">
                     <Link href={`/products/${product.id}`}>View Details</Link>
                   </Button>
                 </CardContent>
