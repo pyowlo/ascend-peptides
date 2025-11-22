@@ -23,16 +23,11 @@ export default function AboutPage() {
                 everyone deserves the tools to pursue a better, healthier version
                 of themselves.
               </p>
-              <p className="text-slate-300 text-lg mt-4">
-                Our name, "Ascend," was chosen deliberately. It represents our
-                commitment to growth, improvement, and the shared journey of
-                ascending to a new peak of wellness, together.
-              </p>
             </div>
           </AnimateOnScroll>
           
           {aboutUsImage && (
-            <AnimateOnScroll delay={50} className="mb-12">
+            <AnimateOnScroll delay={50} className="mb-8">
               <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg group">
                 <Image
                   src={aboutUsImage.imageUrl}
@@ -45,6 +40,14 @@ export default function AboutPage() {
               </div>
             </AnimateOnScroll>
           )}
+
+          <AnimateOnScroll className="text-center mb-12">
+            <p className="text-slate-300 text-lg mt-4 max-w-2xl mx-auto">
+              Our name, "Ascend," was chosen deliberately. It represents our
+              commitment to growth, improvement, and the shared journey of
+              ascending to a new peak of wellness, together.
+            </p>
+          </AnimateOnScroll>
 
           <AnimateOnScroll delay={100} className="prose prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
               <section>
