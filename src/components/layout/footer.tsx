@@ -26,8 +26,9 @@ export function Footer() {
   return (
     <footer className="bg-brand-dark text-white rounded-t-4xl">
       <div className="container py-12 md:py-16 space-y-10 ">
-        {/* Row 1: Brand Header */}
-        <div className="flex justify-between items-center">
+        
+        {/* Top Row: Brand Header and Tagline */}
+        <div className="flex justify-between items-center pb-8">
           <Link href="/" className="flex items-center font-bold text-lg -ml-4">
             <AscendFooterLogo width={200} height={70} />
           </Link>
@@ -36,75 +37,74 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Row 2: Main Information Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {/* Column 1: Pages */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Pages</h3>
-            <ul className="space-y-2">
-              {pagesLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-gray-300 hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="border-t border-white/20" />
+        
+        {/* Middle Section: Links */}
+        <div className="grid grid-cols-1 md:grid-cols-10 gap-8 py-8">
+            {/* Pages & Learn Links */}
+            <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 className="font-semibold text-sm text-gray-400 mb-4">Pages</h3>
+                    <ul className="space-y-3">
+                    {pagesLinks.map((link) => (
+                        <li key={link.href}>
+                        <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
+                            {link.label}
+                        </Link>
+                        </li>
+                    ))}
+                    </ul>
+                </div>
+                <div>
+                    <h3 className="font-semibold text-sm text-gray-400 mb-4">Learn</h3>
+                    <ul className="space-y-3">
+                    {learnLinks.map((link) => (
+                        <li key={`${link.href}-${link.label}`}>
+                        <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
+                            {link.label}
+                        </Link>
+                        </li>
+                    ))}
+                    </ul>
+                </div>
+            </div>
 
-          {/* Column 2: Learn */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Learn</h3>
-            <ul className="space-y-2">
-              {learnLinks.map((link) => (
-                <li key={`${link.href}-${link.label}`}>
-                  <Link href={link.href} className="text-gray-300 hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Contact Info */}
+            <div className="md:col-span-3">
+                <h3 className="font-semibold text-sm text-gray-400 mb-4">Contact Us</h3>
+                <ul className="space-y-3">
+                    <li>
+                        <a href="mailto:peptides.ascend@gmail.com" className="text-gray-200 hover:text-white transition-colors break-all">
+                        peptides.ascend@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+639562273044" className="text-gray-200 hover:text-white transition-colors">
+                        +63 956 227 3044
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
 
-          {/* Column 3: Contact Us */}
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Contact Us</h3>
-            <ul className="space-y-2">
-              <li>
-                <a href="mailto:peptides.ascend@gmail.com" className="text-gray-300 hover:text-white transition-colors break-all">
-                  peptides.ascend@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+639562273044" className="text-gray-300 hover:text-white transition-colors">
-                  +63 956 227 3044
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="border-t border-white/20" />
 
-          {/* Column 4: Follow Us */}
-          <div className="flex flex-col items-center">
-            <h3 className="font-semibold text-lg mb-4"> Follow Us</h3>
-            <div className="flex gap-3">
+        {/* Bottom Row: Socials & Copyright */}
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 gap-6">
+            <div className="flex gap-4">
               {socialLinks.map((social) => (
-                <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name}>
-                  <social.icon className="h-6 w-6 text-gray-400 hover:text-white transition-colors hover:scale-110 hover:-rotate-12 duration-300 ease-in-out" />
+                <Link key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="p-2 rounded-full border border-gray-600 hover:border-white hover:bg-white/10 transition-all">
+                  <social.icon className="h-5 w-5 text-gray-300" />
                 </Link>
               ))}
             </div>
-          </div>
+            <div className="text-center md:text-right text-sm text-gray-400">
+                © {new Date().getFullYear()} Ascend Peptides. All Rights Reserved.
+            </div>
         </div>
         
-        <div className="border-t border-white/20" />
-
-        {/* Row 3: Copyright */}
-        <div className="text-center text-sm text-gray-400">
-          © {new Date().getFullYear()} Ascend Peptides. All Rights Reserved.
-        </div>
-
-        {/* Row 4: Final Disclaimer */}
-        <div className="text-center text-xs text-gray-500 max-w-4xl mx-auto">
+        {/* Final Disclaimer */}
+        <div className="text-center text-xs text-gray-500 max-w-4xl mx-auto pt-8">
           <p className="font-semibold">A Note on Wellness:</p>
           <p>
             All products are for personal wellness use. As with any supplement, we recommend you consult with your healthcare professional to see if our products are a good fit for you.
