@@ -30,30 +30,6 @@ const productSchema = z.object({
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
-const initialProducts: Omit<ProductFormValues, 'imageFile'>[] = [
-  {
-    name: "Retatrutide",
-    tagline: "A Triple-Agonist Peptide",
-    subtitle: "A Triple-Agonist GIP, GLP-1, and Glucagon Receptor Peptide",
-    description_long: "Retatrutide is an advanced triple-agonist peptide that activates three distinct receptors: GIP, GLP-1, and glucagon. This multi-pathway approach makes it a comprehensive choice for those with serious metabolic wellness goals. Our Retatrutide is a high-purity compound to support your journey.",
-    image: "https://i.imgur.com/your-retatrutide-image.png"
-  },
-  {
-    name: "Tirzepatide",
-    tagline: "A Dual-Agonist Peptide",
-    subtitle: "A Dual GIP and GLP-1 Receptor Agonist",
-    description_long: "Tirzepatide is a well-known dual-agonist peptide, activating both the GIP and GLP-1 receptors. It is a popular and sought-after choice for individuals focusing on their metabolic wellness and weight management goals. Ascend Peptides provides high-purity, 99%+ Tirzepatide to support your wellness journey.",
-    image: "https://i.imgur.com/your-tirzepatide-image.png"
-  },
-  {
-    name: "Epitalon",
-    tagline: "A Tetrapeptide for Cellular Health",
-    subtitle: "A Synthetic Tetrapeptide for Longevity & Wellness",
-    description_long: "Epitalon is a synthetic tetrapeptide widely known for its role in longevity and cellular health. Its primary area of focus is its relationship with telomeres, which are key to cellular aging. This makes it a popular choice for individuals focused on long-term vitality and wellness.",
-    image: "https://i.imgur.com/your-epitalon-image.png"
-  }
-];
-
 function ProductForm({ product, onSave }: { product?: { id: string } & ProductFormValues, onSave: () => void }) {
   const { firestore, storage } = useFirebase();
   const { toast } = useToast();
@@ -181,23 +157,6 @@ export function ProductManagement() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<({ id: string } & ProductFormValues) | undefined>(undefined);
   
-  useEffect(() => {
-    if (!isLoading && products && products.length === 0 && productsCollection && storage) {
-      const addInitialProducts = async () => {
-        toast({ title: "No products found", description: "Adding initial peptide products..." });
-        for (const product of initialProducts) {
-          try {
-             await addDoc(productsCollection, product);
-          } catch (e) {
-            console.error("Could not add initial product", e)
-          }
-        }
-        toast({ title: "Initial products added!", description: "Please update images and details."});
-      };
-      addInitialProducts();
-    }
-  }, [isLoading, products, productsCollection, toast, storage]);
-
   const handleDelete = (id: string) => {
     if(firestore) {
       deleteDoc(doc(firestore, 'products', id));
@@ -278,5 +237,3 @@ export function ProductManagement() {
     </Card>
   );
 }
-
-    
