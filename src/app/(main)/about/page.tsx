@@ -11,81 +11,87 @@ export default function AboutPage() {
 
   return (
     <div className="bg-background">
-      <div className="container py-16 md:py-24 max-w-4xl mx-auto">
-        <AnimateOnScroll>
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold">
-              About Ascend Peptides: Our Commitment to a Higher Standard
-            </h1>
-            <p className="text-muted-foreground text-lg mt-6">
-              Welcome to Ascend Peptides, a company founded on the belief that
-              everyone deserves the tools to pursue a better, healthier version
-              of themselves.
-            </p>
-            <p className="text-muted-foreground text-lg mt-4">
-              Our name, "Ascend," was chosen deliberately. It represents our
-              commitment to growth, improvement, and the shared journey of
-              ascending to a new peak of wellness, together.
-            </p>
-          </div>
-        </AnimateOnScroll>
-        
-        {aboutUsImage && (
-          <AnimateOnScroll delay={50} className="mb-12">
-            <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg group">
-              <Image
-                src={aboutUsImage.imageUrl}
-                alt={aboutUsImage.description}
-                fill
-                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                data-ai-hint={aboutUsImage.imageHint}
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 1024px"
-              />
+      <div className="bg-brand-dark text-primary-foreground">
+        <div className="container py-16 md:py-24 max-w-4xl mx-auto">
+          <AnimateOnScroll>
+            <div className="text-center mb-12">
+              <h1 className="text-4xl md:text-5xl font-headline font-bold">
+                About Ascend Peptides: Our Commitment to a Higher Standard
+              </h1>
+              <p className="text-slate-300 text-lg mt-6">
+                Welcome to Ascend Peptides, a company founded on the belief that
+                everyone deserves the tools to pursue a better, healthier version
+                of themselves.
+              </p>
+              <p className="text-slate-300 text-lg mt-4">
+                Our name, "Ascend," was chosen deliberately. It represents our
+                commitment to growth, improvement, and the shared journey of
+                ascending to a new peak of wellness, together.
+              </p>
             </div>
           </AnimateOnScroll>
-        )}
+          
+          {aboutUsImage && (
+            <AnimateOnScroll delay={50} className="mb-12">
+              <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg group">
+                <Image
+                  src={aboutUsImage.imageUrl}
+                  alt={aboutUsImage.description}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                  data-ai-hint={aboutUsImage.imageHint}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 1024px"
+                />
+              </div>
+            </AnimateOnScroll>
+          )}
 
+          <AnimateOnScroll delay={100} className="prose prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
+              <section>
+                  <div className="flex items-center gap-4 mb-4">
+                      <div className="p-3 bg-white/10 rounded-full text-primary-foreground">
+                          <BookOpenText className="h-6 w-6" />
+                      </div>
+                      <h2 className="text-3xl font-headline font-semibold !m-0">Our Story</h2>
+                  </div>
+                  <p className="text-slate-300">
+                  Our story began with extensive research into the science of health
+                  and human potential. We saw a clear need for a source that not only
+                  provided high-quality compounds but also operated with total
+                  transparency and a genuine desire to support its clients' goals.
+                  We built Ascend Peptides to be that source.
+                  </p>
+              </section>
+
+              <section>
+                   <div className="flex items-center gap-4 mb-4">
+                      <div className="p-3 bg-white/10 rounded-full text-primary-foreground">
+                          <Target className="h-6 w-6" />
+                      </div>
+                      <h2 className="text-3xl font-headline font-semibold !m-0">Our Mission</h2>
+                  </div>
+                  <p className="text-slate-300">
+                  Our mission is to provide high-quality, science-backed peptides with affordability. We prioritize building trust through unwavering transparency and delivering exceptional customer support. We are committed to ensuring our clients receive safe, effective products to support their health and wellness goals.
+                  </p>
+              </section>
+              
+              <section>
+                  <div className="flex items-center gap-4 mb-4">
+                      <div className="p-3 bg-white/10 rounded-full text-primary-foreground">
+                          <Eye className="h-6 w-6" />
+                      </div>
+                      <h2 className="text-3xl font-headline font-semibold !m-0">Our Vision</h2>
+                  </div>
+                  <p className="text-slate-300">
+                  Our vision is to be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with high-quality products and outstanding service, fostering confidence in their journey to better health.
+                  </p>
+              </section>
+          </AnimateOnScroll>
+        </div>
+      </div>
+      
+      <div className="container py-16 md:py-24 max-w-4xl mx-auto">
         <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
-            <section>
-                <div className="flex items-center gap-4 mb-4">
-                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
-                        <BookOpenText className="h-6 w-6" />
-                    </div>
-                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Story</h2>
-                </div>
-                <p>
-                Our story began with extensive research into the science of health
-                and human potential. We saw a clear need for a source that not only
-                provided high-quality compounds but also operated with total
-                transparency and a genuine desire to support its clients' goals.
-                We built Ascend Peptides to be that source.
-                </p>
-            </section>
-
-            <section>
-                 <div className="flex items-center gap-4 mb-4">
-                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
-                        <Target className="h-6 w-6" />
-                    </div>
-                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Mission</h2>
-                </div>
-                <p>
-                Our mission is to provide high-quality, science-backed peptides with affordability. We prioritize building trust through unwavering transparency and delivering exceptional customer support. We are committed to ensuring our clients receive safe, effective products to support their health and wellness goals.
-                </p>
-            </section>
-            
-            <section>
-                <div className="flex items-center gap-4 mb-4">
-                    <div className="p-3 bg-brand-dark rounded-full text-primary-foreground">
-                        <Eye className="h-6 w-6" />
-                    </div>
-                    <h2 className="text-3xl font-headline font-semibold !m-0">Our Vision</h2>
-                </div>
-                <p>
-                Our vision is to be a trusted leader in premium peptide solutions, making advanced, science-driven wellness accessible to all. We strive to empower our clients with high-quality products and outstanding service, fostering confidence in their journey to better health.
-                </p>
-            </section>
-
             <section>
                 <h2 className="text-3xl font-headline font-semibold text-left">Our Unwavering Promise to You</h2>
                 <p>
