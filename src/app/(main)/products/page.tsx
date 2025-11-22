@@ -18,7 +18,7 @@ export default function ProductsPage() {
     <div className="container py-16 md:py-24">
       <AnimateOnScroll>
         <div className="text-center max-w-3xl mx-auto mb-16 ">
-          <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Explore Our Wellness Peptides</h1>
+          <h1 className="text-4xl md:text-4xl font-headline font-bold text-brand-dark">Explore Our Wellness Peptides</h1>
           <p className="text-black text-lg mt-4">
             Find the perfect product for your personal wellness journey. We are committed to providing high-purity, 99%+ peptides to support your goals. Browse our catalog below or contact us with any questions.
           </p>
