@@ -9,13 +9,13 @@
     {
       "id": "why-us",
       "description": "A clean, modern laboratory with scientific equipment.",
-      "imageUrl": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2llbmNlJTIwbGFifGVufDB8fHx8MTc2NDA4MzMwNXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "/image/boy about us.png",
       "imageHint": "science lab"
     },
     {
       "id": "science-research",
       "description": "A close-up shot of a researcher handling a petri dish in a lab.",
-      "imageUrl": "https://i.imgur.com/L3TOqYD.jpeg",
+      "imageUrl": "/image/girl about us.png",
       "imageHint": "research lab"
     },
     {
