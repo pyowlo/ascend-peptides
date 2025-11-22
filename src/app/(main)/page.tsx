@@ -277,11 +277,6 @@ export default function Home() {
               <CarouselNext />
             </Carousel>
           )}
-          <div className="text-center mt-12">
-              <Button asChild size="lg">
-                  <Link href="/transformations">View All Transformations</Link>
-              </Button>
-          </div>
         </div>
       </section>
     </div>
