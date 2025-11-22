@@ -52,7 +52,7 @@ const TransformationCard = ({ testimonial }: { testimonial: any }) => {
         )}
       </div>
       <CardContent className="flex-grow flex flex-col p-6">
-        <p className="text-muted-foreground flex-grow mb-4">{testimonial.story}</p>
+        <p className="text-muted-foreground flex-grow mb-4 text-justify">{testimonial.story}</p>
         <p className="font-bold text-lg text-foreground">{testimonial.name}</p>
       </CardContent>
     </Card>
@@ -130,7 +130,7 @@ export default function Home() {
             </h1>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
-            <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto text-justify">
               Harness the power of research-backed peptides to rewrite your story of health and wellness.
             </p>
           </AnimateOnScroll>
@@ -143,7 +143,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Why Ascend Peptides?</h2>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-lg text-justify">
                 We are committed to providing the highest quality peptides, backed by rigorous scientific research and an unwavering commitment to purity and efficacy.
               </p>
               <ul className="space-y-4">
@@ -151,21 +151,21 @@ export default function Home() {
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Purity Guaranteed</h3>
-                    <p className="text-muted-foreground">Third-party tested for purity, potency, and quality you can trust.</p>
+                    <p className="text-muted-foreground text-justify">Third-party tested for purity, potency, and quality you can trust.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Scientifically Formulated</h3>
-                    <p className="text-muted-foreground">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
+                    <p className="text-muted-foreground text-justify">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Dedicated Support</h3>
-                    <p className="text-muted-foreground">Our team of experts is here to guide you on your wellness journey.</p>
+                    <p className="text-muted-foreground text-justify">Our team of experts is here to guide you on your wellness journey.</p>
                   </div>
                 </li>
               </ul>
@@ -208,7 +208,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">What Do Peptides Do To Your Body?</h2>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-lg text-justify">
                 Peptides are small proteins that act as powerful messengers, telling your cells what to do. They can signal your body to accelerate healing, burn fat, build muscle, and even rejuvenate your skin. Our peptides help optimize these crucial conversations within your body.
               </p>
               <ul className="space-y-4">
@@ -216,21 +216,21 @@ export default function Home() {
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Optimize Metabolism</h3>
-                    <p className="text-muted-foreground">Peptides like Tirzepatide and Retatrutide can regulate appetite and improve how your body uses energy.</p>
+                    <p className="text-muted-foreground text-justify">Peptides like Tirzepatide and Retatrutide can regulate appetite and improve how your body uses energy.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Promote Longevity</h3>
-                    <p className="text-muted-foreground">Peptides such as Epitalon are researched for their potential to support cellular health and longevity.</p>
+                    <p className="text-muted-foreground text-justify">Peptides such as Epitalon are researched for their potential to support cellular health and longevity.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold">Enhance Repair & Recovery</h3>
-                    <p className="text-muted-foreground">Many peptides are known to accelerate the body's natural repair processes for muscles and tissues.</p>
+                    <p className="text-muted-foreground text-justify">Many peptides are known to accelerate the body's natural repair processes for muscles and tissues.</p>
                   </div>
                 </li>
               </ul>
@@ -245,7 +245,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Featured Peptides</h2>
-              <p className="text-muted-foreground text-lg mt-4">
+              <p className="text-muted-foreground text-lg mt-4 text-justify">
                 Targeted formulations to help you achieve your specific wellness goals.
               </p>
             </div>
@@ -295,7 +295,7 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Client Transformations</h2>
-              <p className="text-muted-foreground text-lg mt-4">
+              <p className="text-muted-foreground text-lg mt-4 text-justify">
                 See the real-world impact of our peptides on health and wellness.
               </p>
             </div>
