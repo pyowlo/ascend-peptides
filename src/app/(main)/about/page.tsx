@@ -90,44 +90,49 @@ export default function AboutPage() {
         </div>
       </div>
       
+      <div className="bg-brand-dark text-primary-foreground">
+        <div className="container py-16 md:py-24 max-w-4xl mx-auto">
+            <AnimateOnScroll delay={100} className="prose prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
+                <section>
+                    <h2 className="text-3xl font-headline font-semibold text-left">Our Unwavering Promise to You</h2>
+                    <p>
+                    In an industry where quality is everything, our promise is our foundation. It is a three-part commitment to you.
+                    </p>
+                    <ul className="space-y-4 !pl-0">
+                        <li className="flex items-start gap-4">
+                            <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
+                            <div>
+                            <h3 className="font-semibold !m-0">1. Guaranteed Purity</h3>
+                            <p className="!mt-1">
+                                We guarantee a minimum of 99% purity on all our peptides. This is not just a goal, but our standard. Every product we offer is a result of a meticulous, high-quality process to ensure you receive safe and effective compounds.
+                            </p>
+                            </div>
+                        </li>
+                        <li className="flex items-start gap-4">
+                            <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
+                            <div>
+                            <h3 className="font-semibold !m-0">2. Radical Transparency</h3>
+                            <p className="!mt-1">
+                                Trust is built, not claimed. We are committed to transparency in our processes and our products. We believe you have the right to know that what you're receiving is genuine, potent, and pure.
+                            </p>
+                            </div>
+                        </li>
+                        <li className="flex items-start gap-4">
+                            <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
+                            <div>
+                            <h3 className="font-semibold !m-0">3. Outstanding Service</h3>
+                            <p className="!mt-1">
+                                Our commitment to quality extends to our customer support. We are here to provide outstanding service and foster a relationship built on confidence. Your goals are our priority, and we are dedicated to supporting your wellness journey.
+                            </p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </AnimateOnScroll>
+        </div>
+      </div>
       <div className="container py-16 md:py-24 max-w-4xl mx-auto">
-        <AnimateOnScroll delay={100} className="prose dark:prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
-            <section>
-                <h2 className="text-3xl font-headline font-semibold text-left">Our Unwavering Promise to You</h2>
-                <p>
-                In an industry where quality is everything, our promise is our foundation. It is a three-part commitment to you.
-                </p>
-                <ul className="space-y-4 !pl-0">
-                    <li className="flex items-start gap-4">
-                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                        <div>
-                        <h3 className="font-semibold !m-0">1. Guaranteed Purity</h3>
-                        <p className="!mt-1">
-                            We guarantee a minimum of 99% purity on all our peptides. This is not just a goal, but our standard. Every product we offer is a result of a meticulous, high-quality process to ensure you receive safe and effective compounds.
-                        </p>
-                        </div>
-                    </li>
-                    <li className="flex items-start gap-4">
-                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                        <div>
-                        <h3 className="font-semibold !m-0">2. Radical Transparency</h3>
-                        <p className="!mt-1">
-                            Trust is built, not claimed. We are committed to transparency in our processes and our products. We believe you have the right to know that what you're receiving is genuine, potent, and pure.
-                        </p>
-                        </div>
-                    </li>
-                    <li className="flex items-start gap-4">
-                        <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                        <div>
-                        <h3 className="font-semibold !m-0">3. Outstanding Service</h3>
-                        <p className="!mt-1">
-                            Our commitment to quality extends to our customer support. We are here to provide outstanding service and foster a relationship built on confidence. Your goals are our priority, and we are dedicated to supporting your wellness journey.
-                        </p>
-                        </div>
-                    </li>
-                </ul>
-            </section>
-
+        <AnimateOnScroll>
              <section className="text-center border-t pt-12">
                 <h2 className="text-3xl font-headline font-semibold">Begin Your Journey</h2>
                 <p>
