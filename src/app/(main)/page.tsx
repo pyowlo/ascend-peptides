@@ -141,29 +141,29 @@ export default function Home() {
           <AnimateOnScroll>
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">Why Ascend Peptides?</h2>
-              <p className="text-muted-foreground text-lg text-justify">
+              <p className="text-black text-lg text-justify">
                 We are committed to providing the highest quality peptides, backed by rigorous scientific research and an unwavering commitment to purity and efficacy.
               </p>
               <ul className="space-y-4">
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Purity Guaranteed</h3>
-                    <p className="text-muted-foreground text-justify">Third-party tested for purity, potency, and quality you can trust.</p>
+                    <h3 className="font-semibold text-black">Purity Guaranteed</h3>
+                    <p className="text-black text-justify">Third-party tested for purity, potency, and quality you can trust.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Scientifically Formulated</h3>
-                    <p className="text-muted-foreground text-justify">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
+                    <h3 className="font-semibold text-black">Scientifically Formulated</h3>
+                    <p className="text-black text-justify">Our products are based on the latest scientific research to ensure maximum effectiveness.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Dedicated Support</h3>
-                    <p className="text-muted-foreground text-justify">Our team of experts is here to guide you on your wellness journey.</p>
+                    <h3 className="font-semibold text-black">Dedicated Support</h3>
+                    <p className="text-black text-justify">Our team of experts is here to guide you on your wellness journey.</p>
                   </div>
                 </li>
               </ul>
