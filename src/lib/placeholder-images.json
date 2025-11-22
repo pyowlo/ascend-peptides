@@ -9,13 +9,13 @@
     {
       "id": "why-us",
       "description": "A clean, modern laboratory with scientific equipment.",
-      "imageUrl": "/image/boy about us.png",
+      "imageUrl": "public/image/boy about us.png",
       "imageHint": "science lab"
     },
     {
       "id": "science-research",
       "description": "A close-up shot of a researcher handling a petri dish in a lab.",
-      "imageUrl": "/image/girl about us.png",
+      "imageUrl": "public/image/girl about us.png",
       "imageHint": "research lab"
     },
     {

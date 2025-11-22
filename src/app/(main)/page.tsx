@@ -70,8 +70,6 @@ export default function Home() {
   const { data: transformations, isLoading: isLoadingTransformations } = useCollection(transformationsCollection);
   
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
-  const whyUsImage = PlaceHolderImages.find(p => p.id === "why-us");
-  const scienceImage = PlaceHolderImages.find(p => p.id === "science-research");
 
   const plugin = React.useRef(
     // Autoplay({ delay: 2000, stopOnInteraction: false, stopOnHover: false })
@@ -173,16 +171,16 @@ export default function Home() {
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
-              {whyUsImage && (
+              
                   <Image
                       src="/image/boy about us.png"
-                      alt={whyUsImage.description}
+                      alt="A clean, modern laboratory with scientific equipment."
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                      data-ai-hint={whyUsImage.imageHint}
+                      data-ai-hint="science lab"
                       sizes="(max-width: 768px) 100vw, 50vw"
                   />
-              )}
+              
             </div>
           </AnimateOnScroll>
         </div>
@@ -193,16 +191,16 @@ export default function Home() {
         <div className="container grid md:grid-cols-2 gap-12 items-center">
           <AnimateOnScroll delay={100}>
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
-              {scienceImage && (
+              
                   <Image
-                      src="/image/girl about us.png"
-                      alt={scienceImage.description}
+                      src="https://i.imgur.com/L3TOqYD.jpeg"
+                      alt="A close-up shot of a researcher handling a petri dish in a lab."
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                      data-ai-hint={scienceImage.imageHint}
+                      data-ai-hint="research lab"
                       sizes="(max-width: 768px) 100vw, 50vw"
                   />
-              )}
+              
             </div>
           </AnimateOnScroll>
           <AnimateOnScroll>
