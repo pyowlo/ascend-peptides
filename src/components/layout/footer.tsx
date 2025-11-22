@@ -40,34 +40,35 @@ export function Footer() {
         <div className="border-t border-white/20" />
         
         {/* Middle Section: Links */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-y-10 gap-x-8 py-8">
-            <div>
-                <h3 className="font-semibold text-sm text-gray-400 mb-4">Pages</h3>
-                <ul className="space-y-3">
-                {pagesLinks.map((link) => (
-                    <li key={link.href}>
-                    <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
-                        {link.label}
-                    </Link>
-                    </li>
-                ))}
-                </ul>
-            </div>
-            <div>
-                <h3 className="font-semibold text-sm text-gray-400 mb-4">Learn</h3>
-                <ul className="space-y-3">
-                {learnLinks.map((link) => (
-                    <li key={`${link.href}-${link.label}`}>
-                    <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
-                        {link.label}
-                    </Link>
-                    </li>
-                ))}
-                </ul>
+        <div className="flex flex-col md:flex-row justify-between items-start py-8 gap-10">
+            <div className="grid grid-cols-2 gap-8 md:flex md:gap-16">
+                <div>
+                    <h3 className="font-semibold text-sm text-gray-400 mb-4">Pages</h3>
+                    <ul className="space-y-3">
+                    {pagesLinks.map((link) => (
+                        <li key={link.href}>
+                        <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
+                            {link.label}
+                        </Link>
+                        </li>
+                    ))}
+                    </ul>
+                </div>
+                <div>
+                    <h3 className="font-semibold text-sm text-gray-400 mb-4">Learn</h3>
+                    <ul className="space-y-3">
+                    {learnLinks.map((link) => (
+                        <li key={`${link.href}-${link.label}`}>
+                        <Link href={link.href} className="text-gray-200 hover:text-white transition-colors">
+                            {link.label}
+                        </Link>
+                        </li>
+                    ))}
+                    </ul>
+                </div>
             </div>
 
-            {/* Contact Info - will be the 3rd item in the grid on desktop and wrap on mobile */}
-            <div className="col-span-2 md:col-span-1">
+            <div className="w-full md:w-auto">
                 <h3 className="font-semibold text-sm text-gray-400 mb-4">Contact Us</h3>
                 <ul className="space-y-3">
                     <li>
