@@ -18,7 +18,7 @@ export default function AboutPage() {
               <h1 className="text-4xl md:text-5xl font-headline font-bold">
                 About Ascend Peptides: Our Commitment to a Higher Standard
               </h1>
-              <p className="text-slate-300 text-lg mt-6">
+              <p className="text-slate-200 text-lg mt-6">
                 Welcome to Ascend Peptides, a company founded on the belief that
                 everyone deserves the tools to pursue a better, healthier version
                 of themselves.
@@ -42,10 +42,8 @@ export default function AboutPage() {
           )}
 
           <AnimateOnScroll className="text-center mb-12">
-            <p className="text-slate-300 text-lg mt-4 max-w-2xl mx-auto">
-              Our name, "Ascend," was chosen deliberately. It represents our
-              commitment to growth, improvement, and the shared journey of
-              ascending to a new peak of wellness, together.
+            <p className="text-slate-200 text-lg mt-6 max-w-5xl mx-auto">
+              Our name, "Ascend," was chosen deliberately. It represents our commitment to growth, improvement, and the shared journey of ascending to a new peak of wellness, together.
             </p>
           </AnimateOnScroll>
 
