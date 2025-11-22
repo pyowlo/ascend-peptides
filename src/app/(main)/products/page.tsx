@@ -17,9 +17,9 @@ export default function ProductsPage() {
   return (
     <div className="container py-16 md:py-24">
       <AnimateOnScroll>
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 ">
           <h1 className="text-4xl md:text-5xl font-headline font-bold text-brand-dark">Explore Our Wellness Peptides</h1>
-          <p className="text-muted-foreground text-lg mt-4">
+          <p className="text-black text-lg mt-4">
             Find the perfect product for your personal wellness journey. We are committed to providing high-purity, 99%+ peptides to support your goals. Browse our catalog below or contact us with any questions.
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function ProductsPage() {
                   <CardTitle className="text-2xl font-headline text-brand-dark">{product.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col">
-                  <p className="text-muted-foreground mb-4 flex-grow">{product.tagline}</p>
+                  <p className="text-black mb-4 flex-grow text-lg">{product.tagline}</p>
                   <Button asChild className="w-full bg-brand-dark hover:bg-brand-dark/90">
                     <Link href={`/products/${product.id}`}>View Details</Link>
                   </Button>

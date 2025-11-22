@@ -32,8 +32,8 @@ export function Footer() {
           <Link href="/" className="flex items-center font-bold text-lg -ml-4">
             <AscendFooterLogo width={200} height={70} />
           </Link>
-          <p className="hidden md:block text-lg font-light tracking-wide">
-            Elevate Your Wellness.
+          <p className="hidden md:block text-3xl font-light tracking-wide">
+            Ascend With Us.
           </p>
         </div>
 

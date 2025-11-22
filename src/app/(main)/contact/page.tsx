@@ -70,7 +70,7 @@ export default function ContactPage() {
                  <h3 className="text-2xl font-headline font-semibold mb-4">A Note on Wellness</h3>
                  <div className="flex items-start gap-4">
                   <FileText className="h-5 w-5 flex-shrink-0 mt-1" />
-                  <p className="text-sm text-gray-300">
+                  <p className="text-sm text-gray-300 text-justify">
                     All products are for personal wellness use. As with any supplement, we recommend you consult with your healthcare professional to see if our products are a good fit for you.
                   </p>
                 </div>
