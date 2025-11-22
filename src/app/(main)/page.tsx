@@ -175,7 +175,7 @@ export default function Home() {
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
               {whyUsImage && (
                   <Image
-                      src={whyUsImage.imageUrl}
+                      src="/image/boy about us.png"
                       alt={whyUsImage.description}
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
@@ -195,7 +195,7 @@ export default function Home() {
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg group">
               {scienceImage && (
                   <Image
-                      src={scienceImage.imageUrl}
+                      src="/image/girl about us.png"
                       alt={scienceImage.description}
                       fill
                       className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
