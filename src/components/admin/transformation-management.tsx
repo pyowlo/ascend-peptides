@@ -40,7 +40,6 @@ async function uploadImage(storage: any, imageFile: File): Promise<string> {
 function TransformationForm({ transformation, onSave }: { transformation?: { id: string } & TransformationFormValues, onSave: () => void }) {
   const { firestore, storage } = useFirebase();
   const { toast } = useToast();
-  const transformationsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'transformations') : null, [firestore]);
   const [isSaving, setIsSaving] = useState(false);
 
   const form = useForm<TransformationFormValues>({
@@ -57,7 +56,7 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
   const afterImageFileRef = form.register("afterImageFile");
 
   const onSubmit = async (data: TransformationFormValues) => {
-    if (!firestore || !storage || !transformationsCollection) {
+    if (!firestore || !storage) {
       toast({ variant: "destructive", title: "Error", description: "Firebase services are not ready. Please try again." });
       return;
     }
@@ -70,19 +69,14 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
       const beforeFile = data.beforeImageFile?.[0];
       const afterFile = data.afterImageFile?.[0];
 
-      // Prioritize file upload over URL input
       if (beforeFile) {
         beforeImageUrl = await uploadImage(storage, beforeFile);
         toast({ title: "Before Image Uploaded" });
-      } else if (data.beforeImageUrl) {
-        beforeImageUrl = data.beforeImageUrl;
       }
 
       if (afterFile) {
         afterImageUrl = await uploadImage(storage, afterFile);
         toast({ title: "After Image Uploaded" });
-      } else if (data.afterImageUrl) {
-        afterImageUrl = data.afterImageUrl;
       }
 
       if (!beforeImageUrl || !afterImageUrl) {
@@ -98,6 +92,7 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
         afterImageUrl,
       };
       
+      const transformationsCollection = collection(firestore, 'transformations');
       if (transformation) {
         await updateDoc(doc(firestore, 'transformations', transformation.id), transformationData);
         toast({ title: "Transformation Updated!" });
@@ -109,10 +104,23 @@ function TransformationForm({ transformation, onSave }: { transformation?: { id:
 
     } catch (error: any) {
         console.error("Failed to save transformation:", error);
+        let description = "An unexpected error occurred.";
+        if (error instanceof FirebaseError) {
+          switch (error.code) {
+            case 'storage/unauthorized':
+              description = "Permission denied to upload image. Check Firebase Storage security rules.";
+              break;
+            case 'permission-denied':
+              description = "Permission denied to save transformation data. Check Firestore security rules.";
+              break;
+            default:
+              description = `A Firebase error occurred: ${error.message}`;
+          }
+        }
         toast({
             variant: "destructive",
             title: "Operation Failed",
-            description: error.message || "Could not save the transformation.",
+            description: description,
         });
     } finally {
       setIsSaving(false);
@@ -252,5 +260,7 @@ export function TransformationManagement() {
     </Card>
   );
 }
+
+    
 
     

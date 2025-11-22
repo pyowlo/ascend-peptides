@@ -71,7 +71,7 @@ function BlogPostForm({ post, onSave }: { post?: { id: string } & BlogPostFormVa
             toast({ title: "Image Uploaded", description: "Blog post image saved to Storage." });
         }
 
-        const postData = { ...data, imageUrl };
+        const postData = { ...data, imageUrl, date: new Date(data.date).toISOString() };
         delete postData.imageFile; 
 
         if (post) {
@@ -220,5 +220,7 @@ export function BlogManagement() {
     </Card>
   );
 }
+
+    
 
     
