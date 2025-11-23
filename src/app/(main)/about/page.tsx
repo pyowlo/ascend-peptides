@@ -95,12 +95,12 @@ export default function AboutPage() {
         <div className="container py-2 md:py-2 max-w-4xl mx-auto">
             <AnimateOnScroll delay={100} className="prose prose-invert lg:prose-lg max-w-none mx-auto space-y-8 text-justify">
                 <section>
-                    <h2 className="text-3xl font-headline font-semibold text-left">Our Unwavering Promise to You</h2>
+                    <h2 className="text-3xl font-headline font-semibold text-left !border-none !pt-0">Our Unwavering Promise to You</h2>
                     <p>
                     In an industry where quality is everything, our promise is our foundation. It is a three-part commitment to you.
                     </p>
                     <ul className="space-y-4 !pl-0">
-                        <li className="flex items-start gap-4">
+                        <li className="flex items-start gap-4 !border-none !pb-0">
                             <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
                             <div>
                             <h3 className="font-semibold !m-0">1. Guaranteed Purity</h3>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                             </p>
                             </div>
                         </li>
-                        <li className="flex items-start gap-4">
+                        <li className="flex items-start gap-4 !border-none !pb-0">
                             <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
                             <div>
                             <h3 className="font-semibold !m-0">2. Radical Transparency</h3>
@@ -118,7 +118,7 @@ export default function AboutPage() {
                             </p>
                             </div>
                         </li>
-                        <li className="flex items-start gap-4">
+                        <li className="flex items-start gap-4 !border-none !pb-0">
                             <CheckCircle className="h-6 w-6 text-primary-foreground mt-1 flex-shrink-0" />
                             <div>
                             <h3 className="font-semibold !m-0">3. Outstanding Service</h3>
