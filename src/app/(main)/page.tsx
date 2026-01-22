@@ -13,7 +13,6 @@ import { collection, query, orderBy, limit } from "firebase/firestore";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import React from "react";
 import Autoplay from "embla-carousel-autoplay";
-import { TransformationCard } from "@/components/transformation-card";
 
 
 export default function Home() {
@@ -22,9 +21,6 @@ export default function Home() {
   const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   const { data: products, isLoading: isLoadingProducts } = useCollection(productsCollection);
 
-  const transformationsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'transformations') : null, [firestore]);
-  const { data: transformations, isLoading: isLoadingTransformations } = useCollection(transformationsCollection);
-  
   const heroImage = PlaceHolderImages.find(p => p.id === "home-hero");
 
   const plugin = React.useRef(
@@ -241,41 +237,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Client Transformations Section */}
+      {/* Guide for Reconstitution Section */}
       <section className="py-16 md:py-24 bg-background">
-        <div className="container">
+        <div className="container text-center">
           <AnimateOnScroll>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-3xl md:text-4xl font-headline font-bold">Client Transformations</h2>
-              <p className="text-black text-lg mt-4 text-center">
-                See the real-world impact of our peptides on health and wellness.
-              </p>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold">How to Prepare Your Peptides</h2>
+            <p className="text-black text-lg mt-4 max-w-2xl mx-auto">
+              Proper reconstitution is key to ensuring the potency and effectiveness of your peptides. Watch our short guide to learn the correct process.
+            </p>
+            <div className="mt-8">
+              <Button asChild size="lg">
+                <Link href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">
+                  Guide for Reconstitution
+                </Link>
+              </Button>
             </div>
           </AnimateOnScroll>
-
-          {isLoadingTransformations && <p className="text-center">Loading transformations...</p>}
-          
-          {transformations && transformations.length > 0 && (
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              className="w-full"
-            >
-              <CarouselContent>
-                {transformations.slice(0, 3).map((testimonial) => (
-                  <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
-                    <div className="p-1 h-full">
-                      <TransformationCard testimonial={testimonial} isHomePage={true} />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          )}
         </div>
       </section>
     </div>
