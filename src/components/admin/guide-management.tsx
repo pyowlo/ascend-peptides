@@ -14,6 +14,8 @@ import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { FirebaseError } from 'firebase/app';
 import Image from 'next/image';
 import { Skeleton } from '../ui/skeleton';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 // A single document will hold all the guide content.
 const GUIDE_DOC_ID = 'main-guide';
@@ -55,7 +57,6 @@ export function GuideManagement() {
     }
     setIsSaving(true);
     
-    // Get existing image URLs from firestore data, not form state
     let tirzepatideImageUrl = guideData?.tirzepatideImageUrl || '';
     let retatrutideImageUrl = guideData?.retatrutideImageUrl || '';
 
@@ -86,31 +87,39 @@ export function GuideManagement() {
         safeInjectionVideoUrl: data.safeInjectionVideoUrl,
       };
 
-      await setDoc(guideDocRef, finalData, { merge: true });
-      toast({ title: "Guide Content Updated!" });
-      form.reset({
-        ...form.getValues(),
-        tirzepatideImageFile: undefined,
-        retatrutideImageFile: undefined
-      });
+      setDoc(guideDocRef, finalData, { merge: true })
+        .then(() => {
+            toast({ title: "Guide Content Updated!" });
+            form.reset({
+                ...form.getValues(),
+                tirzepatideImageFile: undefined,
+                retatrutideImageFile: undefined
+            });
+        })
+        .catch(async (serverError) => {
+            const permissionError = new FirestorePermissionError({
+                path: guideDocRef.path,
+                operation: 'write',
+                requestResourceData: finalData,
+            });
+            errorEmitter.emit('permission-error', permissionError);
+            // No toast here; the error overlay will show the detailed error.
+        })
+        .finally(() => {
+            setIsSaving(false);
+        });
 
     } catch (error: any) {
       console.error("Failed to save guide content:", error);
-      let description = "An unexpected error occurred.";
+      let description = "An unexpected error occurred during image upload.";
       if (error instanceof FirebaseError) {
         switch (error.code) {
           case 'storage/unauthorized':
             description = "Permission denied to upload image. Check Firebase Storage security rules.";
             break;
-          case 'permission-denied':
-            description = "Permission denied to save guide data. Check Firestore security rules.";
-            break;
-          default:
-            description = `A Firebase error occurred: ${error.message}`;
         }
       }
       toast({ variant: "destructive", title: "Operation Failed", description });
-    } finally {
       setIsSaving(false);
     }
   };
