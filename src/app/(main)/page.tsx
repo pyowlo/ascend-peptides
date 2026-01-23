@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -247,7 +248,7 @@ export default function Home() {
             <div className="mt-8">
               <Button asChild size="lg">
                 <Link href="/guide">
-                  Guide for Reconstitution
+                  CLICK FOR FULL GUIDELINES
                 </Link>
               </Button>
             </div>
