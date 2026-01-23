@@ -42,6 +42,8 @@ export default function GuidePage() {
                 <CardContent>
                      <p className="text-black mb-6 text-lg">Before you begin, gather the following supplies:</p>
                     <ul className="space-y-4">
+                        <li className="flex items-center gap-4 text-lg"><Check className="h-6 w-6 text-primary flex-shrink-0" /> Peptide</li>
+                        <li className="flex items-center gap-4 text-lg"><Check className="h-6 w-6 text-primary flex-shrink-0" /> Bac-water</li>
                         <li className="flex items-center gap-4 text-lg"><Check className="h-6 w-6 text-primary flex-shrink-0" /> 3mL Syringe</li>
                         <li className="flex items-center gap-4 text-lg"><Check className="h-6 w-6 text-primary flex-shrink-0" /> 1cc Insulin Syringe</li>
                         <li className="flex items-center gap-4 text-lg"><Check className="h-6 w-6 text-primary flex-shrink-0" /> Alcohol Pads</li>
