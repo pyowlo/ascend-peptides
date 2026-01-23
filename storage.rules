@@ -43,7 +43,6 @@ service firebase.storage {
     // Rule for all other paths in your storage
     match /{path=**} {
         // Allow public reads for any other files.
-        allow read: if true;
         // Prevent writing to any other folder to keep them secure.
         allow write: if false;
     }
