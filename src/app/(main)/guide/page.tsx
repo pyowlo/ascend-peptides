@@ -1,16 +1,30 @@
+'use client';
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimateOnScroll } from "@/components/ui/animate-on-scroll";
-import { Youtube, Check, Syringe, Beaker, FileText } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Youtube, Check, Syringe, Beaker, FileText, AlertTriangle } from "lucide-react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
+const GUIDE_DOC_ID = 'main-guide';
 
 export default function GuidePage() {
-  const tirzepatideImage = PlaceHolderImages.find(p => p.id === "dosing-tirzepatide");
-  const retatrutideImage = PlaceHolderImages.find(p => p.id === "dosing-retatrutide");
+  const { firestore } = useFirebase();
+  const guideDocRef = useMemoFirebase(() => firestore ? doc(firestore, 'guides', GUIDE_DOC_ID) : null, [firestore]);
+  const { data: guideData, isLoading } = useDoc(guideDocRef);
+
+  if (isLoading) {
+    return <div className="container py-24 text-center">Loading guide...</div>;
+  }
+  
+  const tirzepatideImage = guideData?.tirzepatideImageUrl;
+  const retatrutideImage = guideData?.retatrutideImageUrl;
+  const reconstitutionVideoUrl = guideData?.reconstitutionVideoUrl || "#";
+  const safeInjectionVideoUrl = guideData?.safeInjectionVideoUrl || "#";
 
   return (
     <div className="container py-16 md:py-24">
@@ -22,6 +36,18 @@ export default function GuidePage() {
           </p>
         </div>
       </AnimateOnScroll>
+
+      {!guideData && !isLoading && (
+        <Alert variant="destructive" className="max-w-4xl mx-auto mb-12">
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>Guide Content Not Found</AlertTitle>
+          <AlertDescription>
+            The content for this guide has not been configured yet. Please go to the 
+            <Link href="/admin" className="font-bold underline px-1">Admin Panel</Link> 
+            under "Manage Guides" to upload images and video links.
+          </AlertDescription>
+        </Alert>
+      )}
       
       <div className="max-w-4xl mx-auto space-y-12">
         
@@ -69,33 +95,29 @@ export default function GuidePage() {
                 <CardContent className="space-y-8">
                     <div>
                         <h3 className="text-xl font-bold mb-4">Tirzepatide</h3>
-                        {tirzepatideImage && (
+                        {tirzepatideImage ? (
                           <div className="relative aspect-video rounded-lg overflow-hidden border">
                               <Image 
-                                  src={tirzepatideImage.imageUrl} 
-                                  alt={tirzepatideImage.description}
+                                  src={tirzepatideImage} 
+                                  alt="Tirzepatide Dosing Guidelines"
                                   fill
                                   className="object-contain p-4"
-                                  data-ai-hint={tirzepatideImage.imageHint}
                               />
                           </div>
-                        )}
-                        <p className="text-xs text-muted-foreground mt-2 text-center">To use your own image, replace the URL for `dosing-tirzepatide` in `src/lib/placeholder-images.json` and place your image in the `public` folder.</p>
+                        ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
                     </div>
                      <div>
                         <h3 className="text-xl font-bold mb-4">Retatrutide</h3>
-                        {retatrutideImage && (
+                        {retatrutideImage ? (
                           <div className="relative aspect-video rounded-lg overflow-hidden border">
                               <Image 
-                                  src={retatrutideImage.imageUrl} 
-                                  alt={retatrutideImage.description}
+                                  src={retatrutideImage} 
+                                  alt="Retatrutide Dosing Guidelines"
                                   fill
                                   className="object-contain p-4"
-                                  data-ai-hint={retatrutideImage.imageHint}
                               />
                           </div>
-                        )}
-                        <p className="text-xs text-muted-foreground mt-2 text-center">To use your own image, replace the URL for `dosing-retatrutide` in `src/lib/placeholder-images.json` and place your image in the `public` folder.</p>
+                        ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
                     </div>
                 </CardContent>
             </Card>
@@ -119,8 +141,8 @@ export default function GuidePage() {
                     <p className="text-black mb-6 text-lg">
                     Learn the correct procedure for mixing your lyophilized peptide powder with bacteriostatic water.
                     </p>
-                    <Button asChild size="lg">
-                    <Link href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">
+                    <Button asChild size="lg" disabled={reconstitutionVideoUrl === '#'}>
+                    <Link href={reconstitutionVideoUrl} target="_blank" rel="noopener noreferrer">
                         <Youtube className="mr-2 h-5 w-5" />
                         Peptide Reconstitution Instructions
                     </Link>
@@ -147,8 +169,8 @@ export default function GuidePage() {
                     <p className="text-black mb-6 text-lg">
                     This guide covers the best practices for safe and effective self-injection techniques.
                     </p>
-                    <Button asChild size="lg">
-                    <Link href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">
+                    <Button asChild size="lg" disabled={safeInjectionVideoUrl === '#'}>
+                    <Link href={safeInjectionVideoUrl} target="_blank" rel="noopener noreferrer">
                         <Youtube className="mr-2 h-5 w-5" />
                         Peptide Safe Injection Techniques
                     </Link>

@@ -10,10 +10,11 @@
  * - `/roles_admin/{uid}`: Stores admin role flags for users.
  * - `/products/{productId}`: Stores product information.
  * - `/transformations/{transformationId}`: Stores client transformation stories.
+ * - `/guides/{guideId}`: Stores content for the preparation guide page.
  *
  * Key Security Decisions:
- * - Read access to `/blog_posts`, `/products`, and `/transformations` is public.
- * - Write access to `/blog_posts`, `/products`, and `/transformations` requires admin privileges.
+ * - Read access to `/blog_posts`, `/products`, `/transformations`, and `/guides` is public.
+ * - Write access to `/blog_posts`, `/products`, `/transformations`, and `/guides` requires admin privileges.
  * - Read access to a user's own document in `/roles_admin` is allowed to check for admin privileges.
  * - Admin role documents themselves cannot be written by clients to prevent self-promotion to admin status.
  *
@@ -47,6 +48,14 @@ service cloud.firestore {
     match /transformations/{transformationId} {
       allow get, list: if true;
       allow create, update, delete: if isUserAdmin();
+    }
+
+    /**
+     * @description Controls access to guide content documents.
+     */
+    match /guides/{guideId} {
+        allow get, list: if true;
+        allow create, update, delete: if isUserAdmin();
     }
 
     /**
