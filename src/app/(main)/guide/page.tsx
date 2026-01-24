@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -96,28 +97,28 @@ export default function GuidePage() {
                     <div>
                         <h3 className="text-xl font-bold mb-4">Ascend Vitality</h3>
                         {tirzepatideImage ? (
-                          <div className="relative aspect-video rounded-lg overflow-hidden border">
+                          <div className="relative aspect-[4/3] rounded-lg overflow-hidden border">
                               <Image 
                                   src={tirzepatideImage} 
                                   alt="Ascend Vitality Dosing Guidelines"
                                   fill
-                                  className="object-cover"
+                                  className="object-contain"
                               />
                           </div>
-                        ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
+                        ) : <div className="aspect-[4/3] rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
                     </div>
                      <div>
                         <h3 className="text-xl font-bold mb-4">Ascend Shred</h3>
                         {retatrutideImage ? (
-                          <div className="relative aspect-video rounded-lg overflow-hidden border">
+                          <div className="relative aspect-[4/3] rounded-lg overflow-hidden border">
                               <Image 
                                   src={retatrutideImage} 
                                   alt="Ascend Shred Dosing Guidelines"
                                   fill
-                                  className="object-cover"
+                                  className="object-contain"
                               />
                           </div>
-                        ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
+                        ) : <div className="aspect-[4/3] rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
                     </div>
                 </CardContent>
             </Card>
