@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -94,12 +95,12 @@ export default function GuidePage() {
                 </CardHeader>
                 <CardContent className="space-y-8">
                     <div>
-                        <h3 className="text-xl font-bold mb-4">Tirzepatide</h3>
+                        <h3 className="text-xl font-bold mb-4">Ascend Vitality</h3>
                         {tirzepatideImage ? (
                           <div className="relative aspect-video rounded-lg overflow-hidden border">
                               <Image 
                                   src={tirzepatideImage} 
-                                  alt="Tirzepatide Dosing Guidelines"
+                                  alt="Ascend Vitality Dosing Guidelines"
                                   fill
                                   className="object-contain p-4"
                               />
@@ -107,12 +108,12 @@ export default function GuidePage() {
                         ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
                     </div>
                      <div>
-                        <h3 className="text-xl font-bold mb-4">Retatrutide</h3>
+                        <h3 className="text-xl font-bold mb-4">Ascend Shred</h3>
                         {retatrutideImage ? (
                           <div className="relative aspect-video rounded-lg overflow-hidden border">
                               <Image 
                                   src={retatrutideImage} 
-                                  alt="Retatrutide Dosing Guidelines"
+                                  alt="Ascend Shred Dosing Guidelines"
                                   fill
                                   className="object-contain p-4"
                               />
