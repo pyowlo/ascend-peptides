@@ -141,10 +141,10 @@ export default function GuidePage() {
                     <p className="text-black mb-6 text-lg">
                     Learn the correct procedure for mixing your lyophilized peptide powder with bacteriostatic water.
                     </p>
-                    <Button asChild size="lg" disabled={reconstitutionVideoUrl === '#'}>
+                    <Button asChild size="lg" className="h-auto whitespace-normal py-2" disabled={reconstitutionVideoUrl === '#'}>
                     <Link href={reconstitutionVideoUrl} target="_blank" rel="noopener noreferrer">
                         <Youtube className="mr-2 h-5 w-5" />
-                        Peptide Reconstitution Instructions
+                        <span>Peptide Reconstitution Instructions</span>
                     </Link>
                     </Button>
                 </CardContent>
@@ -169,10 +169,10 @@ export default function GuidePage() {
                     <p className="text-black mb-6 text-lg">
                     This guide covers the best practices for safe and effective self-injection techniques.
                     </p>
-                    <Button asChild size="lg" disabled={safeInjectionVideoUrl === '#'}>
+                    <Button asChild size="lg" className="h-auto whitespace-normal py-2" disabled={safeInjectionVideoUrl === '#'}>
                     <Link href={safeInjectionVideoUrl} target="_blank" rel="noopener noreferrer">
                         <Youtube className="mr-2 h-5 w-5" />
-                        Peptide Safe Injection Techniques
+                        <span>Peptide Safe Injection Techniques</span>
                     </Link>
                     </Button>
                 </CardContent>
