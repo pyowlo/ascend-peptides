@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -102,7 +101,7 @@ export default function GuidePage() {
                                   src={tirzepatideImage} 
                                   alt="Ascend Vitality Dosing Guidelines"
                                   fill
-                                  className="object-contain p-4"
+                                  className="object-cover"
                               />
                           </div>
                         ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
@@ -115,7 +114,7 @@ export default function GuidePage() {
                                   src={retatrutideImage} 
                                   alt="Ascend Shred Dosing Guidelines"
                                   fill
-                                  className="object-contain p-4"
+                                  className="object-cover"
                               />
                           </div>
                         ) : <div className="aspect-video rounded-lg border flex items-center justify-center bg-muted/50"><p className="text-muted-foreground">Image not set in Admin Panel</p></div> }
