@@ -225,9 +225,9 @@ export default function Home() {
           )}
 
           {!isLoadingProducts && products && products.length > 0 && products.length < 4 && (
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="flex flex-wrap items-stretch justify-center gap-8">
               {products.map((product, index) => (
-                <AnimateOnScroll key={product.id} delay={index * 100}>
+                <AnimateOnScroll key={product.id} delay={index * 100} className="w-full max-w-sm">
                   <ProductCard product={product} />
                 </AnimateOnScroll>
               ))}
